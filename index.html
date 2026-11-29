@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="WarmiKallpa: plataforma móvil de alerta temprana, mapa colaborativo y red de confianza para la prevención del acoso sexual en el transporte público de Lima Metropolitana.">
+    <meta name="description" content="WarmiKallpa te acompaña en tus viajes en el transporte público de Lima con alertas discretas, mapa de calor colaborativo y red de personas de confianza.">
     <meta name="theme-color" content="#4B2A7B">
 
     <title>WarmiKallpa | Tu seguridad, tu decisión</title>
@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
 
-    <!-- Leaflet: mapa interactivo real con OpenStreetMap (sin clave API) -->
+    <!-- Leaflet: mapa interactivo real con OpenStreetMap -->
     <link
         rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -38,7 +38,6 @@
                 >
             </a>
 
-            <!-- Botón hamburguesa con SVG limpio y transición fluida (48x48 px WCAG 2.5.8) -->
             <button
                 class="menu-toggle"
                 id="menuToggle"
@@ -56,13 +55,12 @@
 
             <div class="menu-principal" id="menuPrincipal">
                 <a href="#funciones">Funciones</a>
-                <a href="#app-interactiva">App interactiva</a>
-                <a href="#mapa">Mapa de riesgo</a>
+                <a href="#app-interactiva">Usar la app</a>
+                <a href="#mapa">Mapa de calor</a>
                 <a href="#videos">Videos</a>
-                <a href="#como-funciona">Cómo funciona</a>
                 <a href="recursos.html">Recursos</a>
                 <a href="#equipo">Equipo</a>
-                <a href="#demo" class="boton boton-nav">Probar la alerta</a>
+                <a href="#demo" class="boton boton-nav">Probar alerta</a>
             </div>
         </nav>
     </header>
@@ -75,7 +73,7 @@
                 <div class="hero-texto">
                     <div class="etiqueta">
                         <span class="punto-etiqueta" aria-hidden="true"></span>
-                        Transporte público de Lima Metropolitana
+                        Acompañamiento en el transporte público de Lima
                     </div>
 
                     <h1>
@@ -84,34 +82,33 @@
                     </h1>
 
                     <p class="hero-descripcion">
-                        Plataforma móvil de alerta temprana silenciosa, mapa colaborativo
-                        accesible y red de apoyo con personas de confianza para acompañarte
-                        antes, durante y después de tus desplazamientos diarios.
+                        Pide apoyo en silencio con un solo toque, consulta zonas de riesgo
+                        en el mapa de calor y avisa a tus personas de confianza cuando tú lo decidas.
                     </p>
 
                     <div class="hero-acciones">
                         <a href="#app-interactiva" class="boton boton-principal">
-                            Probar la app interactiva
+                            Entrar a la app interactiva
                             <span aria-hidden="true">→</span>
                         </a>
 
-                        <a href="#demo" class="boton boton-secundario">
-                            Simular alerta SOS
+                        <a href="#mapa" class="boton boton-secundario">
+                            Ver mapa de calor
                         </a>
                     </div>
 
-                    <div class="hero-metricas" aria-label="Datos de contexto del proyecto">
-                        <div class="metrica-item">
-                            <strong>982 casos</strong>
-                            <span>atendidos en el Metropolitano (ATU, 2025)</span>
-                        </div>
+                    <div class="hero-metricas" aria-label="Datos clave">
                         <div class="metrica-item">
                             <strong>1 toque</strong>
-                            <span>para activar alerta silenciosa y discreta</span>
+                            <span>alerta discreta y silenciosa</span>
                         </div>
                         <div class="metrica-item">
-                            <strong>100% tuyo</strong>
-                            <span>control de ubicación y privacidad</span>
+                            <strong>Mapa vivo</strong>
+                            <span>zonas de calor por horario</span>
+                        </div>
+                        <div class="metrica-item">
+                            <strong>Privacidad</strong>
+                            <span>tú eliges qué compartir</span>
                         </div>
                     </div>
                 </div>
@@ -135,7 +132,7 @@
 
                     <div class="burbuja-visual burbuja-inferior">
                         <span class="burbuja-icono burbuja-icono-amor" aria-hidden="true">♥</span>
-                        <span>Tú decides qué y con quién compartir</span>
+                        <span>Tú decides qué compartir</span>
                     </div>
                 </div>
             </div>
@@ -146,10 +143,10 @@
             <div class="contenedor">
                 <div class="encabezado-seccion">
                     <span class="sobretitulo">WARMIKALLPA CONTIGO</span>
-                    <h2>Herramientas pensadas para situaciones reales de viaje.</h2>
+                    <h2>Pensada para acompañarte en cada trayecto.</h2>
                     <p>
-                        Diseñadas a partir de entrevistas a usuarias del Metropolitano, Metro y corredores,
-                        contactos de confianza y personal de fiscalización de la ATU.
+                        Cuatro herramientas simples y claras para viajar con mayor tranquilidad
+                        en el Metropolitano, Metro de Lima y corredores.
                     </p>
                 </div>
 
@@ -161,10 +158,10 @@
                         </div>
                         <h3>Alerta silenciosa</h3>
                         <p>
-                            Pide apoyo con un solo toque sin sonido ni exposición, incluso con señal débil
-                            o sin conexión a internet (envío en cola).
+                            Envía una señal discreta sin sonido ni exposición, incluso si tienes
+                            poca señal o estás sin internet.
                         </p>
-                        <a href="#demo" class="funcion-enlace">Probar alerta ahora →</a>
+                        <a href="#demo" class="funcion-enlace">Probar alerta →</a>
                     </article>
 
                     <article class="tarjeta-funcion">
@@ -172,12 +169,12 @@
                         <div class="funcion-icono icono-violeta" aria-hidden="true">
                             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                         </div>
-                        <h3>Mapa colaborativo</h3>
+                        <h3>Mapa de calor</h3>
                         <p>
-                            Consulta estaciones y zonas con color, íconos y texto accesible. Filtra por
-                            horario y tipo de transporte antes de salir.
+                            Rastrea estaciones y zonas con más reportes usando intensidad visual,
+                            íconos y etiquetas claras.
                         </p>
-                        <a href="#mapa" class="funcion-enlace">Explorar mapa →</a>
+                        <a href="#mapa" class="funcion-enlace">Rastrear zonas →</a>
                     </article>
 
                     <article class="tarjeta-funcion">
@@ -187,66 +184,65 @@
                         </div>
                         <h3>Red de confianza</h3>
                         <p>
-                            Comparte tu viaje voluntariamente con familiares o amistades adultas y revoca
-                            permisos al instante al confirmar tu llegada.
+                            Comparte tu viaje solo cuando quieras y detén tu ubicación al instante
+                            al confirmar que llegaste bien.
                         </p>
-                        <a href="#app-interactiva" class="funcion-enlace">Probar ambos roles →</a>
+                        <a href="#app-interactiva" class="funcion-enlace">Usar la app →</a>
                     </article>
 
                     <article class="tarjeta-funcion">
                         <span class="funcion-numero">04</span>
                         <div class="funcion-icono icono-lavanda" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                         </div>
-                        <h3>Orientación y respaldo</h3>
+                        <h3>Asistente y canales</h3>
                         <p>
-                            Accede a canales oficiales (ATU, PNP 105, Línea 100), guía paso a paso
-                            post-incidente y resumen descargable de tu caso.
+                            Chatea con el asistente de apoyo y accede en dos toques a la línea 105,
+                            Línea 100 y orientación oficial.
                         </p>
-                        <a href="recursos.html" class="funcion-enlace">Ver orientación →</a>
+                        <a href="recursos.html" class="funcion-enlace">Ver canales →</a>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- 3. APLICACIÓN MÓVIL INTERACTIVA 100% FUNCIONAL (PRUEBAS DE USABILIDAD S1 y S2) -->
+        <!-- 3. APLICACIÓN MÓVIL INTERACTIVA -->
         <section class="seccion-app" id="app-interactiva">
-            <div class="contenedor">
+            <div class="contenedor app-section-container">
                 <div class="encabezado-seccion">
-                    <span class="sobretitulo">PROTOTIPO FUNCIONAL PARA PRUEBAS DE USABILIDAD</span>
-                    <h2>Usa WarmiKallpa como una app real.</h2>
+                    <span class="sobretitulo">EXPERIENCIA INTERACTIVA</span>
+                    <h2>Prueba WarmiKallpa ahora mismo.</h2>
                     <p>
-                        Prueba los flujos completos tanto desde el rol de <strong>Usuaria Principal (S1)</strong>
-                        como de <strong>Usuario de Confianza (S2)</strong>. Las alertas, mensajes, viajes y permisos
-                        se guardan en tu navegador para verificar la interacción real entre ambos roles.
+                        Elige si deseas entrar como <strong>Pasajera</strong> o como <strong>Contacto de confianza</strong>.
+                        Todo lo que envíes se sincroniza al instante entre ambos perfiles para que pruebes el recorrido real.
                     </p>
                 </div>
 
                 <div class="app-stage">
-                    <!-- PANEL LATERAL DE ACCESO RÁPIDO PARA PRUEBAS DE USABILIDAD -->
-                    <aside class="usability-guide" aria-label="Controles rápidos para pruebas de usabilidad">
+                    <!-- GUÍA COMPACTA LATERAL (EN MÓVIL QUEDA DEBAJO SIN ESTORBAR) -->
+                    <aside class="usability-guide" aria-label="Accesos rápidos de prueba">
                         <div class="ug-card">
                             <div class="ug-header">
-                                <span class="ug-badge">Guía de prueba</span>
-                                <h3>Accesos rápidos por rol</h3>
-                                <p>Cambia de rol en un toque para comprobar cómo se sincronizan las alertas, ubicaciones y mensajes.</p>
+                                <span class="ug-badge">Inicio rápido</span>
+                                <h3>¿Cómo quieres probar la app?</h3>
+                                <p>Toca uno de los perfiles para entrar sin formularios y alterna cuando quieras.</p>
                             </div>
 
                             <div class="ug-quick-roles">
                                 <button type="button" class="ug-role-btn ug-role-s1" id="btnQuickUsuaria">
-                                    <span class="ug-avatar s1" aria-hidden="true">MV</span>
+                                    <span class="ug-avatar s1" aria-hidden="true">M</span>
                                     <span class="ug-role-info">
-                                        <strong>Entrar como Usuaria (S1)</strong>
-                                        <small>Marilyn Verona · marilyn@warmikallpa.pe</small>
+                                        <strong>Entrar como Pasajera</strong>
+                                        <small>Marilyn Verona · Pedir ayuda y mapa</small>
                                     </span>
                                     <span class="ug-arrow" aria-hidden="true">→</span>
                                 </button>
 
                                 <button type="button" class="ug-role-btn ug-role-s2" id="btnQuickContacto">
-                                    <span class="ug-avatar s2" aria-hidden="true">JG</span>
+                                    <span class="ug-avatar s2" aria-hidden="true">J</span>
                                     <span class="ug-role-info">
-                                        <strong>Entrar como Contacto (S2)</strong>
-                                        <small>Jurgen Granda · jurgen@warmikallpa.pe</small>
+                                        <strong>Entrar como Contacto de confianza</strong>
+                                        <small>Jurgen Granda · Recibir alerta y ubicación</small>
                                     </span>
                                     <span class="ug-arrow" aria-hidden="true">→</span>
                                 </button>
@@ -255,53 +251,36 @@
                             <div class="ug-sync-box" id="liveSyncBox" aria-live="polite">
                                 <span class="ug-sync-dot" id="liveSyncDot" aria-hidden="true"></span>
                                 <div>
-                                    <strong id="liveSyncTitle">Estado sincronizado local</strong>
-                                    <p id="liveSyncText">Sin alertas activas. Inicia sesión o activa una alerta desde Usuaria (S1).</p>
+                                    <strong id="liveSyncTitle">Listo para empezar</strong>
+                                    <p id="liveSyncText">Elige un perfil arriba o dentro de la pantalla de la app.</p>
                                 </div>
                             </div>
 
-                            <div class="ug-tasks">
-                                <h4>Tareas sugeridas de evaluación</h4>
-                                <ol>
-                                    <li><strong>Alerta + Mensaje (S1):</strong> Inicia como Marilyn, otorga permisos, pulsa <em>Pedir ayuda</em> y envía una actualización discreta.</li>
-                                    <li><strong>Respuesta del Contacto (S2):</strong> Cambia a Jurgen, revisa la alerta recibida, su ubicación en <em>Explorar</em> y respóndele.</li>
-                                    <li><strong>Cancelación con PIN (S1):</strong> Vuelve a Marilyn y cancela la alerta con el código discreto <code>1234</code>.</li>
-                                    <li><strong>Mapa y Modo Discreto:</strong> Explora el mapa interactivo, reporta anónimamente y prueba el <em>Modo Discreto</em> en Configuración.</li>
-                                </ol>
-                            </div>
-
-                            <div class="ug-creds">
-                                <div>
-                                    <span>Credenciales S1:</span>
-                                    <code>marilyn@warmikallpa.pe</code> / <code>Warmi2026!</code>
+                            <details class="ug-details">
+                                <summary>Ver claves de prueba (opcional)</summary>
+                                <div class="ug-creds">
+                                    <div><span>Pasajera:</span> <code>marilyn@warmikallpa.pe</code> / <code>Warmi2026!</code></div>
+                                    <div><span>Contacto:</span> <code>jurgen@warmikallpa.pe</code> / <code>Confianza2026!</code></div>
+                                    <div><span>Código cancelar alerta:</span> <code>1234</code> · <span>Invitación:</span> <code>WK-INV-2026</code></div>
                                 </div>
-                                <div>
-                                    <span>Credenciales S2:</span>
-                                    <code>jurgen@warmikallpa.pe</code> / <code>Confianza2026!</code>
-                                </div>
-                                <div>
-                                    <span>PIN cancelación:</span>
-                                    <code>1234</code> · <span>Invitación S2:</span> <code>WK-INV-2026</code>
-                                </div>
-                            </div>
+                            </details>
 
                             <button type="button" class="ug-reset-btn" id="btnQuickReset">
-                                ↺ Restablecer datos de prueba
+                                ↺ Reiniciar demostración
                             </button>
                         </div>
                     </aside>
 
-                    <!-- CONTENEDOR DEL TELÉFONO MÓVIL REALISTA -->
+                    <!-- CONTENEDOR DE LA APP (EN CELULAR SE ADAPTA COMO APP NATIVA) -->
                     <div class="phone-wrapper">
-                        <div class="wk-phone" id="wkPhone" role="region" aria-label="Aplicación móvil interactiva WarmiKallpa">
-                            <!-- Barra de estado estilo móvil -->
+                        <div class="wk-phone" id="wkPhone" role="region" aria-label="Aplicación móvil WarmiKallpa">
+                            <!-- Barra de estado superior -->
                             <div class="wk-statusbar">
                                 <span class="wk-status-time" id="wkStatusTime">09:41</span>
                                 <div class="wk-notch" aria-hidden="true"></div>
                                 <div class="wk-status-icons">
-                                    <span class="wk-status-pill" id="wkStatusGps" title="Estado de GPS">GPS</span>
-                                    <span class="wk-status-pill" id="wkStatusNet" title="Estado de red">5G</span>
-                                    <span class="wk-role-pill" id="wkRolePill" hidden>S1</span>
+                                    <span class="wk-status-pill" id="wkStatusGps">GPS</span>
+                                    <span class="wk-status-pill" id="wkStatusNet">5G</span>
                                 </div>
                             </div>
 
@@ -312,156 +291,185 @@
                                     <h3 id="wkHeaderTitle">Inicio</h3>
                                 </div>
                                 <div class="wk-appbar-actions">
-                                    <button type="button" class="wk-icon-btn" id="wkBtnDiscreetQuick" title="Alternar modo discreto" aria-label="Alternar modo discreto">
+                                    <button type="button" class="wk-icon-btn" id="wkBtnDiscreetQuick" title="Modo discreto" aria-label="Activar o desactivar modo discreto">
                                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
                                     </button>
-                                    <button type="button" class="wk-switch-chip" id="wkBtnRoleSwitch" title="Cambiar entre Usuaria y Contacto de Confianza">
-                                        Cambiar rol
+                                    <button type="button" class="wk-switch-chip" id="wkBtnRoleSwitch">
+                                        Cambiar perfil
                                     </button>
                                 </div>
                             </header>
 
-                            <!-- Toast discreto in-app -->
+                            <!-- Aviso discreto flotante -->
                             <div class="wk-toast" id="wkToast" role="status" aria-live="polite" hidden></div>
 
-                            <!-- ÁREA DE PANTALLAS CON SCROLL -->
+                            <!-- ÁREA DE PANTALLAS -->
                             <div class="wk-viewport" id="wkViewport">
 
-                                <!-- PANTALLA 0: AUTENTICACIÓN (HU-001, HU-002, HU-003, HU-006) -->
+                                <!-- PANTALLA 0: BIENVENIDA Y ACCESO ULTRA SIMPLE -->
                                 <div class="wk-view is-active" id="wkViewAuth" data-app-view="auth">
                                     <div class="wk-auth-hero">
                                         <div class="wk-auth-logo" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5c.8-1.8 2.1-2.5 3.5-2.5s2.7.7 3.5 2.5"/></svg>
+                                            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5c.8-1.8 2.1-2.5 3.5-2.5s2.7.7 3.5 2.5"/></svg>
                                         </div>
-                                        <h4>WarmiKallpa</h4>
-                                        <p>Fuerza que te acompaña en el transporte público de Lima.</p>
+                                        <h4>Bienvenida a WarmiKallpa</h4>
+                                        <p>Elige cómo deseas entrar. Solo toma un toque.</p>
                                     </div>
 
-                                    <!-- Botones rápidos dentro del propio celular para pruebas rápidas -->
-                                    <div class="wk-quick-login-box">
-                                        <span class="wk-mini-label">Acceso rápido para pruebas</span>
-                                        <div class="wk-quick-login-grid">
-                                            <button type="button" class="wk-btn wk-btn-primary wk-btn-sm" id="quickLoginS1">
-                                                Usuaria (Marilyn)
-                                            </button>
-                                            <button type="button" class="wk-btn wk-btn-teal wk-btn-sm" id="quickLoginS2">
-                                                Contacto (Jurgen)
-                                            </button>
-                                        </div>
+                                    <!-- Dos tarjetas grandes y claras para entrar sin perderse -->
+                                    <div class="wk-entry-cards">
+                                        <button type="button" class="wk-entry-card wk-entry-s1" id="quickLoginS1">
+                                            <span class="wk-entry-icon" aria-hidden="true">🛡️</span>
+                                            <span class="wk-entry-body">
+                                                <strong>Soy pasajera</strong>
+                                                <small>Pedir ayuda silenciosa, ver mapa de calor y compartir mi viaje</small>
+                                            </span>
+                                            <span class="wk-entry-go" aria-hidden="true">→</span>
+                                        </button>
+
+                                        <button type="button" class="wk-entry-card wk-entry-s2" id="quickLoginS2">
+                                            <span class="wk-entry-icon" aria-hidden="true">🤝</span>
+                                            <span class="wk-entry-body">
+                                                <strong>Soy contacto de confianza</strong>
+                                                <small>Recibir alertas, ver ubicación autorizada y saber cómo ayudar</small>
+                                            </span>
+                                            <span class="wk-entry-go" aria-hidden="true">→</span>
+                                        </button>
                                     </div>
 
-                                    <div class="wk-auth-tabs" role="tablist" aria-label="Opciones de acceso">
-                                        <button type="button" role="tab" class="wk-auth-tab is-active" id="authTabLogin" aria-selected="true" data-auth-mode="login">Ingresar</button>
-                                        <button type="button" role="tab" class="wk-auth-tab" id="authTabRegister" aria-selected="false" data-auth-mode="register">Crear cuenta</button>
-                                        <button type="button" role="tab" class="wk-auth-tab" id="authTabInvite" aria-selected="false" data-auth-mode="invite">Invitación S2</button>
+                                    <!-- Acceso manual desplegable para no saturar la pantalla -->
+                                    <div class="wk-manual-auth-wrap">
+                                        <button type="button" class="wk-link-btn wk-manual-toggle" id="btnToggleManualAuth" aria-expanded="false">
+                                            Ingresar con correo, crear cuenta o usar código de invitación ▾
+                                        </button>
+
+                                        <div id="wkManualAuthBox" hidden>
+                                            <div class="wk-auth-tabs" role="tablist" aria-label="Opciones de cuenta">
+                                                <button type="button" role="tab" class="wk-auth-tab is-active" aria-selected="true" data-auth-mode="login">Ingresar</button>
+                                                <button type="button" role="tab" class="wk-auth-tab" aria-selected="false" data-auth-mode="register">Registro</button>
+                                                <button type="button" role="tab" class="wk-auth-tab" aria-selected="false" data-auth-mode="invite">Invitación</button>
+                                            </div>
+
+                                            <form class="wk-form" id="wkLoginForm" novalidate>
+                                                <div class="wk-field">
+                                                    <label for="loginEmail">Correo electrónico</label>
+                                                    <input id="loginEmail" type="email" autocomplete="username" placeholder="marilyn@warmikallpa.pe" required>
+                                                </div>
+                                                <div class="wk-field">
+                                                    <label for="loginPass">Contraseña</label>
+                                                    <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+                                                </div>
+                                                <div class="wk-form-error" id="loginError" role="alert" hidden></div>
+                                                <button type="submit" class="wk-btn wk-btn-primary wk-btn-block">Ingresar</button>
+                                                <button type="button" class="wk-link-btn" id="btnForgotPass">Olvidé mi contraseña</button>
+                                            </form>
+
+                                            <form class="wk-form" id="wkRegisterForm" hidden novalidate>
+                                                <div class="wk-field">
+                                                    <label for="regName">Nombre completo</label>
+                                                    <input id="regName" type="text" placeholder="Ej. Camila De la Cruz" required>
+                                                </div>
+                                                <div class="wk-field">
+                                                    <label for="regEmail">Correo electrónico</label>
+                                                    <input id="regEmail" type="email" placeholder="camila@correo.pe" required>
+                                                </div>
+                                                <div class="wk-field">
+                                                    <label for="regPhone">Celular (9 dígitos)</label>
+                                                    <input id="regPhone" type="tel" inputmode="numeric" maxlength="9" placeholder="987654321" required>
+                                                </div>
+                                                <div class="wk-field">
+                                                    <label for="regPass">Contraseña (mín. 8 caracteres)</label>
+                                                    <input id="regPass" type="password" placeholder="Crea una clave segura" required>
+                                                </div>
+                                                <label class="wk-check-row">
+                                                    <input type="checkbox" id="regAdult" checked>
+                                                    <span>Confirmo que soy mayor de 18 años.</span>
+                                                </label>
+                                                <div class="wk-form-error" id="regError" role="alert" hidden></div>
+                                                <button type="submit" class="wk-btn wk-btn-primary wk-btn-block">Crear cuenta</button>
+                                            </form>
+
+                                            <form class="wk-form" id="wkInviteForm" hidden novalidate>
+                                                <div class="wk-info-note">
+                                                    Solo recibirás alertas o ubicaciones cuando la persona que te invitó autorice compartirlas.
+                                                </div>
+                                                <div class="wk-field">
+                                                    <label for="invCode">Código de invitación</label>
+                                                    <input id="invCode" type="text" value="WK-INV-2026" placeholder="WK-INV-2026" required>
+                                                </div>
+                                                <div class="wk-field">
+                                                    <label for="invName">Tu nombre</label>
+                                                    <input id="invName" type="text" placeholder="Ej. Sergio Ramos" required>
+                                                </div>
+                                                <div class="wk-field">
+                                                    <label for="invPhone">Tu celular (9 dígitos)</label>
+                                                    <input id="invPhone" type="tel" inputmode="numeric" maxlength="9" placeholder="912345678" required>
+                                                </div>
+                                                <label class="wk-check-row">
+                                                    <input type="checkbox" id="invAdult">
+                                                    <span>Confirmo que soy mayor de 18 años y acepto vincularme.</span>
+                                                </label>
+                                                <div class="wk-form-error" id="invError" role="alert" hidden></div>
+                                                <button type="submit" class="wk-btn wk-btn-teal wk-btn-block">Aceptar invitación</button>
+                                            </form>
+                                        </div>
                                     </div>
-
-                                    <!-- Formulario Inicio de Sesión (HU-002) -->
-                                    <form class="wk-form" id="wkLoginForm" novalidate>
-                                        <div class="wk-field">
-                                            <label for="loginEmail">Correo electrónico</label>
-                                            <input id="loginEmail" type="email" autocomplete="username" placeholder="marilyn@warmikallpa.pe" required>
-                                        </div>
-                                        <div class="wk-field">
-                                            <label for="loginPass">Contraseña</label>
-                                            <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
-                                        </div>
-                                        <div class="wk-form-error" id="loginError" role="alert" hidden></div>
-                                        <button type="submit" class="wk-btn wk-btn-primary wk-btn-block">Ingresar</button>
-                                        <button type="button" class="wk-link-btn" id="btnForgotPass">Olvidé mi contraseña</button>
-                                    </form>
-
-                                    <!-- Formulario Registro Usuaria (HU-001) -->
-                                    <form class="wk-form" id="wkRegisterForm" hidden novalidate>
-                                        <div class="wk-field">
-                                            <label for="regName">Nombre completo</label>
-                                            <input id="regName" type="text" placeholder="Ej. Camila De la Cruz" required>
-                                        </div>
-                                        <div class="wk-field">
-                                            <label for="regEmail">Correo electrónico</label>
-                                            <input id="regEmail" type="email" placeholder="camila@correo.pe" required>
-                                        </div>
-                                        <div class="wk-field">
-                                            <label for="regPhone">Celular (Perú, 9 dígitos)</label>
-                                            <input id="regPhone" type="tel" inputmode="numeric" maxlength="9" placeholder="987654321" required>
-                                        </div>
-                                        <div class="wk-field">
-                                            <label for="regPass">Contraseña (mín. 8 caracteres)</label>
-                                            <input id="regPass" type="password" placeholder="Crea una clave segura" required>
-                                        </div>
-                                        <label class="wk-check-row">
-                                            <input type="checkbox" id="regAdult" checked>
-                                            <span>Confirmo que soy mayor de 18 años.</span>
-                                        </label>
-                                        <div class="wk-form-error" id="regError" role="alert" hidden></div>
-                                        <button type="submit" class="wk-btn wk-btn-primary wk-btn-block">Crear cuenta y continuar</button>
-                                    </form>
-
-                                    <!-- Formulario Aceptar Invitación Contacto de Confianza (HU-006) -->
-                                    <form class="wk-form" id="wkInviteForm" hidden novalidate>
-                                        <div class="wk-info-note">
-                                            Al aceptar una invitación, solo recibirás alertas o ubicaciones cuando la usuaria lo autorice expresamente.
-                                        </div>
-                                        <div class="wk-field">
-                                            <label for="invCode">Código de invitación</label>
-                                            <input id="invCode" type="text" value="WK-INV-2026" placeholder="WK-INV-2026" required>
-                                        </div>
-                                        <div class="wk-field">
-                                            <label for="invName">Tu nombre</label>
-                                            <input id="invName" type="text" placeholder="Ej. Sergio Ramos" required>
-                                        </div>
-                                        <div class="wk-field">
-                                            <label for="invPhone">Tu celular (9 dígitos)</label>
-                                            <input id="invPhone" type="tel" inputmode="numeric" maxlength="9" placeholder="912345678" required>
-                                        </div>
-                                        <label class="wk-check-row">
-                                            <input type="checkbox" id="invAdult">
-                                            <span>Confirmo que soy mayor de 18 años y acepto ser contacto de confianza.</span>
-                                        </label>
-                                        <div class="wk-form-error" id="invError" role="alert" hidden></div>
-                                        <button type="submit" class="wk-btn wk-btn-teal wk-btn-block">Aceptar invitación y entrar</button>
-                                    </form>
                                 </div>
 
-                                <!-- PANTALLA 1: INICIO (dinámica según rol S1 o S2) -->
+                                <!-- PANTALLA 1: INICIO -->
                                 <div class="wk-view" id="wkViewInicio" data-app-view="inicio" hidden></div>
 
-                                <!-- PANTALLA 2: EXPLORAR (Mapa real Leaflet + Reportar + Rutas + Orientación / Seguimiento S2) -->
+                                <!-- PANTALLA 2: EXPLORAR (Mapa de Calor + Reportar + Asistente + Guía) -->
                                 <div class="wk-view" id="wkViewExplorar" data-app-view="explorar" hidden>
-                                    <div class="wk-subtabs" id="wkExplorarTabs" role="tablist" aria-label="Secciones de Explorar"></div>
+                                    <div class="wk-subtabs" id="wkExplorarTabs" role="tablist" aria-label="Opciones de explorar"></div>
 
-                                    <!-- Panel de Mapa Leaflet persistente dentro de la App -->
                                     <div id="wkExplorarMapPanel">
                                         <div class="wk-map-filters" id="wkAppMapFilters"></div>
+
+                                        <!-- Rastreador rápido de zonas de riesgo dentro de la app -->
+                                        <div class="wk-zone-radar" id="wkAppZoneRadar" aria-label="Rastrear zonas de riesgo"></div>
+
                                         <div class="wk-app-map-box">
-                                            <div id="wkAppMap" class="wk-app-map" role="application" aria-label="Mapa interactivo dentro de la aplicación WarmiKallpa"></div>
-                                            <button type="button" class="wk-map-locate-btn" id="wkAppLocateBtn" title="Centrar en mi ubicación">
+                                            <div id="wkAppMap" class="wk-app-map" role="application" aria-label="Mapa de calor interactivo de WarmiKallpa"></div>
+                                            <button type="button" class="wk-map-locate-btn" id="wkAppLocateBtn">
                                                 ◎ Mi ubicación
                                             </button>
                                         </div>
-                                        <div class="wk-map-legend-mini" aria-label="Leyenda accesible de riesgo">
-                                            <span><i class="dot-alto" aria-hidden="true">▲</i> Alto</span>
-                                            <span><i class="dot-medio" aria-hidden="true">●</i> Medio</span>
+
+                                        <div class="wk-map-legend-mini" aria-label="Leyenda del mapa de calor">
+                                            <span><i class="dot-alto" aria-hidden="true">▲</i> Calor alto</span>
+                                            <span><i class="dot-medio" aria-hidden="true">●</i> Moderado</span>
                                             <span><i class="dot-bajo" aria-hidden="true">✓</i> Bajo</span>
                                             <span><i class="dot-sindatos" aria-hidden="true">○</i> Sin datos</span>
                                         </div>
+
                                         <div id="wkAppZoneDetail" class="wk-zone-detail" aria-live="polite"></div>
                                     </div>
 
-                                    <!-- Panel dinámico para Reportar / Rutas / Orientación / Guía S2 -->
                                     <div id="wkExplorarSubContent" hidden></div>
                                 </div>
 
-                                <!-- PANTALLA 3: CONFIGURACIÓN (Permisos, Modo Discreto, Gesto/Práctica, Proximidad) -->
+                                <!-- PANTALLA 3: CONFIGURACIÓN -->
                                 <div class="wk-view" id="wkViewConfig" data-app-view="configuracion" hidden></div>
 
-                                <!-- PANTALLA 4: PERFIL (Datos, Contactos/Vinculaciones, Historial, Resumen PDF, Privacidad) -->
+                                <!-- PANTALLA 4: PERFIL -->
                                 <div class="wk-view" id="wkViewPerfil" data-app-view="perfil" hidden></div>
-
                             </div>
 
-                            <!-- BARRA DE NAVEGACIÓN INFERIOR (BOTTOM NAVIGATION BAR) -->
-                            <nav class="wk-bottom-nav" id="wkBottomNav" aria-label="Navegación principal de la aplicación" hidden>
+                            <!-- BOTÓN FLOTANTE DEL ASISTENTE / CHATBOT DE APOYO -->
+                            <button
+                                type="button"
+                                class="wk-chat-fab"
+                                id="wkChatFab"
+                                aria-label="Abrir asistente de apoyo"
+                                title="Asistente de apoyo"
+                                hidden
+                            >
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            </button>
+
+                            <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+                            <nav class="wk-bottom-nav" id="wkBottomNav" aria-label="Navegación de la aplicación" hidden>
                                 <button type="button" class="wk-nav-item is-active" data-tab="inicio" aria-current="page">
                                     <span class="wk-nav-icon-wrap">
                                         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -492,14 +500,14 @@
                                 </button>
                             </nav>
 
-                            <!-- MODAL NATIVO DE PERMISOS DEL SISTEMA (HU-004) -->
+                            <!-- MODAL DE PERMISOS DEL SISTEMA -->
                             <div class="wk-modal-backdrop" id="wkPermissionModal" role="dialog" aria-modal="true" aria-labelledby="wkPermTitle" hidden>
                                 <div class="wk-modal-card wk-perm-card">
                                     <div class="wk-perm-icon" id="wkPermIcon" aria-hidden="true">📍</div>
-                                    <span class="wk-perm-os-label">Permiso del dispositivo</span>
-                                    <h4 id="wkPermTitle">¿Permitir que WarmiKallpa acceda a tu ubicación?</h4>
-                                    <p id="wkPermDesc">Se utiliza únicamente cuando activas una alerta o inicias un viaje compartido voluntario.</p>
-                                    <p class="wk-perm-impact" id="wkPermImpact">Si eliges "Ahora no", podrás usar la app indicando zonas manualmente.</p>
+                                    <span class="wk-perm-os-label">Permiso del teléfono</span>
+                                    <h4 id="wkPermTitle">¿Permitir acceso a tu ubicación?</h4>
+                                    <p id="wkPermDesc">Se usa únicamente cuando activas una alerta o compartes un viaje.</p>
+                                    <p class="wk-perm-impact" id="wkPermImpact">Puedes cambiar esta decisión en cualquier momento desde Configuración.</p>
                                     <div class="wk-perm-actions">
                                         <button type="button" class="wk-btn wk-btn-primary wk-btn-block" id="wkPermAllowAlways">Permitir siempre</button>
                                         <button type="button" class="wk-btn wk-btn-outline wk-btn-block" id="wkPermAllowUse">Permitir solo al usar la app</button>
@@ -508,7 +516,7 @@
                                 </div>
                             </div>
 
-                            <!-- MODAL DE ONBOARDING (3 PASOS — HU-004) -->
+                            <!-- MODAL DE BIENVENIDA EN 3 PASOS -->
                             <div class="wk-modal-backdrop" id="wkOnboardingModal" role="dialog" aria-modal="true" aria-labelledby="wkOnbTitle" hidden>
                                 <div class="wk-modal-card">
                                     <div class="wk-onb-top">
@@ -516,18 +524,18 @@
                                         <button type="button" class="wk-link-btn" id="wkOnbSkip">Omitir</button>
                                     </div>
                                     <div class="wk-onb-icon" id="wkOnbIcon" aria-hidden="true">🛡️</div>
-                                    <h4 id="wkOnbTitle">Alerta silenciosa en 1 toque</h4>
-                                    <p id="wkOnbDesc">Solicita apoyo discretamente sin confrontar al agresor ni emitir sonidos que te expongan.</p>
+                                    <h4 id="wkOnbTitle">Alerta silenciosa</h4>
+                                    <p id="wkOnbDesc">Pide apoyo en silencio sin llamar la atención.</p>
                                     <div class="wk-onb-dots" id="wkOnbDots" aria-hidden="true"></div>
                                     <button type="button" class="wk-btn wk-btn-primary wk-btn-block" id="wkOnbNext">Siguiente</button>
                                 </div>
                             </div>
 
-                            <!-- MODAL DE CÓDIGO DISCRETO DE CANCELACIÓN (HU-012) -->
+                            <!-- MODAL DE CÓDIGO DISCRETO DE CANCELACIÓN -->
                             <div class="wk-modal-backdrop" id="wkPinModal" role="dialog" aria-modal="true" aria-labelledby="wkPinTitle" hidden>
                                 <div class="wk-modal-card">
                                     <h4 id="wkPinTitle">Finalizar alerta con código discreto</h4>
-                                    <p>Ingresa tu código de 4 dígitos para confirmar que estás a salvo y detener el envío de ubicación.</p>
+                                    <p>Ingresa tu código de 4 dígitos para confirmar que estás a salvo y detener tu ubicación.</p>
                                     <form id="wkPinForm" class="wk-form" novalidate>
                                         <div class="wk-field">
                                             <label for="wkPinInput">Código de seguridad (prueba: 1234)</label>
@@ -542,7 +550,7 @@
                                 </div>
                             </div>
 
-                            <!-- MODAL GENÉRICO (Resumen PDF HU-040, Olvidé clave HU-003, Confirmaciones HU-017/HU-041/HU-047) -->
+                            <!-- MODAL GENÉRICO (Chatbot, Resumen descargable, Recuperar clave, Confirmaciones) -->
                             <div class="wk-modal-backdrop" id="wkGenericModal" role="dialog" aria-modal="true" aria-labelledby="wkGenTitle" hidden>
                                 <div class="wk-modal-card wk-modal-scroll">
                                     <div class="wk-modal-head">
@@ -552,53 +560,46 @@
                                     <div id="wkGenBody"></div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
 
                 <p class="app-footnote">
-                    Prototipo funcional académico (AyniTech · UPC). Los datos se conservan localmente en tu navegador para facilitar pruebas de usabilidad; no contacta servicios reales de emergencia.
+                    Demostración interactiva de WarmiKallpa (AyniTech · UPC). Los datos permanecen solo en tu dispositivo; no envía alertas reales.
                 </p>
             </div>
         </section>
 
-        <!-- 4. MAPA COLABORATIVO INTERACTIVO DE LIMA METROPOLITANA -->
+        <!-- 4. MAPA DE CALOR COLABORATIVO DE LIMA METROPOLITANA -->
         <section class="seccion-mapa" id="mapa">
             <div class="mapa-contenido contenedor">
                 <div class="mapa-texto">
-                    <span class="sobretitulo">INFÓRMATE ANTES DE VIAJAR</span>
-                    <h2>Conoce mejor las zonas de tu recorrido.</h2>
+                    <span class="sobretitulo">MAPA DE CALOR PREVENTIVO</span>
+                    <h2>Rastrea las zonas de riesgo antes de salir.</h2>
                     <p>
-                        Consulta información colaborativa sobre reportes por zona, franja horaria
-                        y sistema de transporte. Cada nivel combina <strong>color, ícono y etiqueta de texto</strong>
-                        para ser 100% comprensible sin depender solo del color (WCAG 1.4.1 · HU-023).
+                        Visualiza la concentración de reportes colaborativos mediante capas de calor
+                        combinadas con íconos y etiquetas claras. Selecciona cualquier estación para
+                        enfocarla al instante.
                     </p>
 
-                    <div class="leyenda-riesgo" aria-label="Leyenda de niveles de riesgo">
-                        <span class="leyenda-chip">
-                            <i class="riesgo-alto" aria-hidden="true">▲</i>
-                            Riesgo alto
+                    <div class="leyenda-riesgo" aria-label="Escala de calor y riesgo">
+                        <span class="leyenda-chip chip-calor-alto">
+                            <i aria-hidden="true">▲</i> Calor alto
                         </span>
-                        <span class="leyenda-chip">
-                            <i class="riesgo-medio" aria-hidden="true">●</i>
-                            Riesgo medio
+                        <span class="leyenda-chip chip-calor-medio">
+                            <i aria-hidden="true">●</i> Calor moderado
                         </span>
-                        <span class="leyenda-chip">
-                            <i class="riesgo-bajo" aria-hidden="true">✓</i>
-                            Riesgo bajo
+                        <span class="leyenda-chip chip-calor-bajo">
+                            <i aria-hidden="true">✓</i> Calor bajo
                         </span>
-                        <span class="leyenda-chip">
-                            <i class="sin-datos" aria-hidden="true">○</i>
-                            Sin datos
+                        <span class="leyenda-chip chip-sin-datos">
+                            <i aria-hidden="true">○</i> Sin datos
                         </span>
-                        <span class="etiqueta-ejemplo">Datos de ejemplo · Act. Nov 2026</span>
                     </div>
 
-                    <!-- Filtros reales del mapa web (HU-022) -->
-                    <div class="mapa-filtros-web" aria-label="Filtros del mapa colaborativo">
+                    <div class="mapa-filtros-web" aria-label="Filtros del mapa de calor">
                         <div class="filtro-grupo">
-                            <label for="filtroTransporte">Transporte</label>
+                            <label for="filtroTransporte">Sistema de transporte</label>
                             <select id="filtroTransporte">
                                 <option value="todos">Todos los sistemas</option>
                                 <option value="metropolitano">Metropolitano</option>
@@ -618,25 +619,26 @@
                         </div>
 
                         <button type="button" id="btnLimpiarFiltrosMapa" class="boton-filtro-reset">
-                            Limpiar filtros
+                            Mostrar todas las zonas
                         </button>
+                    </div>
+
+                    <!-- Rastreador directo de zonas de riesgo -->
+                    <div class="rastreador-zonas">
+                        <span class="rastreador-titulo">Rastrear una zona ahora:</span>
+                        <div class="rastreador-chips" id="webZoneTracker" aria-label="Rastrear zonas en el mapa"></div>
                     </div>
 
                     <p id="estadoFiltrosMapa" class="nota-mapa" aria-live="polite">
                         Mostrando todas las zonas de ejemplo en Lima Metropolitana.
                     </p>
-
-                    <p class="nota-mapa">
-                        La ausencia de reportes no garantiza que una zona sea segura; la información es referencial y colaborativa.
-                    </p>
                 </div>
 
-                <!-- CONTENEDOR DEL MAPA REAL LEAFLET -->
                 <div class="mapa-real-contenedor">
                     <div class="mapa-real-encabezado">
                         <div class="mapa-real-titulo">
                             <span class="mapa-real-punto" aria-hidden="true"></span>
-                            <strong>Lima Metropolitana</strong>
+                            <strong>Mapa de calor · Lima Metropolitana</strong>
                         </div>
 
                         <button type="button" id="ubicarme" class="boton-ubicacion">
@@ -647,16 +649,16 @@
                     <div
                         id="mapaReal"
                         role="application"
-                        aria-label="Mapa interactivo de zonas de riesgo en Lima Metropolitana"
+                        aria-label="Mapa de calor interactivo de Lima Metropolitana"
                     ></div>
 
                     <div class="mapa-real-pie">
                         <span aria-hidden="true">⌖</span>
-                        <span>Toca una zona para ver su nivel de riesgo y reportes, o haz clic en cualquier punto del mapa para marcar tu recorrido.</span>
+                        <span>Toca una zona de calor para ver reportes y puntos de auxilio, o haz clic en el mapa para marcar tu paradero.</span>
                     </div>
 
                     <div id="ubicacionSeleccionada" class="ubicacion-seleccionada" aria-live="polite">
-                        Toca una zona o selecciona un punto del mapa para explorar.
+                        Selecciona una zona de calor o un punto en el mapa para explorar.
                     </div>
                 </div>
             </div>
@@ -669,13 +671,12 @@
                     <span class="sobretitulo">PREVENCIÓN Y CONCIENCIA EN LIMA</span>
                     <h2>Videos informativos sobre prevención y respuesta.</h2>
                     <p>
-                        Material audiovisual real y vigente de instituciones y organizaciones peruanas
-                        sobre cómo identificar, prevenir y denunciar el acoso sexual en el transporte público.
+                        Material real y vigente de instituciones y organizaciones peruanas sobre
+                        cómo actuar, acompañar y denunciar frente al acoso en el transporte público.
                     </p>
                 </div>
 
                 <div class="videos-grid">
-                    <!-- Video 1: ATU Perú -->
                     <article class="tarjeta-video">
                         <div class="video-marco">
                             <iframe
@@ -691,26 +692,20 @@
                             <span class="video-fuente">ATU Perú · Campaña oficial</span>
                             <h3>Ponle #FrenoAlAcoso en el transporte</h3>
                             <p>
-                                Mensaje oficial de la Autoridad de Transporte Urbano para Lima y Callao
-                                sobre prevención y actuación oportuna ante situaciones de acoso sexual en unidades y estaciones.
+                                Mensaje oficial de la Autoridad de Transporte Urbano sobre prevención
+                                y actuación oportuna ante situaciones de acoso en unidades y estaciones.
                             </p>
-                            <a
-                                href="https://www.youtube.com/watch?v=hQzr5ftPuIA"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="video-link"
-                            >
+                            <a href="https://www.youtube.com/watch?v=hQzr5ftPuIA" target="_blank" rel="noopener noreferrer" class="video-link">
                                 Ver en YouTube ↗
                             </a>
                         </div>
                     </article>
 
-                    <!-- Video 2: Poder Judicial del Perú -->
                     <article class="tarjeta-video">
                         <div class="video-marco">
                             <iframe
                                 src="https://www.youtube.com/embed/TxDtOUqjZU8?rel=0"
-                                title="Poder Judicial del Perú — Acoso callejero y marco legal"
+                                title="Poder Judicial del Perú — Acoso callejero y derechos"
                                 loading="lazy"
                                 referrerpolicy="strict-origin-when-cross-origin"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -718,29 +713,23 @@
                             ></iframe>
                         </div>
                         <div class="video-info">
-                            <span class="video-fuente">Poder Judicial del Perú · Marco legal</span>
+                            <span class="video-fuente">Poder Judicial del Perú · Derechos</span>
                             <h3>Acoso callejero: conoce tus derechos</h3>
                             <p>
-                                Explicación breve y clara sobre las conductas que constituyen acoso sexual
-                                en espacios públicos y cómo la legislación peruana protege a las víctimas (HU-036).
+                                Explicación breve y clara sobre las conductas que constituyen acoso
+                                en espacios públicos y el respaldo legal vigente en el Perú.
                             </p>
-                            <a
-                                href="https://www.youtube.com/watch?v=TxDtOUqjZU8"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="video-link"
-                            >
+                            <a href="https://www.youtube.com/watch?v=TxDtOUqjZU8" target="_blank" rel="noopener noreferrer" class="video-link">
                                 Ver en YouTube ↗
                             </a>
                         </div>
                     </article>
 
-                    <!-- Video 3: A.C.S. Calandria — Metropolitano -->
                     <article class="tarjeta-video">
                         <div class="video-marco">
                             <iframe
                                 src="https://www.youtube.com/embed/mKdGXQYSTgE?rel=0"
-                                title="Calandria — Seamos de esos contra el acoso en el Metropolitano"
+                                title="Calandria — Contra el acoso en el Metropolitano"
                                 loading="lazy"
                                 referrerpolicy="strict-origin-when-cross-origin"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -751,15 +740,10 @@
                             <span class="video-fuente">A.C.S. Calandria · Metropolitano</span>
                             <h3>Actuemos frente al acoso en el Metropolitano</h3>
                             <p>
-                                Iniciativa ciudadana que aborda la indiferencia en buses congestionados y
-                                promueve redes de solidaridad y acompañamiento seguro para las pasajeras.
+                                Iniciativa ciudadana que combate la indiferencia en buses llenos y
+                                promueve redes de apoyo y acompañamiento seguro.
                             </p>
-                            <a
-                                href="https://www.youtube.com/watch?v=mKdGXQYSTgE"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="video-link"
-                            >
+                            <a href="https://www.youtube.com/watch?v=mKdGXQYSTgE" target="_blank" rel="noopener noreferrer" class="video-link">
                                 Ver en YouTube ↗
                             </a>
                         </div>
@@ -768,65 +752,25 @@
             </div>
         </section>
 
-        <!-- 6. CÓMO FUNCIONA -->
-        <section class="seccion-problema" id="como-funciona">
-            <div class="problema-contenido contenedor">
-                <div class="problema-titulo">
-                    <span class="sobretitulo">A TU MANERA</span>
-                    <h2>Tu recorrido, tus decisiones.</h2>
-                    <p class="problema-sub">
-                        Un flujo pensado para actuar en segundos sin confrontación ni sobrecarga cognitiva.
-                    </p>
-                </div>
-
-                <div class="pasos-grid">
-                    <article class="paso-card">
-                        <span class="paso-num">1</span>
-                        <h3>Configura tu red</h3>
-                        <p>Registra a tus personas adultas de confianza y elige exactamente qué permisos tendrá cada una (alertas, viajes compartidos o ambos).</p>
-                    </article>
-                    <article class="paso-card">
-                        <span class="paso-num">2</span>
-                        <h3>Consulta antes de salir</h3>
-                        <p>Revisa reportes colaborativos por franja horaria en el mapa accesible y decide si deseas iniciar un viaje compartido temporal.</p>
-                    </article>
-                    <article class="paso-card">
-                        <span class="paso-num">3</span>
-                        <h3>Actúa con discreción</h3>
-                        <p>Si necesitas apoyo, activa la alerta silenciosa en un toque. Tu red recibe tu ubicación autorizada y puedes cerrarla solo con tu PIN.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. DEMOSTRACIÓN RÁPIDA DE ALERTA SOS (CON COLA OFFLINE Y PIN HU-012/014) -->
+        <!-- 6. DEMOSTRACIÓN DIRECTA DE ALERTA SOS -->
         <section class="seccion-demo" id="demo">
             <div class="demo-contenido contenedor">
                 <div class="demo-texto">
-                    <span class="sobretitulo">PRUEBA DIRECTA DE ALERTA</span>
-                    <h2>¿Cómo responde la alerta silenciosa?</h2>
+                    <span class="sobretitulo">PRUEBA RÁPIDA DE ALERTA</span>
+                    <h2>Siente cómo responde el botón de ayuda.</h2>
                     <p>
-                        Prueba el comportamiento del botón de alerta en un toque, incluso simulando
-                        pérdida de señal en estaciones o túneles (HU-007, HU-012, HU-013 y HU-014).
+                        Pruébalo con un solo toque, incluso simulando que pierdes señal en una estación
+                        o túnel. Para cancelar, ingresa el código discreto <code>1234</code>.
                     </p>
 
                     <ul class="demo-lista">
-                        <li>
-                            <span aria-hidden="true">✓</span>
-                            Activación silenciosa inmediata sin pasos previos
-                        </li>
-                        <li>
-                            <span aria-hidden="true">✓</span>
-                            Envío en cola si no tienes conexión a internet
-                        </li>
-                        <li>
-                            <span aria-hidden="true">✓</span>
-                            Cancelación protegida con código discreto (<code>1234</code>)
-                        </li>
+                        <li><span aria-hidden="true">✓</span> Envío inmediato sin sonidos ni alertas llamativas</li>
+                        <li><span aria-hidden="true">✓</span> Se guarda en cola si no tienes conexión</li>
+                        <li><span aria-hidden="true">✓</span> Solo tú puedes finalizarla con tu código personal</li>
                     </ul>
 
                     <a href="#app-interactiva" class="boton boton-claro-outline">
-                        Abrir la app completa con ambos roles →
+                        Abrir aplicación interactiva completa →
                     </a>
                 </div>
 
@@ -845,7 +789,7 @@
                         </div>
 
                         <h3>Tu espacio de ayuda</h3>
-                        <p>Pulsa el botón para simular el envío discreto a tu red de confianza.</p>
+                        <p>Pulsa el botón para simular el aviso a tu red de confianza.</p>
 
                         <button class="boton-sos" id="botonSOS" type="button">
                             <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -871,9 +815,8 @@
                             Cancelar con código discreto
                         </button>
 
-                        <!-- Validación de PIN discreto (corrige defecto D-07 / HU-012 CA01) -->
                         <div class="pin-demo-box" id="pinCancelarDemoWrap" hidden>
-                            <label for="pinCancelarDemo">Ingresa código discreto (prueba: <strong>1234</strong>)</label>
+                            <label for="pinCancelarDemo">Código discreto (prueba: <strong>1234</strong>)</label>
                             <div class="pin-demo-row">
                                 <input id="pinCancelarDemo" type="password" inputmode="numeric" maxlength="4" placeholder="1234">
                                 <button type="button" id="confirmarPinDemo" class="boton-pin-ok">Confirmar</button>
@@ -889,27 +832,22 @@
             </div>
         </section>
 
-        <!-- 8. EQUIPO AYNITECH -->
+        <!-- 7. EQUIPO AYNITECH (5 INTEGRANTES CENTRADOS PERFECTAMENTE) -->
         <section class="seccion-equipo" id="equipo">
             <div class="contenedor equipo-contenido">
                 <div class="encabezado-seccion equipo-encabezado">
                     <span class="sobretitulo">CONOCE A AYNITECH</span>
-                    <h2>Personas detrás de una idea que busca hacer la diferencia.</h2>
+                    <h2>El equipo detrás de WarmiKallpa.</h2>
                     <p>
-                        Equipo multidisciplinario de la Universidad Peruana de Ciencias Aplicadas (UPC)
-                        comprometido con la seguridad, accesibilidad y diseño centrado en las personas.
+                        Cinco estudiantes de la Universidad Peruana de Ciencias Aplicadas (UPC)
+                        unidos para construir una solución cercana, clara y segura.
                     </p>
                 </div>
 
                 <div class="equipo-grid">
                     <article class="integrante integrante-lider">
                         <div class="integrante-foto-contenedor">
-                            <img
-                                src="imagenes/equipo-luciana.jpg"
-                                alt="Luciana Andrea Cerreño Ronceros"
-                                class="integrante-foto"
-                                loading="lazy"
-                            >
+                            <img src="imagenes/equipo-luciana.jpg" alt="Luciana Andrea Cerreño Ronceros" class="integrante-foto" loading="lazy">
                             <span class="integrante-etiqueta">Team Leader</span>
                         </div>
                         <div class="integrante-info">
@@ -917,90 +855,68 @@
                             <h3>Luciana Andrea Cerreño Ronceros</h3>
                             <p class="integrante-carrera">Ingeniería de Sistemas de Información</p>
                             <p class="integrante-descripcion">
-                                Lidera la planificación y coordinación del equipo, supervisando los avances
-                                y la integración de entregables. Participa activamente en el diseño UX/UI,
-                                consolidación del informe y desarrollo web.
+                                Lidera la planificación, el diseño centrado en las usuarias y la integración
+                                general de la propuesta web y móvil.
                             </p>
                         </div>
                     </article>
 
                     <article class="integrante">
                         <div class="integrante-foto-contenedor">
-                            <img
-                                src="imagenes/equipo-shaell.jpg"
-                                alt="Shaell Andy Gutierrez Chancha"
-                                class="integrante-foto"
-                                loading="lazy"
-                            >
+                            <img src="imagenes/equipo-shaell.jpg" alt="Shaell Andy Gutierrez Chancha" class="integrante-foto" loading="lazy">
                         </div>
                         <div class="integrante-info">
                             <span class="integrante-rol">ACCESIBILIDAD Y ANÁLISIS UX</span>
                             <h3>Shaell Andy Gutierrez Chancha</h3>
                             <p class="integrante-carrera">Ingeniería de Sistemas de Información</p>
                             <p class="integrante-descripcion">
-                                Contribuye al análisis de necesidades de los usuarios y a los criterios
-                                de accesibilidad WCAG 2.2 AA: contraste, independencia del color,
-                                estructura semántica y objetivos táctiles.
+                                Especializado en contraste visual, lectura clara, accesibilidad inclusiva
+                                y análisis de necesidades de las pasajeras.
                             </p>
                         </div>
                     </article>
 
                     <article class="integrante">
                         <div class="integrante-foto-contenedor">
-                            <img
-                                src="imagenes/equipo-kevin.jpg"
-                                alt="Kevin Abel Granthon Bonilla"
-                                class="integrante-foto"
-                                loading="lazy"
-                            >
+                            <img src="imagenes/equipo-kevin.jpg" alt="Kevin Abel Granthon Bonilla" class="integrante-foto" loading="lazy">
                         </div>
                         <div class="integrante-info">
-                            <span class="integrante-rol">REQUERIMIENTOS Y VALIDACIÓN</span>
+                            <span class="integrante-rol">INVESTIGACIÓN Y VALIDACIÓN</span>
                             <h3>Kevin Abel Granthon Bonilla</h3>
                             <p class="integrante-carrera">Ingeniería de Software</p>
                             <p class="integrante-descripcion">
-                                Lidera el diseño de entrevistas, la definición y priorización de historias
-                                de usuario y la validación funcional con participantes reales.
+                                Encargado del diseño de entrevistas, definición de funcionalidades clave
+                                y pruebas de usabilidad con participantes reales.
                             </p>
                         </div>
                     </article>
 
                     <article class="integrante">
                         <div class="integrante-foto-contenedor">
-                            <img
-                                src="imagenes/equipo-joaquin.jpg"
-                                alt="Joaquín Leonardo Martinez Talavera"
-                                class="integrante-foto"
-                                loading="lazy"
-                            >
+                            <img src="imagenes/equipo-joaquin.jpg" alt="Joaquín Leonardo Martinez Talavera" class="integrante-foto" loading="lazy">
                         </div>
                         <div class="integrante-info">
-                            <span class="integrante-rol">ARQUITECTURA Y DESPLIEGUE</span>
+                            <span class="integrante-rol">SEGURIDAD Y DESPLIEGUE</span>
                             <h3>Joaquín Leonardo Martinez Talavera</h3>
                             <p class="integrante-carrera">Ingeniería de Sistemas de Información</p>
                             <p class="integrante-descripcion">
-                                Gestiona el repositorio, el despliegue web y el enfoque de seguridad y
-                                privacidad, asegurando coherencia entre necesidades, flujos y producto final.
+                                Responsable del repositorio, el despliegue web y el enfoque de privacidad
+                                y protección de datos personales.
                             </p>
                         </div>
                     </article>
 
                     <article class="integrante">
                         <div class="integrante-foto-contenedor">
-                            <img
-                                src="imagenes/equipo-josue.jpg"
-                                alt="Josué Artemio Romero Ayala"
-                                class="integrante-foto"
-                                loading="lazy"
-                            >
+                            <img src="imagenes/equipo-josue.jpg" alt="Josué Artemio Romero Ayala" class="integrante-foto" loading="lazy">
                         </div>
                         <div class="integrante-info">
-                            <span class="integrante-rol">PRODUCT UX/UI E IMPLEMENTACIÓN</span>
+                            <span class="integrante-rol">DISEÑO VISUAL E IMPLEMENTACIÓN</span>
                             <h3>Josué Artemio Romero Ayala</h3>
                             <p class="integrante-carrera">Ingeniería de Software</p>
                             <p class="integrante-descripcion">
-                                Desarrolla el benchmarking de referentes, la guía de estilos, la arquitectura
-                                de información y la implementación visual de componentes interactivos.
+                                Desarrolla la guía visual, los componentes interactivos y el estudio
+                                comparativo de soluciones de seguridad urbana.
                             </p>
                         </div>
                     </article>
@@ -1008,7 +924,7 @@
 
                 <div class="equipo-cierre">
                     <span aria-hidden="true">✦</span>
-                    <p>Cinco perspectivas, un mismo propósito: construir una experiencia que acompañe y brinde orientación.</p>
+                    <p>Cinco perspectivas, un mismo propósito: construir una experiencia que acompañe y brinde tranquilidad.</p>
                 </div>
             </div>
         </section>
@@ -1029,25 +945,24 @@
             <div class="footer-enlaces">
                 <h3>Explora</h3>
                 <a href="#funciones">Funciones</a>
-                <a href="#app-interactiva">App interactiva</a>
-                <a href="#mapa">Mapa de riesgo</a>
+                <a href="#app-interactiva">Usar la app</a>
+                <a href="#mapa">Mapa de calor</a>
                 <a href="#videos">Videos</a>
-                <a href="#como-funciona">Cómo funciona</a>
                 <a href="#equipo">Equipo</a>
             </div>
 
             <div class="footer-enlaces">
                 <h3>WarmiKallpa</h3>
-                <a href="#demo">Probar la alerta</a>
+                <a href="#demo">Probar alerta</a>
                 <a href="recursos.html">Recursos y canales oficiales</a>
-                <a href="confirmacion.html">Confirmación de pruebas</a>
+                <a href="confirmacion.html">Confirmación</a>
                 <a href="#inicio">Volver al inicio</a>
             </div>
         </div>
 
         <div class="footer-final contenedor">
             <p>© 2026 WarmiKallpa · AyniTech</p>
-            <p>Proyecto académico · 1ASI0784 HCI for UX Design · UPC</p>
+            <p>Proyecto académico · UPC</p>
         </div>
     </footer>
 
@@ -1058,7 +973,7 @@
         crossorigin=""
     ></script>
 
-    <!-- Scripts modulares del proyecto -->
+    <!-- Scripts del proyecto -->
     <script src="js/menu.js" defer></script>
     <script src="js/app.js" defer></script>
     <script src="js/prototipo.js" defer></script>

@@ -1,6 +1,4 @@
-/* ==========================================================================
-   WARMIKALLPA — NAVEGACIÓN ACCESIBLE Y MENÚ HAMBURGUESA SVG
-   ========================================================================== */
+/*  NAVEGACIÓN ACCESIBLE Y MENÚ HAMBURGUESA */
 
 document.addEventListener("DOMContentLoaded", () => {
     const toggle = document.getElementById("menuToggle");

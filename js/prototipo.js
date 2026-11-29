@@ -1,12 +1,9 @@
-/* ==========================================================================
-   WARMIKALLPA — APLICACIÓN MÓVIL INTERACTIVA 100% FUNCIONAL (S1 y S2)
-   Cubre: Login/Registro/Invitación, Permisos tipo OS, Alerta silenciosa +
-   Mensajería sincronizada, Viaje compartido, Mapa real Leaflet, Reportes
-   anónimos, Orientación, Historial, Resumen imprimible/PDF y Modo Discreto.
-   ========================================================================== */
+/* WARMIKALLPA — APLICACIÓN MÓVIL INTERACTIVA (PASAJERA Y CONTACTO DE CONFIANZA)
+   Sin jerga técnica · Mapa de calor + Rastreador · Chatbot integrado · Flujo
+   reforzado para localizar alertas, gestionar vinculaciones y ofrecer apoyo.*/
 
 document.addEventListener("DOMContentLoaded", () => {
-    const STORAGE_KEY = "wk_mobile_app_state_v2";
+    const STORAGE_KEY = "wk_mobile_app_state_v3";
     const $ = (id) => document.getElementById(id);
 
     function esc(str) {
@@ -35,9 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* ----------------------------------------------------------------------
-       1. ESTADO INICIAL Y PERSISTENCIA LOCAL
-    ---------------------------------------------------------------------- */
+    /* 1. ESTADO INICIAL Y PERSISTENCIA LOCAL */
     function createDefaultState() {
         return {
             session: {
@@ -66,9 +61,9 @@ document.addEventListener("DOMContentLoaded", () => {
             loginAttempts: { count: 0, lockedUntil: 0 },
             onboardingDone: { s1: false, s2: false },
             permissions: {
-                gps: "unset",          // unset | always | when_in_use | denied
-                notifications: "unset", // unset | always | denied
-                contacts: "unset"       // unset | always | denied
+                gps: "unset",
+                notifications: "unset",
+                contacts: "unset"
             },
             settings: {
                 discreetMode: false,
@@ -119,13 +114,16 @@ document.addEventListener("DOMContentLoaded", () => {
             reports: [
                 {
                     id: "rep-1",
+                    shortName: "Naranjal",
                     zone: "Estación Naranjal (Metropolitano)",
                     transport: "metropolitano",
                     slot: "manana",
                     level: "alto",
-                    levelLabel: "Riesgo alto",
+                    levelLabel: "Calor alto",
                     symbol: "▲",
-                    color: "#C82B42",
+                    colorHalo: "#FB7185",
+                    colorMedio: "#F43F5E",
+                    color: "#BE123C",
                     lat: -11.9818,
                     lng: -77.0588,
                     incidentType: "Tocamientos en embarque",
@@ -140,13 +138,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                     id: "rep-2",
+                    shortName: "Est. Central",
                     zone: "Estación Central · Centro de Lima",
                     transport: "metropolitano",
                     slot: "noche",
                     level: "medio",
-                    levelLabel: "Riesgo medio",
+                    levelLabel: "Moderado",
                     symbol: "●",
-                    color: "#D97706",
+                    colorHalo: "#FDBA74",
+                    colorMedio: "#FB923C",
+                    color: "#C2410C",
                     lat: -12.0567,
                     lng: -77.0365,
                     incidentType: "Acoso verbal e invasión de espacio",
@@ -161,13 +162,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                     id: "rep-3",
-                    zone: "Estación Bayóvar (Línea 1 Metro)",
+                    shortName: "Bayóvar",
+                    zone: "Estación Bayóvar (Metro Línea 1)",
                     transport: "metro",
                     slot: "manana",
                     level: "alto",
-                    levelLabel: "Riesgo alto",
+                    levelLabel: "Calor alto",
                     symbol: "▲",
-                    color: "#C82B42",
+                    colorHalo: "#FB7185",
+                    colorMedio: "#F43F5E",
+                    color: "#BE123C",
                     lat: -11.9585,
                     lng: -76.9936,
                     incidentType: "Roces no consentidos",
@@ -182,16 +186,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                     id: "rep-4",
+                    shortName: "Miraflores",
                     zone: "Estación Ricardo Palma · Miraflores",
                     transport: "metropolitano",
                     slot: "tarde",
                     level: "bajo",
-                    levelLabel: "Riesgo bajo",
+                    levelLabel: "Bajo",
                     symbol: "✓",
-                    color: "#1D7A56",
+                    colorHalo: "#86EFAC",
+                    colorMedio: "#4ADE80",
+                    color: "#15803D",
                     lat: -12.1190,
                     lng: -77.0291,
-                    incidentType: "Miradas persistentes / acoso expresivo",
+                    incidentType: "Miradas persistentes",
                     description: "Situación incómoda en paradero externo.",
                     anonymous: true,
                     authorEmail: "otra4@correo.pe",
@@ -203,17 +210,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                     id: "rep-5",
+                    shortName: "Ceres · Ate",
                     zone: "Paradero Ceres · Ate",
                     transport: "corredores",
                     slot: "noche",
                     level: "sindatos",
                     levelLabel: "Sin datos",
                     symbol: "○",
-                    color: "#6E687C",
+                    colorHalo: "#CBD5E1",
+                    colorMedio: "#94A3B8",
+                    color: "#64748B",
                     lat: -12.0260,
                     lng: -76.9170,
                     incidentType: "Sin reportes suficientes",
-                    description: "Zona con datos insuficientes; no implica garantía de seguridad.",
+                    description: "Zona con pocos datos; esto no garantiza seguridad.",
                     anonymous: true,
                     authorEmail: "sistema",
                     date: "Actualizado Nov 2026",
@@ -221,6 +231,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     confirmedBy: [],
                     flagged: false,
                     helpPoint: "Comisaría de Vitarte (600 m)"
+                }
+            ],
+            botMessages: [
+                {
+                    sender: "bot",
+                    text: "Hola, soy el asistente de WarmiKallpa. Puedo ayudarte a usar la app, encontrar el mapa de calor, compartir un viaje o saber cómo actuar ante una emergencia. ¿Qué necesitas?",
+                    time: nowTime()
                 }
             ],
             savedTips: [],
@@ -249,6 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let historyFilter = "todos";
     let appMapFilterTransport = "todos";
     let appMapFilterSlot = "todos";
+    let selectedRadarId = null;
 
     function saveState() {
         try {
@@ -258,16 +276,14 @@ document.addEventListener("DOMContentLoaded", () => {
         updateStatusChrome();
     }
 
-    /* ----------------------------------------------------------------------
-       2. UTILIDADES DE INTERFAZ: TOAST, RELOJ, MODALES DE PERMISOS Y ONBOARDING
-    ---------------------------------------------------------------------- */
+    /*  2. TOAST, RELOJ, MODALES DE PERMISOS Y BIENVENIDA*/
     let toastTimer = null;
     function showToast(message, isAlert = false) {
         const toast = $("wkToast");
         if (!toast) return;
         const text =
             state.settings.discreetMode && isAlert
-                ? "Actualización de actividad registrada."
+                ? "Actividad actualizada."
                 : message;
         toast.textContent = text;
         toast.classList.toggle("is-alert", isAlert && !state.settings.discreetMode);
@@ -289,7 +305,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const phone = $("wkPhone");
         const gpsEl = $("wkStatusGps");
         const netEl = $("wkStatusNet");
-        const rolePill = $("wkRolePill");
         const badgeInicio = $("wkBadgeInicio");
 
         if (phone) phone.classList.toggle("is-discreet", Boolean(state.settings.discreetMode));
@@ -303,16 +318,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (netEl) {
             netEl.textContent = state.settings.offlineSim ? "Sin red" : "5G";
             netEl.classList.toggle("is-off", Boolean(state.settings.offlineSim));
-        }
-
-        if (rolePill) {
-            if (state.session.loggedIn) {
-                rolePill.hidden = false;
-                rolePill.textContent = state.session.role === "s1" ? "S1" : "S2";
-                rolePill.classList.toggle("is-s2", state.session.role === "s2");
-            } else {
-                rolePill.hidden = true;
-            }
         }
 
         if (badgeInicio) {
@@ -332,46 +337,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (state.activeAlert) {
             dot.classList.add("is-alert");
-            title.textContent = `Alerta activa · ${state.activeAlert.id}`;
+            title.textContent = `Alerta en curso · ${state.activeAlert.id}`;
             text.textContent =
-                `Estado: ${state.activeAlert.statusLabel}. ${state.activeAlert.messages.length} mensaje(s) sincronizados. Cambia de rol para verlo desde la otra cuenta.`;
+                `${state.activeAlert.statusLabel}. Cambia de perfil para ver cómo la recibe la otra persona.`;
         } else if (state.activeTrip) {
             dot.classList.remove("is-alert");
-            title.textContent = "Viaje compartido en curso";
+            title.textContent = "Viaje compartido activo";
             text.textContent = `${state.activeTrip.origin} → ${state.activeTrip.destination} (Llegada est.: ${state.activeTrip.eta}).`;
         } else if (state.session.loggedIn) {
             dot.classList.remove("is-alert");
             title.textContent = `Sesión activa: ${state.session.name}`;
             text.textContent =
                 state.session.role === "s1"
-                    ? "Rol Usuaria Principal (S1). Puedes activar una alerta, compartir viaje o reportar en el mapa."
-                    : "Rol Usuario de Confianza (S2). A la espera de alertas o viajes compartidos autorizados.";
+                    ? "Perfil Pasajera. Puedes pedir ayuda silenciosa, explorar el mapa de calor o compartir tu viaje."
+                    : "Perfil Contacto de confianza. Aquí recibirás alertas y podrás ver la ubicación autorizada.";
         } else {
             dot.classList.remove("is-alert");
-            title.textContent = "Estado sincronizado local";
-            text.textContent = "Sin alertas activas. Usa los accesos rápidos para probar Usuaria (S1) o Contacto (S2).";
+            title.textContent = "Listo para empezar";
+            text.textContent = "Elige «Soy pasajera» o «Soy contacto de confianza» para probar la app.";
         }
     }
 
-    /* Modal realista de permisos del sistema (HU-004) */
+    /* Modal realista de permisos */
     const permissionMeta = {
         gps: {
             icon: "📍",
-            title: "¿Permitir que WarmiKallpa acceda a tu ubicación?",
-            desc: "Se usa solo cuando activas una alerta silenciosa, consultas tu posición en el mapa o inicias un viaje compartido voluntario.",
-            impact: "Si eliges «Ahora no», la alerta se enviará sin coordenadas automáticas y podrás elegir zonas manualmente."
+            title: "¿Permitir acceso a tu ubicación?",
+            desc: "Se usa solo cuando pides ayuda, ubicas estaciones cercanas o compartes un viaje.",
+            impact: "Si eliges «Ahora no», podrás seguir usando la app eligiendo zonas manualmente."
         },
         notifications: {
             icon: "🔔",
-            title: "¿Permitir notificaciones discretas de WarmiKallpa?",
-            desc: "Permite recibir confirmaciones de envío, avisos de tus contactos de confianza y alertas de proximidad.",
-            impact: "Si eliges «Ahora no», verás los avisos únicamente al abrir la aplicación."
+            title: "¿Permitir notificaciones discretas?",
+            desc: "Te avisarán de forma silenciosa cuando tus contactos respondan o te acerques a zonas con reportes.",
+            impact: "Si eliges «Ahora no», verás los avisos solo cuando abras la aplicación."
         },
         contacts: {
             icon: "👥",
-            title: "¿Permitir acceso a tus contactos para tu red de confianza?",
-            desc: "Facilita seleccionar familiares o amistades adultas sin escribir cada número manualmente.",
-            impact: "Si eliges «Ahora no», podrás registrar tus contactos de confianza escribiendo su nombre y celular."
+            title: "¿Permitir acceso a tus contactos?",
+            desc: "Facilita añadir familiares o amistades de confianza sin escribir sus números uno por uno.",
+            impact: "Si eliges «Ahora no», podrás ingresar el nombre y celular manualmente."
         }
     };
 
@@ -395,7 +400,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const btnUse = $("wkPermAllowUse");
         if (btnUse) btnUse.hidden = key !== "gps";
-
         modal.hidden = false;
     }
 
@@ -406,9 +410,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const labelMap = {
                 always: "Permitido siempre",
                 when_in_use: "Permitido al usar la app",
-                denied: "Denegado (puedes cambiarlo en Configuración)"
+                denied: "Ahora no (puedes activarlo luego en Configuración)"
             };
-            showToast(`Permiso de ${activePermKey.toUpperCase()}: ${labelMap[value]}`);
+            showToast(`Permiso actualizado: ${labelMap[value]}`);
         }
         $("wkPermissionModal").hidden = true;
         const cb = permissionCallback;
@@ -422,40 +426,40 @@ document.addEventListener("DOMContentLoaded", () => {
     $("wkPermAllowUse")?.addEventListener("click", () => resolvePermission("when_in_use"));
     $("wkPermDeny")?.addEventListener("click", () => resolvePermission("denied"));
 
-    /* Onboarding en 3 pasos (HU-004) */
+    /* Bienvenida rápida de 3 pasos */
     const onboardingStepsS1 = [
         {
             icon: "🛡️",
-            title: "Alerta silenciosa en 1 toque",
-            desc: "Activa una alerta discreta sin sonidos ni confrontación. Incluso sin internet queda en cola hasta recuperar señal."
+            title: "Pide ayuda en 1 toque",
+            desc: "Pulsa el botón «Pedir ayuda» en Inicio para avisar en silencio a tus personas de confianza."
         },
         {
-            icon: "🗺️",
-            title: "Mapa colaborativo accesible",
-            desc: "Consulta zonas de Lima Metropolitana por horario y transporte usando color, íconos y texto claro."
+            icon: "🔥",
+            title: "Rastrea el mapa de calor",
+            desc: "En «Explorar» verás las zonas con mayor concentración de reportes en Lima antes de viajar."
         },
         {
-            icon: "🤝",
-            title: "Tú controlas tu privacidad",
-            desc: "Elige qué contactos adultos reciben alertas o viajes compartidos y revoca el acceso cuando decidas."
+            icon: "🔒",
+            title: "Tú decides qué compartir",
+            desc: "Tu ubicación solo se comparte mientras una alerta o viaje esté activo. Nunca de forma permanente."
         }
     ];
 
     const onboardingStepsS2 = [
         {
             icon: "🔔",
-            title: "Acompañamiento responsable",
-            desc: "Recibirás alertas y ubicaciones únicamente cuando tu familiar o amiga autorice compartirlas."
+            title: "Recibe alertas claras",
+            desc: "En «Inicio» aparecerá al instante si tu persona vinculada pide ayuda o comparte su viaje."
         },
         {
             icon: "📍",
-            title: "Información clara para ayudar",
-            desc: "Consulta la ubicación autorizada, el estado del viaje y responde con mensajes rápidos de contención."
+            title: "Localiza su ubicación autorizada",
+            desc: "Con un toque podrás abrir su posición en el mapa mientras la alerta o viaje siga activo."
         },
         {
-            icon: "🔒",
-            title: "Privacidad garantizada",
-            desc: "Al finalizar una alerta o viaje compartido, el acceso a la ubicación se detiene automáticamente."
+            icon: "🤝",
+            title: "Apoya con calma y respeto",
+            desc: "Consulta la guía «Cómo ayudar» y gestiona o finaliza tu vinculación cuando quieras."
         }
     ];
 
@@ -476,10 +480,9 @@ document.addEventListener("DOMContentLoaded", () => {
         $("wkOnbIcon").textContent = step.icon;
         $("wkOnbTitle").textContent = step.title;
         $("wkOnbDesc").textContent = step.desc;
-        $("wkOnbNext").textContent = onbIndex === steps.length - 1 ? "Configurar permisos" : "Siguiente";
+        $("wkOnbNext").textContent = onbIndex === steps.length - 1 ? "Empezar ahora" : "Siguiente";
 
-        const dots = $("wkOnbDots");
-        dots.innerHTML = steps
+        $("wkOnbDots").innerHTML = steps
             .map((_, idx) => `<span class="wk-onb-dot ${idx === onbIndex ? "is-active" : ""}"></span>`)
             .join("");
     }
@@ -490,10 +493,7 @@ document.addEventListener("DOMContentLoaded", () => {
         saveState();
         $("wkOnboardingModal").hidden = true;
 
-        if (!runPermissions) {
-            showToast("Puedes revisar el onboarding y permisos en Configuración.");
-            return;
-        }
+        if (!runPermissions) return;
 
         if (state.permissions.gps === "unset" && role === "s1") {
             requestPermissionModal("gps", () => {
@@ -518,7 +518,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $("wkOnbSkip")?.addEventListener("click", () => finishOnboarding(false));
 
-    /* Modal genérico reutilizable */
+    /* Modal genérico */
     function openGenericModal(title, htmlContent) {
         $("wkGenTitle").textContent = title;
         $("wkGenBody").innerHTML = htmlContent;
@@ -531,9 +531,113 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $("wkGenClose")?.addEventListener("click", closeGenericModal);
 
-    /* ----------------------------------------------------------------------
-       3. AUTENTICACIÓN, REGISTRO E INVITACIÓN S2 (HU-001, HU-002, HU-003, HU-006)
-    ---------------------------------------------------------------------- */
+    /* 3. CHATBOT ASISTENTE DE APOYO INTEGRADO (MODAL FLOTANTE Y EXPLORAR) */
+    function getBotReply(query) {
+        const q = query.toLowerCase();
+        if (/peligro|ahora|urgente|acoso|toc|sigu|miedo|ayuda ya/.test(q)) {
+            return "Si estás en riesgo ahora, prioriza ponerte a salvo: acércate al personal de la estación, al conductor o a un lugar concurrido. Puedes activar el botón «Pedir ayuda» en Inicio o llamar directamente al 105 (Policía).";
+        }
+        if (/entrar|usar|funciona|empez|perd|edad|dificil|como/.test(q)) {
+            return "Es muy sencillo: en la barra inferior tienes 4 botones claros. Usa «Inicio» para pedir ayuda o ver alertas, «Explorar» para el mapa de calor, «Configuración» para permisos y «Perfil» para tus contactos.";
+        }
+        if (/mapa|calor|zona|riesgo|estaci|rastrear/.test(q)) {
+            return "En la pestaña «Explorar» puedes ver el mapa de calor de Lima. Los tonos rojos indican mayor concentración de reportes y puedes tocar los botones de cada estación para enfocarla automáticamente.";
+        }
+        if (/vincul|contacto|desvincul|familia|pareja|compart/.test(q)) {
+            return "Tu ubicación solo se comparte cuando tú inicias un viaje o activas una alerta, nunca de forma permanente. Si eres contacto de confianza, puedes ver o finalizar tu vinculación en «Perfil» o desde el botón de Inicio.";
+        }
+        if (/denunci|policia|105|100|atu|mimp|canal|recurso/.test(q)) {
+            return "Canales oficiales en Perú: Policía Nacional (105, emergencias 24 h), Línea 100 del MIMP (orientación gratuita 24 h) y personal orientador de la ATU en estaciones del Metropolitano y corredores.";
+        }
+        if (/discreto|ocult|silenc|pin|codigo|cancel/.test(q)) {
+            return "Puedes activar el «Modo discreto» desde el ícono del ojo arriba o en Configuración para usar tonos neutros. Para cancelar una alerta activa de prueba, ingresa el código 1234.";
+        }
+        return "Puedo orientarte sobre cómo usar la app, el botón de ayuda silenciosa, el mapa de calor, cómo responder como contacto de confianza o los canales oficiales (105 y Línea 100). ¿Qué tema deseas consultar?";
+    }
+
+    function pushBotConversation(userText) {
+        const clean = userText.trim();
+        if (!clean) return;
+        state.botMessages.push({ sender: "user", text: clean, time: nowTime() });
+        state.botMessages.push({ sender: "bot", text: getBotReply(clean), time: nowTime() });
+        if (state.botMessages.length > 24) {
+            state.botMessages = state.botMessages.slice(-24);
+        }
+        saveState();
+    }
+
+    function renderChatbotHtml(prefix) {
+        const msgsHtml = state.botMessages
+            .map(
+                (m) => `
+                <div class="wk-msg wk-msg-${m.sender}">
+                    <div>${esc(m.text)}</div>
+                    <span class="wk-msg-meta">${m.sender === "user" ? "Tú" : "Asistente WarmiKallpa"} · ${esc(m.time)}</span>
+                </div>
+            `
+            )
+            .join("");
+
+        return `
+            <div class="wk-info-note">
+                Respuestas guiadas de apoyo inmediato. En emergencias reales acude al personal autorizado o llama al 105.
+            </div>
+            <div class="wk-msg-feed" id="${prefix}Feed">${msgsHtml}</div>
+            <div class="wk-quick-chips" aria-label="Consultas rápidas">
+                <button type="button" class="wk-chip-btn" data-${prefix}-q="Estoy en peligro ahora">Necesito ayuda ahora</button>
+                <button type="button" class="wk-chip-btn" data-${prefix}-q="¿Cómo uso la aplicación?">¿Cómo usar la app?</button>
+                <button type="button" class="wk-chip-btn" data-${prefix}-q="¿Qué información se comparte con mis contactos?">Privacidad y contactos</button>
+                <button type="button" class="wk-chip-btn" data-${prefix}-q="¿Cómo funciona el mapa de calor?">Mapa de calor</button>
+            </div>
+            <form class="wk-inline-form" id="${prefix}Form">
+                <label class="sr-only" for="${prefix}Input">Escribe tu pregunta</label>
+                <input id="${prefix}Input" type="text" maxlength="220" placeholder="Escribe tu consulta…" required>
+                <button type="submit" class="wk-btn wk-btn-primary wk-btn-sm">Enviar</button>
+            </form>
+        `;
+    }
+
+    function bindChatbotEvents(container, prefix, onRefresh) {
+        const feed = $(`${prefix}Feed`);
+        if (feed) feed.scrollTop = feed.scrollHeight;
+
+        container.querySelectorAll(`[data-${prefix}-q]`).forEach((btn) => {
+            btn.addEventListener("click", () => {
+                pushBotConversation(btn.getAttribute(`data-${prefix}-q`));
+                onRefresh();
+            });
+        });
+
+        $(`${prefix}Form`)?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const inp = $(`${prefix}Input`);
+            if (!inp || !inp.value.trim()) return;
+            pushBotConversation(inp.value);
+            onRefresh();
+        });
+    }
+
+    function openChatbotModal() {
+        openGenericModal("Asistente de apoyo", renderChatbotHtml("modalBot"));
+        bindChatbotEvents($("wkGenBody"), "modalBot", openChatbotModal);
+    }
+
+    $("wkChatFab")?.addEventListener("click", openChatbotModal);
+
+    /* 4. ACCESO SIMPLE Y FORMULARIOS DESPLEGABLES */
+    const toggleManualBtn = $("btnToggleManualAuth");
+    const manualBox = $("wkManualAuthBox");
+
+    toggleManualBtn?.addEventListener("click", () => {
+        if (!manualBox) return;
+        const opening = manualBox.hidden;
+        manualBox.hidden = !opening;
+        toggleManualBtn.setAttribute("aria-expanded", String(opening));
+        toggleManualBtn.textContent = opening
+            ? "Ocultar opciones con correo y código ▴"
+            : "Ingresar con correo, crear cuenta o usar código de invitación ▾";
+    });
+
     const authTabs = document.querySelectorAll("[data-auth-mode]");
     const loginForm = $("wkLoginForm");
     const registerForm = $("wkRegisterForm");
@@ -580,8 +684,8 @@ document.addEventListener("DOMContentLoaded", () => {
         signInUser(user, true);
         showToast(
             role === "s1"
-                ? `Sesión iniciada como ${user.name} (Usuaria S1)`
-                : `Sesión iniciada como ${user.name} (Contacto de confianza S2)`
+                ? `Hola, ${user.name}. Entraste como Pasajera.`
+                : `Hola, ${user.name}. Entraste como Contacto de confianza.`
         );
     }
 
@@ -601,7 +705,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const target = state.users.find((u) => u.role === nextRole);
         if (target) {
             signInUser(target, false);
-            showToast(`Cambiaste a ${target.name} (${nextRole.toUpperCase()})`);
+            showToast(
+                nextRole === "s1"
+                    ? `Cambiaste a Pasajera (${target.name})`
+                    : `Cambiaste a Contacto de confianza (${target.name})`
+            );
         }
     });
 
@@ -616,7 +724,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     });
 
-    /* Login con validación y bloqueo tras 3 intentos fallidos (HU-002) */
     loginForm?.addEventListener("submit", (event) => {
         event.preventDefault();
         const err = $("loginError");
@@ -624,7 +731,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (state.loginAttempts.lockedUntil > now) {
             const secs = Math.ceil((state.loginAttempts.lockedUntil - now) / 1000);
-            err.textContent = `Acceso bloqueado temporalmente por intentos fallidos. Espera ${secs}s o recupera tu contraseña.`;
+            err.textContent = `Acceso bloqueado temporalmente. Espera ${secs}s o recupera tu contraseña.`;
             err.hidden = false;
             return;
         }
@@ -638,9 +745,9 @@ document.addEventListener("DOMContentLoaded", () => {
             if (state.loginAttempts.count >= 3) {
                 state.loginAttempts.lockedUntil = Date.now() + 30000;
                 state.loginAttempts.count = 0;
-                err.textContent = "Demasiados intentos fallidos. Acceso bloqueado por 30 segundos.";
+                err.textContent = "Varios intentos fallidos. Acceso bloqueado por 30 segundos.";
             } else {
-                err.textContent = "Correo o contraseña incorrectos. Verifica tus datos.";
+                err.textContent = "Correo o contraseña incorrectos.";
             }
             err.hidden = false;
             saveState();
@@ -652,13 +759,12 @@ document.addEventListener("DOMContentLoaded", () => {
         signInUser(found, true);
     });
 
-    /* Recuperar contraseña (HU-003) */
     $("btnForgotPass")?.addEventListener("click", () => {
         openGenericModal(
             "Recuperar contraseña",
             `
-            <p style="font-size:13.5px;color:#5B5470;margin-bottom:10px;">
-                Ingresa tu correo registrado. Te enviaremos un enlace temporal (vigente 15 min) para crear una nueva contraseña.
+            <p style="font-size:13.5px;color:#5A526E;margin-bottom:8px;">
+                Ingresa tu correo registrado para recibir un enlace temporal de restablecimiento.
             </p>
             <form id="wkRecoverForm" class="wk-form">
                 <div class="wk-field">
@@ -679,12 +785,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 msg.hidden = false;
                 return;
             }
-            msg.textContent = `Si ${email} está registrado, recibirás un enlace de restablecimiento válido por 15 minutos.`;
+            msg.textContent = `Si ${email} tiene cuenta, enviamos un enlace temporal vigente por 15 minutos.`;
             msg.hidden = false;
         });
     });
 
-    /* Registro de nueva usuaria (HU-001) */
     registerForm?.addEventListener("submit", (event) => {
         event.preventDefault();
         const err = $("regError");
@@ -695,12 +800,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const isAdult = $("regAdult").checked;
 
         if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            err.textContent = "Ingresa tu nombre completo y un correo electrónico válido.";
+            err.textContent = "Ingresa tu nombre completo y un correo válido.";
             err.hidden = false;
             return;
         }
         if (!/^9\d{8}$/.test(phone)) {
-            err.textContent = "Ingresa un número de celular válido en Perú (9 dígitos, inicia en 9).";
+            err.textContent = "Ingresa un número de celular peruano válido (9 dígitos).";
             err.hidden = false;
             return;
         }
@@ -710,12 +815,12 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
         if (!isAdult) {
-            err.textContent = "WarmiKallpa está disponible únicamente para personas mayores de 18 años.";
+            err.textContent = "WarmiKallpa está disponible solo para mayores de 18 años.";
             err.hidden = false;
             return;
         }
         if (state.users.some((u) => u.email.toLowerCase() === email)) {
-            err.textContent = "Este correo electrónico ya está registrado. Intenta iniciar sesión.";
+            err.textContent = "Ese correo ya tiene una cuenta registrada.";
             err.hidden = false;
             return;
         }
@@ -725,11 +830,10 @@ document.addEventListener("DOMContentLoaded", () => {
         state.onboardingDone.s1 = false;
         err.hidden = true;
         registerForm.reset();
-        showToast("Cuenta creada con éxito. ¡Bienvenida a WarmiKallpa!");
+        showToast("Cuenta creada con éxito.");
         signInUser(newUser, true);
     });
 
-    /* Aceptar invitación como Contacto de Confianza S2 (HU-006) */
     inviteForm?.addEventListener("submit", (event) => {
         event.preventDefault();
         const err = $("invError");
@@ -739,33 +843,25 @@ document.addEventListener("DOMContentLoaded", () => {
         const adult = $("invAdult").checked;
 
         if (code !== "WK-INV-2026") {
-            err.textContent = "Código de invitación inválido o expirado. Usa WK-INV-2026 para la prueba.";
+            err.textContent = "Código inválido o expirado. Usa WK-INV-2026 para la prueba.";
             err.hidden = false;
             return;
         }
         if (!name || !/^9\d{8}$/.test(phone)) {
-            err.textContent = "Ingresa tu nombre y un número de celular válido de 9 dígitos.";
+            err.textContent = "Ingresa tu nombre y celular válido de 9 dígitos.";
             err.hidden = false;
             return;
         }
         if (!adult) {
-            err.textContent = "Debes confirmar que eres mayor de 18 años para vincularte.";
+            err.textContent = "Confirma que eres mayor de 18 años para continuar.";
             err.hidden = false;
             return;
         }
 
         const email = `${name.toLowerCase().replace(/\s+/g, ".")}@confianza.pe`;
-        const newContactUser = {
-            email,
-            pass: "Confianza2026!",
-            role: "s2",
-            name,
-            phone
-        };
+        const newContactUser = { email, pass: "Confianza2026!", role: "s2", name, phone };
 
-        if (!state.users.some((u) => u.email === email)) {
-            state.users.push(newContactUser);
-        }
+        if (!state.users.some((u) => u.email === email)) state.users.push(newContactUser);
         if (!state.contacts.some((c) => c.phone === phone)) {
             state.contacts.push({
                 id: `c-${Date.now()}`,
@@ -781,19 +877,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         err.hidden = true;
         inviteForm.reset();
-        showToast("Invitación aceptada. Se notificó a Marilyn Verona.");
+        showToast("Invitación aceptada. Ya estás vinculado con Marilyn.");
         signInUser(newContactUser, true);
     });
 
-    /* ----------------------------------------------------------------------
-       4. SHELL Y BOTTOM NAVIGATION BAR (Inicio, Explorar, Configuración, Perfil)
-    ---------------------------------------------------------------------- */
+    /* 5. NAVEGACIÓN PRINCIPAL (BOTTOM NAVIGATION BAR)*/
     const navItems = document.querySelectorAll(".wk-nav-item[data-tab]");
 
     function switchTab(tabName) {
         currentTab = tabName;
-        const views = ["inicio", "explorar", "configuracion", "perfil"];
-        views.forEach((v) => {
+        ["inicio", "explorar", "configuracion", "perfil"].forEach((v) => {
             const el = document.querySelector(`[data-app-view="${v}"]`);
             if (el) el.hidden = v !== tabName;
         });
@@ -805,22 +898,23 @@ document.addEventListener("DOMContentLoaded", () => {
             else btn.removeAttribute("aria-current");
         });
 
+        const firstName = state.session.name.split(" ")[0] || "Hola";
         const titleMap = {
             inicio: state.settings.discreetMode
-                ? "Resumen diario"
+                ? "Notas rápidas"
                 : state.session.role === "s1"
-                ? `Hola, ${state.session.name.split(" ")[0]}`
-                : `Red de apoyo · ${state.session.name.split(" ")[0]}`,
-            explorar: state.session.role === "s1" ? "Explorar y Mapa" : "Seguimiento y Guía",
+                ? `Hola, ${firstName}`
+                : `Acompañamiento · ${firstName}`,
+            explorar: state.session.role === "s1" ? "Mapa de calor y apoyo" : "Ubicación y guía",
             configuracion: "Configuración",
             perfil: "Mi Perfil"
         };
 
         $("wkHeaderKicker").textContent = state.settings.discreetMode
-            ? "NOTAS DE VIAJE"
+            ? "MODO DISCRETO"
             : state.session.role === "s1"
-            ? "USUARIA PRINCIPAL · S1"
-            : "CONTACTO DE CONFIANZA · S2";
+            ? "PASAJERA"
+            : "CONTACTO DE CONFIANZA";
         $("wkHeaderTitle").textContent = titleMap[tabName] || "WarmiKallpa";
 
         if (tabName === "inicio") renderInicio();
@@ -844,6 +938,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $("wkViewAuth").hidden = logged;
         $("wkAppHeader").hidden = !logged;
         $("wkBottomNav").hidden = !logged;
+        if ($("wkChatFab")) $("wkChatFab").hidden = !logged;
 
         if (!logged) {
             ["inicio", "explorar", "configuracion", "perfil"].forEach((v) => {
@@ -857,23 +952,23 @@ document.addEventListener("DOMContentLoaded", () => {
         updateExternalSyncPanel();
     }
 
-    /* ----------------------------------------------------------------------
-       5. PANTALLA INICIO (S1: ALERTA + MENSAJES + VIAJE | S2: ALERTAS RECIBIDAS)
-    ---------------------------------------------------------------------- */
-    function activateSilentAlert() {
-        if (state.settings.practiceMode) {
-            showToast("Modo práctica: alerta simulada correctamente. No se notificó a ningún contacto.");
+    /*6. PANTALLA INICIO (SIMPLIFICADA Y CLARA PARA AMBOS PERFILES) */
+    function activateSilentAlert(forceOnlineDemo = false) {
+        if (state.settings.practiceMode && !forceOnlineDemo) {
+            showToast("Modo práctica: alerta simulada sin avisar a tus contactos.");
             return;
         }
 
         const authorizedContacts = state.contacts.filter((c) => c.status === "Aceptado" && c.canAlert);
         const gpsAllowed =
-            state.permissions.gps === "always" || state.permissions.gps === "when_in_use";
+            forceOnlineDemo ||
+            state.permissions.gps === "always" ||
+            state.permissions.gps === "when_in_use";
 
         const code = `WK-2026-${String(state.alertCounter).padStart(3, "0")}`;
         state.alertCounter += 1;
 
-        const isOffline = Boolean(state.settings.offlineSim);
+        const isOffline = !forceOnlineDemo && Boolean(state.settings.offlineSim);
         const timestamp = nowDateTime();
         const shortTime = nowTime();
 
@@ -883,11 +978,11 @@ document.addEventListener("DOMContentLoaded", () => {
             shortTime,
             status: isOffline ? "en_cola" : "enviada",
             statusLabel: isOffline
-                ? "En cola (sin conexión) · se enviará al reconectar"
-                : `Enviada a ${authorizedContacts.length} contacto(s) autorizado(s)`,
+                ? "Sin señal · se enviará automáticamente al reconectarte"
+                : `Enviada a ${authorizedContacts.length} contacto(s) de confianza`,
             locationName: gpsAllowed
                 ? state.lastLocation.name
-                : "Ubicación no autorizada (GPS desactivado)",
+                : "Ubicación no autorizada",
             lat: gpsAllowed ? state.lastLocation.lat : null,
             lng: gpsAllowed ? state.lastLocation.lng : null,
             gpsAuthorized: gpsAllowed,
@@ -898,8 +993,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     sender: "sys",
                     author: "WarmiKallpa",
                     text: isOffline
-                        ? `Alerta ${code} guardada localmente sin conexión. Se enviará automáticamente al recuperar señal.`
-                        : `Alerta silenciosa ${code} enviada a ${authorizedContacts.map((c) => c.name).join(", ") || "sin contactos"}.`,
+                        ? `Alerta ${code} guardada sin conexión. Se enviará al recuperar señal.`
+                        : `Alerta silenciosa ${code} enviada desde ${gpsAllowed ? state.lastLocation.name : "ubicación privada"}.`,
                     time: shortTime
                 }
             ]
@@ -911,7 +1006,7 @@ document.addEventListener("DOMContentLoaded", () => {
             type: "alerta",
             title: `Alerta silenciosa · ${alertObj.locationName}`,
             date: timestamp,
-            status: isOffline ? "En cola (offline)" : "Activa",
+            status: isOffline ? "En cola (sin señal)" : "Activa",
             location: alertObj.locationName,
             notes: "",
             evidence: []
@@ -921,8 +1016,8 @@ document.addEventListener("DOMContentLoaded", () => {
         renderInicio();
         showToast(
             isOffline
-                ? "Sin conexión. Tu alerta quedó en cola y saldrá al reconectarte."
-                : `Alerta ${code} enviada discretamente.`,
+                ? "Sin conexión. Tu alerta saldrá en cuanto recuperes señal."
+                : `Alerta ${code} enviada en silencio.`,
             true
         );
     }
@@ -941,15 +1036,14 @@ document.addEventListener("DOMContentLoaded", () => {
         if (senderRole === "s2") {
             state.activeAlert.seenByContact = true;
             state.activeAlert.status = "recibida_s2";
-            state.activeAlert.statusLabel = `Recibida y respondida por ${state.session.name}`;
+            state.activeAlert.statusLabel = `Respondida por ${state.session.name}`;
         }
 
         saveState();
         renderInicio();
-        showToast("Mensaje enviado y sincronizado.");
+        showToast("Mensaje enviado.");
     }
 
-    /* Cancelación de alerta con PIN discreto (HU-012) */
     function openPinModal() {
         $("wkPinInput").value = "";
         $("wkPinError").hidden = true;
@@ -965,7 +1059,7 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         const code = $("wkPinInput").value.trim();
         if (code !== state.settings.cancelPin) {
-            $("wkPinError").textContent = "Código incorrecto. La alerta continúa activa por seguridad.";
+            $("wkPinError").textContent = "Código incorrecto. La alerta continúa activa.";
             $("wkPinError").hidden = false;
             return;
         }
@@ -978,17 +1072,16 @@ document.addEventListener("DOMContentLoaded", () => {
             saveState();
             $("wkPinModal").hidden = true;
             renderInicio();
-            showToast("Alerta finalizada. Se avisó discretamente a tus contactos.");
+            showToast("Alerta finalizada. Avisamos a tus contactos que estás bien.");
 
-            // Ofrecer guía post-incidente sin obligar (HU-033 CA02)
             openGenericModal(
                 "Alerta finalizada",
                 `
-                <p style="font-size:13.5px;color:#5B5470;">
-                    Dejamos de compartir tu ubicación y avisamos discretamente a tus contactos que estás a salvo.
+                <p style="font-size:13.5px;color:#5A526E;">
+                    Dejamos de compartir tu ubicación y avisamos discretamente a tu red de confianza.
                 </p>
                 <div class="wk-info-note">
-                    Cuando estés en un lugar seguro, puedes revisar la guía «Qué hacer después» o completar detalles del registro en tu Historial.
+                    Cuando estés en un lugar seguro puedes revisar los pasos sugeridos después de un incidente.
                 </div>
                 <div class="wk-modal-row" style="margin-top:8px;">
                     <button type="button" class="wk-btn wk-btn-outline" id="btnGuideLater">Más tarde</button>
@@ -1007,17 +1100,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function openCallDialog(label, number, type) {
         openGenericModal(
-            `${type === "emergency" ? "Línea de emergencia" : "Línea de orientación"} · ${label}`,
+            `${type === "emergency" ? "Emergencia" : "Orientación"} · ${label}`,
             `
-            <p style="font-size:13.5px;color:#5B5470;">
-                Al continuar se abrirá el marcador de tu dispositivo con el número precargado. Tú decides si realizas la llamada (HU-032).
+            <p style="font-size:13.5px;color:#5A526E;">
+                Se abrirá el marcador de tu celular con el número listo. Tú decides si realizas la llamada.
             </p>
-            <div style="text-align:center;padding:12px;background:#F7F3FB;border-radius:14px;">
-                <strong style="font-size:26px;color:#4B2A7B;">${esc(number)}</strong>
-                <div style="font-size:12px;color:#5B5470;">${esc(label)}</div>
+            <div style="text-align:center;padding:12px;background:#F6F1FC;border-radius:14px;">
+                <strong style="font-size:26px;color:#532E88;">${esc(number)}</strong>
+                <div style="font-size:12px;color:#5A526E;">${esc(label)}</div>
             </div>
             <div class="wk-modal-row" style="margin-top:8px;">
-                <button type="button" class="wk-btn wk-btn-outline" id="btnCopyNum">Copiar número</button>
+                <button type="button" class="wk-btn wk-btn-outline" id="btnCopyNum">Copiar</button>
                 <a class="wk-btn wk-btn-fucsia" href="tel:${esc(number.replace(/\s+/g, ""))}">Abrir marcador</a>
             </div>
             `
@@ -1032,12 +1125,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderInicio() {
         const container = $("wkViewInicio");
         if (!container) return;
-
-        if (state.session.role === "s1") {
-            renderInicioS1(container);
-        } else {
-            renderInicioS2(container);
-        }
+        if (state.session.role === "s1") renderInicioS1(container);
+        else renderInicioS2(container);
     }
 
     function renderInicioS1(container) {
@@ -1052,40 +1141,27 @@ document.addEventListener("DOMContentLoaded", () => {
         if (state.settings.practiceMode) {
             html += `
                 <div class="wk-info-note" style="background:#FEF3DC;color:#9A5B06;font-weight:600;">
-                    🧪 Modo práctica activo: al pulsar «Pedir ayuda» solo verás una simulación local sin notificar contactos.
+                    Modo práctica activo: al probar el botón no se avisará a ningún contacto.
                 </div>
             `;
         }
 
-        if (!alertContacts.length) {
-            html += `
-                <div class="wk-info-note">
-                    Aún no tienes contactos autorizados para alertas. Agrega uno en <strong>Perfil → Contactos</strong>.
-                </div>
-            `;
-        }
-
-        /* Bloque principal SOS o Alerta Activa con Mensajería */
         if (!alert) {
             html += `
                 <div class="wk-card wk-sos-stage">
                     <span class="wk-badge ${gpsOk ? "wk-badge-teal" : "wk-badge-amber"}">
-                        ${gpsOk ? "● Ubicación lista" : "⚠ Ubicación no activada"}
+                        ${gpsOk ? "● Ubicación lista" : "Ubicación desactivada"}
                     </span>
                     <button type="button" class="wk-sos-circle" id="btnAppSosTrigger">
                         <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                        <strong>${state.settings.discreetMode ? "Registrar nota" : "Pedir ayuda"}</strong>
-                        <small>1 toque · silencioso</small>
+                        <strong>${state.settings.discreetMode ? "Guardar nota" : "Pedir ayuda"}</strong>
+                        <small>1 toque · en silencio</small>
                     </button>
                     <p>
                         ${state.settings.discreetMode
-                            ? "Interfaz neutra activa. Pulsa una vez para enviar aviso discreto."
-                            : `Avisará silenciosamente a ${alertContacts.length} contacto(s) de confianza.`}
+                            ? "Modo discreto activo. Toca una vez para enviar aviso."
+                            : `Avisará en silencio a ${alertContacts.length} persona(s) de confianza.`}
                     </p>
-                    <label class="wk-check-row" style="justify-content:center;">
-                        <input type="checkbox" id="s1QuickOffline" ${state.settings.offlineSim ? "checked" : ""}>
-                        <span>Simular sin señal (modo cola offline)</span>
-                    </label>
                 </div>
             `;
         } else {
@@ -1105,48 +1181,51 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="wk-card-head">
                         <span class="wk-badge wk-badge-pink">● ${esc(alert.id)}</span>
                         <span class="wk-badge ${alert.status === "en_cola" ? "wk-badge-amber" : "wk-badge-teal"}">
-                            ${alert.status === "en_cola" ? "En cola" : alert.seenByContact ? "Leída por S2" : "Enviada"}
+                            ${alert.status === "en_cola" ? "En cola" : alert.seenByContact ? "Leída" : "Enviada"}
                         </span>
                     </div>
-                    <h4>${state.settings.discreetMode ? "Registro activo" : "Alerta silenciosa en curso"}</h4>
+                    <h4>${state.settings.discreetMode ? "Nota en curso" : "Alerta silenciosa activa"}</h4>
                     <p>
                         <strong>Estado:</strong> ${esc(alert.statusLabel)}<br>
                         <strong>Ubicación:</strong> ${esc(alert.locationName)} · ${esc(alert.shortTime)}
                     </p>
-                    ${alert.status === "en_cola" ? `<button type="button" class="wk-btn wk-btn-teal wk-btn-sm" id="btnReconnectNow">Reconectar y enviar ahora</button>` : ""}
+                    ${alert.status === "en_cola" ? `<button type="button" class="wk-btn wk-btn-teal wk-btn-sm" id="btnReconnectNow">Reconectar y enviar</button>` : ""}
 
                     <div class="wk-msg-feed" id="s1MsgFeed">${msgsHtml}</div>
 
-                    <div class="wk-quick-chips" aria-label="Mensajes rápidos discretos">
-                        <button type="button" class="wk-chip-btn" data-quick-msg="Bus lleno, estoy incómoda pero alerta.">Bus lleno, alerta</button>
-                        <button type="button" class="wk-chip-btn" data-quick-msg="Voy a bajar en la siguiente estación.">Bajo en sig. estación</button>
-                        <button type="button" class="wk-chip-btn" data-quick-msg="Por favor llámame ahora como si fuera urgente.">Llámame ahora</button>
+                    <div class="wk-quick-chips">
+                        <button type="button" class="wk-chip-btn" data-quick-msg="Bus lleno, estoy incómoda pero alerta.">Bus lleno</button>
+                        <button type="button" class="wk-chip-btn" data-quick-msg="Bajo en la siguiente estación.">Bajo en sig. estación</button>
+                        <button type="button" class="wk-chip-btn" data-quick-msg="Por favor llámame ahora.">Llámame ahora</button>
                     </div>
 
                     <form class="wk-inline-form" id="s1MsgForm">
-                        <label class="sr-only" for="s1MsgInput">Enviar mensaje a tu contacto</label>
-                        <input id="s1MsgInput" type="text" maxlength="180" placeholder="Escribe un aviso discreto…" required>
+                        <label class="sr-only" for="s1MsgInput">Mensaje discreto</label>
+                        <input id="s1MsgInput" type="text" maxlength="180" placeholder="Escribe un mensaje rápido…" required>
                         <button type="submit" class="wk-btn wk-btn-primary wk-btn-sm">Enviar</button>
                     </form>
 
                     <button type="button" class="wk-btn wk-btn-outline wk-btn-block" id="btnCancelAlertPin">
-                        Finalizar alerta con código discreto (PIN)
+                        Finalizar alerta (código 1234)
                     </button>
                 </div>
             `;
         }
 
-        /* Bloque de Viaje Compartido (HU-018, HU-019) */
+        /* Tarjeta compacta de viaje compartido (menos sobrecarga visual) */
         if (!trip) {
             const tripContacts = acceptedContacts.filter((c) => c.canTrip);
             html += `
                 <div class="wk-card">
                     <div class="wk-card-head">
-                        <h4>Viaje compartido</h4>
+                        <h4>Compartir mi viaje</h4>
                         <span class="wk-badge wk-badge-purple">Voluntario</span>
                     </div>
-                    <p>Comparte tu trayecto solo mientras dure tu viaje y avisa con un toque al llegar.</p>
-                    <form id="s1TripForm" class="wk-form">
+                    <p>Comparte tu trayecto solo mientras viajas y avisa con un toque al llegar.</p>
+                    <button type="button" class="wk-btn wk-btn-teal wk-btn-block" id="btnOpenTripSetup">
+                        Iniciar viaje compartido
+                    </button>
+                    <form id="s1TripForm" class="wk-form" hidden>
                         <div class="wk-field">
                             <label for="tripOrigin">Origen</label>
                             <input id="tripOrigin" type="text" value="Estación Matellini (Chorrillos)" required>
@@ -1160,7 +1239,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <input id="tripEta" type="time" value="08:30" required>
                         </div>
                         <div>
-                            <span class="wk-mini-label">Compartir con:</span>
+                            <span class="wk-mini-label">¿Quién puede verlo?</span>
                             ${
                                 tripContacts.length
                                     ? tripContacts
@@ -1173,10 +1252,10 @@ document.addEventListener("DOMContentLoaded", () => {
                                     `
                                           )
                                           .join("")
-                                    : `<p>Activa el permiso de viaje para un contacto en Perfil.</p>`
+                                    : `<p>Activa este permiso a un contacto en Perfil.</p>`
                             }
                         </div>
-                        <button type="submit" class="wk-btn wk-btn-teal wk-btn-block">Iniciar viaje compartido</button>
+                        <button type="submit" class="wk-btn wk-btn-teal wk-btn-block">Confirmar y compartir viaje</button>
                     </form>
                 </div>
             `;
@@ -1184,37 +1263,33 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card wk-card-trip">
                     <div class="wk-card-head">
-                        <h4>Viaje en curso</h4>
-                        <span class="wk-badge wk-badge-teal">● Compartiendo</span>
+                        <h4>Viaje compartido activo</h4>
+                        <span class="wk-badge wk-badge-teal">● En curso</span>
                     </div>
                     <p>
                         <strong>Ruta:</strong> ${esc(trip.origin)} → ${esc(trip.destination)}<br>
-                        <strong>Llegada estimada:</strong> ${esc(trip.eta)} · <strong>Contactos:</strong> ${esc(trip.contactNames.join(", "))}
+                        <strong>Llegada estimada:</strong> ${esc(trip.eta)} · <strong>Con:</strong> ${esc(trip.contactNames.join(", "))}
                     </p>
                     <button type="button" class="wk-btn wk-btn-teal wk-btn-block" id="btnFinishTripSafe">
-                        ✓ Llegué a salvo (detener ubicación)
+                        ✓ Llegué a salvo (dejar de compartir)
                     </button>
                 </div>
             `;
         }
 
-        /* Accesos rápidos a líneas oficiales (HU-032) */
         html += `
             <div class="wk-card">
-                <div class="wk-card-head">
-                    <h4>Líneas oficiales</h4>
-                    <span class="wk-badge wk-badge-gray">Perú</span>
-                </div>
+                <h4>Líneas oficiales de apoyo</h4>
                 <div class="wk-emg-grid">
-                    <button type="button" class="wk-emg-btn is-emergency" data-call-label="Policía Nacional (PNP)" data-call-num="105" data-call-type="emergency">
+                    <button type="button" class="wk-emg-btn is-emergency" data-call-label="Policía Nacional" data-call-num="105" data-call-type="emergency">
                         <strong>105</strong>
-                        <small>Emergencia PNP</small>
+                        <small>Policía</small>
                     </button>
                     <button type="button" class="wk-emg-btn is-orient" data-call-label="Línea 100 · MIMP" data-call-num="100" data-call-type="orient">
                         <strong>100</strong>
-                        <small>Orientación 24h</small>
+                        <small>Orientación</small>
                     </button>
-                    <button type="button" class="wk-emg-btn is-orient" data-call-label="Central ATU Lima" data-call-num="01 203 9000" data-call-type="orient">
+                    <button type="button" class="wk-emg-btn is-orient" data-call-label="ATU Lima" data-call-num="01 203 9000" data-call-type="orient">
                         <strong>ATU</strong>
                         <small>Transporte</small>
                     </button>
@@ -1224,38 +1299,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
         container.innerHTML = html;
 
-        /* Eventos de Inicio S1 */
         $("btnAppSosTrigger")?.addEventListener("click", () => {
             if (state.permissions.gps === "unset") {
-                requestPermissionModal("gps", () => activateSilentAlert());
+                requestPermissionModal("gps", () => activateSilentAlert(false));
             } else {
-                activateSilentAlert();
+                activateSilentAlert(false);
             }
         });
 
-        $("s1QuickOffline")?.addEventListener("change", (e) => {
-            state.settings.offlineSim = e.target.checked;
-            saveState();
-            showToast(
-                state.settings.offlineSim
-                    ? "Modo sin señal activado para la prueba."
-                    : "Conexión restablecida."
-            );
+        $("btnOpenTripSetup")?.addEventListener("click", (e) => {
+            const form = $("s1TripForm");
+            if (!form) return;
+            form.hidden = false;
+            e.currentTarget.hidden = true;
         });
 
         $("btnReconnectNow")?.addEventListener("click", () => {
             state.settings.offlineSim = false;
             if (state.activeAlert && state.activeAlert.status === "en_cola") {
                 state.activeAlert.status = "enviada";
-                state.activeAlert.statusLabel = "Conexión recuperada · Alerta enviada a tus contactos";
+                state.activeAlert.statusLabel = "Conexión recuperada · Alerta enviada";
                 state.activeAlert.messages.push({
                     sender: "sys",
                     author: "WarmiKallpa",
-                    text: "Conexión restablecida. La alerta en cola fue enviada automáticamente.",
+                    text: "Señal recuperada. Tu alerta pendiente fue enviada.",
                     time: nowTime()
                 });
-                const histItem = state.history.find((h) => h.id === state.activeAlert.id);
-                if (histItem) histItem.status = "Activa (enviada al reconectar)";
             }
             saveState();
             renderInicio();
@@ -1281,7 +1350,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 (i) => i.value
             );
             if (!checked.length) {
-                showToast("Selecciona al menos un contacto de confianza para compartir el viaje.");
+                showToast("Elige al menos una persona de confianza.");
                 return;
             }
             const startTrip = () => {
@@ -1314,7 +1383,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
                 saveState();
                 renderInicio();
-                showToast("Viaje compartido iniciado. Tus contactos elegidos ya pueden verlo.");
+                showToast("Viaje compartido iniciado.");
             };
 
             if (state.permissions.gps === "unset") {
@@ -1331,7 +1400,7 @@ document.addEventListener("DOMContentLoaded", () => {
             state.activeTrip = null;
             saveState();
             renderInicio();
-            showToast("Aviso de llegada enviado. Dejaste de compartir tu ubicación.");
+            showToast("Aviso de llegada enviado. Ubicación detenida.");
         });
 
         container.querySelectorAll("[data-call-num]").forEach((btn) => {
@@ -1344,6 +1413,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (feed) feed.scrollTop = feed.scrollHeight;
     }
 
+    /* Inicio reforzado para Contacto de confianza (resuelve hallazgos de encuesta) */
     function renderInicioS2(container) {
         const myContactEntry = state.contacts.find(
             (c) =>
@@ -1368,7 +1438,10 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card">
                     <h4>Sin vinculaciones activas</h4>
-                    <p>Actualmente no estás vinculado con ninguna usuaria. Cuando aceptes una invitación, sus alertas autorizadas aparecerán aquí.</p>
+                    <p>Finalizaste tu vinculación. Ya no recibes alertas ni ubicaciones compartidas.</p>
+                    <button type="button" class="wk-btn wk-btn-teal wk-btn-block" id="btnRelinkDemo">
+                        Volver a vincularme con Marilyn (demo)
+                    </button>
                 </div>
             `;
         } else if (canSeeAlert) {
@@ -1390,31 +1463,33 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span class="wk-badge wk-badge-pink">⚠ ALERTA RECIBIDA</span>
                         <span class="wk-badge wk-badge-purple">${esc(alert.id)}</span>
                     </div>
-                    <h4>Marilyn Verona necesita apoyo</h4>
+                    <h4>Marilyn Verona pidió apoyo</h4>
                     <p>
-                        <strong>Activada:</strong> ${esc(alert.startedAt)}<br>
+                        <strong>Hora:</strong> ${esc(alert.startedAt)}<br>
                         <strong>Ubicación autorizada:</strong> ${
                             alert.gpsAuthorized
                                 ? esc(alert.locationName)
-                                : "La usuaria no compartió GPS en esta alerta."
+                                : "Ubicación no compartida en esta alerta."
                         }
                     </p>
-                    <div class="wk-modal-row">
-                        <button type="button" class="wk-btn wk-btn-teal wk-btn-sm" id="s2SeeMapBtn">Ver en mapa</button>
-                        <button type="button" class="wk-btn wk-btn-outline wk-btn-sm" id="s2SeeGuideBtn">Cómo ayudar</button>
-                    </div>
+                    <button type="button" class="wk-btn wk-btn-fucsia wk-btn-block" id="s2SeeMapBtn">
+                        📍 Localizar alerta en el mapa ahora
+                    </button>
+                    <button type="button" class="wk-btn wk-btn-outline wk-btn-sm" id="s2SeeGuideBtn">
+                        Ver recomendaciones: ¿Cómo ayudar?
+                    </button>
 
                     <div class="wk-msg-feed" id="s2MsgFeed">${msgsHtml}</div>
 
-                    <div class="wk-quick-chips" aria-label="Respuestas rápidas de apoyo">
-                        <button type="button" class="wk-chip-btn" data-s2-msg="Recibí tu alerta, estoy atento. ¿Puedes acercarte al personal de estación?">Estoy atento</button>
-                        <button type="button" class="wk-chip-btn" data-s2-msg="Te llamo en este instante, mantén la calma.">Te llamo ahora</button>
-                        <button type="button" class="wk-chip-btn" data-s2-msg="Voy en camino hacia tu ubicación.">Voy en camino</button>
+                    <div class="wk-quick-chips">
+                        <button type="button" class="wk-chip-btn" data-s2-msg="Recibí tu alerta, estoy atento. Acércate al personal de estación.">Estoy atento</button>
+                        <button type="button" class="wk-chip-btn" data-s2-msg="Te llamo ahora, mantén la calma.">Te llamo ahora</button>
+                        <button type="button" class="wk-chip-btn" data-s2-msg="Voy en camino hacia tu paradero.">Voy en camino</button>
                     </div>
 
                     <form class="wk-inline-form" id="s2MsgForm">
                         <label class="sr-only" for="s2MsgInput">Responder a Marilyn</label>
-                        <input id="s2MsgInput" type="text" maxlength="180" placeholder="Responde a Marilyn…" required>
+                        <input id="s2MsgInput" type="text" maxlength="180" placeholder="Escribe un mensaje de apoyo…" required>
                         <button type="submit" class="wk-btn wk-btn-teal wk-btn-sm">Responder</button>
                     </form>
                 </div>
@@ -1423,14 +1498,17 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card">
                     <div class="wk-card-head">
-                        <h4>Sin alertas activas</h4>
-                        <span class="wk-badge wk-badge-teal">● Tranquilo</span>
+                        <h4>Vinculado con Marilyn Verona</h4>
+                        <span class="wk-badge wk-badge-teal">● Sin alertas</span>
                     </div>
                     <p>
-                        Estás vinculado con <strong>Marilyn Verona</strong>. Solo verás su ubicación cuando ella active una alerta o inicie un viaje compartido contigo.
+                        En este momento no hay alertas activas. Si deseas probar cómo verías una alerta y su ubicación en vivo, pulsa el botón de prueba:
                     </p>
-                    <button type="button" class="wk-btn wk-btn-outline wk-btn-sm" id="s2GoGuideIdle">
-                        Repasar guía «Cómo responder a una alerta»
+                    <button type="button" class="wk-btn wk-btn-fucsia wk-btn-block" id="btnSimReceiveAlert">
+                        🔔 Simular alerta recibida de prueba
+                    </button>
+                    <button type="button" class="wk-btn wk-btn-outline wk-btn-block" id="s2GoGuideIdle">
+                        📖 Ver recomendaciones para ofrecer apoyo
                     </button>
                 </div>
             `;
@@ -1440,16 +1518,33 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card wk-card-trip">
                     <div class="wk-card-head">
-                        <h4>Viaje compartido activo</h4>
+                        <h4>Ubicación de viaje compartido</h4>
                         <span class="wk-badge wk-badge-teal">● En trayecto</span>
                     </div>
                     <p>
-                        <strong>Marilyn Verona</strong> compartió su viaje:<br>
-                        ${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)}<br>
-                        Llegada estimada: <strong>${esc(state.activeTrip.eta)}</strong>
+                        <strong>Marilyn Verona:</strong> ${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)} (Llegada est. ${esc(state.activeTrip.eta)})
                     </p>
                     <button type="button" class="wk-btn wk-btn-teal wk-btn-block" id="s2SeeTripMap">
-                        Ver recorrido en Explorar
+                        📍 Localizar viaje en el mapa
+                    </button>
+                </div>
+            `;
+        }
+
+        if (linked) {
+            html += `
+                <div class="wk-card">
+                    <div class="wk-card-head">
+                        <h4>¿Qué información recibes?</h4>
+                        <span class="wk-badge wk-badge-purple">Privacidad</span>
+                    </div>
+                    <p>
+                        • <strong>Alertas silenciosas:</strong> hora y ubicación solo mientras la alerta siga activa.<br>
+                        • <strong>Viajes compartidos:</strong> ruta temporal hasta que confirme su llegada.<br>
+                        • <strong>Sin rastreo 24/7:</strong> fuera de esos momentos su ubicación es privada.
+                    </p>
+                    <button type="button" class="wk-btn wk-btn-danger wk-btn-sm" id="s2QuickUnlink">
+                        Finalizar vinculación o dejar de recibir avisos
                     </button>
                 </div>
             `;
@@ -1457,20 +1552,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         html += `
             <div class="wk-card">
-                <div class="wk-card-head">
-                    <h4>Accesos de emergencia (HU-042)</h4>
-                    <span class="wk-badge wk-badge-gray">Perú</span>
-                </div>
+                <h4>Líneas oficiales</h4>
                 <div class="wk-emg-grid">
-                    <button type="button" class="wk-emg-btn is-emergency" data-call-label="Policía Nacional (PNP)" data-call-num="105" data-call-type="emergency">
+                    <button type="button" class="wk-emg-btn is-emergency" data-call-label="Policía Nacional" data-call-num="105" data-call-type="emergency">
                         <strong>105</strong>
-                        <small>Emergencia PNP</small>
+                        <small>Policía</small>
                     </button>
                     <button type="button" class="wk-emg-btn is-orient" data-call-label="Línea 100 · MIMP" data-call-num="100" data-call-type="orient">
                         <strong>100</strong>
                         <small>Orientación</small>
                     </button>
-                    <button type="button" class="wk-emg-btn is-orient" data-call-label="Central ATU Lima" data-call-num="01 203 9000" data-call-type="orient">
+                    <button type="button" class="wk-emg-btn is-orient" data-call-label="ATU Lima" data-call-num="01 203 9000" data-call-type="orient">
                         <strong>ATU</strong>
                         <small>Transporte</small>
                     </button>
@@ -1479,6 +1571,29 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
         container.innerHTML = html;
+
+        $("btnSimReceiveAlert")?.addEventListener("click", () => {
+            activateSilentAlert(true);
+            showToast("Alerta de demostración recibida. Ya puedes localizarla en el mapa.", true);
+        });
+
+        $("btnRelinkDemo")?.addEventListener("click", () => {
+            state.contacts.unshift({
+                id: "c-jurgen",
+                email: state.session.email,
+                name: state.session.name,
+                relation: "Contacto de confianza",
+                phone: state.session.phone,
+                status: "Aceptado",
+                canAlert: true,
+                canTrip: true
+            });
+            saveState();
+            renderInicio();
+            showToast("Vinculación activada nuevamente.");
+        });
+
+        $("s2QuickUnlink")?.addEventListener("click", () => openUnlinkConfirmModal());
 
         $("s2SeeMapBtn")?.addEventListener("click", () => {
             currentExplorarSubtab = "seguimiento";
@@ -1518,19 +1633,44 @@ document.addEventListener("DOMContentLoaded", () => {
         if (feed) feed.scrollTop = feed.scrollHeight;
     }
 
-    /* ----------------------------------------------------------------------
-       6. PANTALLA EXPLORAR (MAPA REAL LEAFLET + REPORTAR + RUTAS + ORIENTACIÓN)
-    ---------------------------------------------------------------------- */
+    function openUnlinkConfirmModal() {
+        openGenericModal(
+            "Finalizar vinculación",
+            `
+            <p style="font-size:13.5px;color:#5A526E;">
+                Al finalizar tu vinculación con <strong>Marilyn Verona</strong>, dejarás de recibir sus alertas y su ubicación compartida. Se le notificará este cambio.
+            </p>
+            <div class="wk-modal-row" style="margin-top:10px;">
+                <button type="button" class="wk-btn wk-btn-outline" id="cancelUnlink">Cancelar</button>
+                <button type="button" class="wk-btn wk-btn-danger" id="confirmUnlink">Sí, desvincular</button>
+            </div>
+            `
+        );
+        $("cancelUnlink")?.addEventListener("click", closeGenericModal);
+        $("confirmUnlink")?.addEventListener("click", () => {
+            state.contacts = state.contacts.filter(
+                (c) =>
+                    c.email?.toLowerCase() !== state.session.email.toLowerCase() &&
+                    c.phone !== state.session.phone
+            );
+            saveState();
+            closeGenericModal();
+            if (currentTab === "inicio") renderInicio();
+            if (currentTab === "perfil") renderPerfil();
+            showToast("Vinculación finalizada.");
+        });
+    }
+
+    /*7. PANTALLA EXPLORAR (MAPA DE CALOR + RASTREADOR + REPORTAR + ASISTENTE)*/
     let appMap = null;
     let appMapLayer = null;
-    let appUserMarker = null;
 
     function initAppMap() {
         const el = $("wkAppMap");
         if (!el || typeof L === "undefined") return;
 
         if (!appMap) {
-            appMap = L.map("wkAppMap", { zoomControl: true }).setView([-12.0567, -77.0365], 11);
+            appMap = L.map("wkAppMap", { zoomControl: true }).setView([-12.045, -77.025], 11);
             L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
                 attribution: "&copy; OpenStreetMap",
                 maxZoom: 19
@@ -1546,12 +1686,43 @@ document.addEventListener("DOMContentLoaded", () => {
                 };
                 saveState();
                 renderAppMapMarkers();
-                showToast("Ubicación de referencia actualizada para tus alertas y reportes.");
+                showToast("Ubicación de referencia actualizada.");
             });
         }
 
         renderAppMapMarkers();
         setTimeout(() => appMap.invalidateSize(), 160);
+    }
+
+    function renderAppZoneRadar(filteredReports) {
+        const radar = $("wkAppZoneRadar");
+        if (!radar) return;
+        if (state.session.role === "s2") {
+            radar.hidden = true;
+            return;
+        }
+        radar.hidden = false;
+        radar.innerHTML = filteredReports
+            .map(
+                (r) => `
+                <button type="button" class="wk-radar-chip ${selectedRadarId === r.id ? "is-active" : ""}" data-app-radar="${esc(r.id)}">
+                    <span style="color:${selectedRadarId === r.id ? "#FFFFFF" : r.color}">${esc(r.symbol)}</span>
+                    <span>${esc(r.shortName || r.zone)}</span>
+                </button>
+            `
+            )
+            .join("");
+
+        radar.querySelectorAll("[data-app-radar]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const rep = state.reports.find((x) => x.id === btn.dataset.appRadar);
+                if (!rep || !appMap) return;
+                selectedRadarId = rep.id;
+                renderAppZoneRadar(filteredReports);
+                appMap.flyTo([rep.lat, rep.lng], 14, { duration: 0.75 });
+                renderZoneDetailCard(rep);
+            });
+        });
     }
 
     function renderAppMapMarkers() {
@@ -1560,8 +1731,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const detailBox = $("wkAppZoneDetail");
 
-        /* Vista S2: respeta estrictamente privacidad (HU-018 CA03, HU-042, HU-043) */
+        /* Vista Contacto de confianza: solo muestra ubicación autorizada */
         if (state.session.role === "s2") {
+            renderAppZoneRadar([]);
             const hasAlertGps =
                 state.activeAlert &&
                 state.activeAlert.status !== "en_cola" &&
@@ -1571,41 +1743,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (hasAlertGps) {
                 const pos = [state.activeAlert.lat, state.activeAlert.lng];
+                L.circle(pos, {
+                    radius: 420,
+                    stroke: false,
+                    fillColor: "#FB7185",
+                    fillOpacity: 0.35
+                }).addTo(appMapLayer);
                 L.circleMarker(pos, {
-                    radius: 12,
-                    color: "#B3174F",
-                    fillColor: "#B3174F",
-                    fillOpacity: 0.45
+                    radius: 11,
+                    color: "#BE123C",
+                    fillColor: "#E11D48",
+                    fillOpacity: 0.9
                 })
                     .bindPopup(`<strong>Alerta de Marilyn</strong><br>${esc(state.activeAlert.locationName)}`)
                     .addTo(appMapLayer)
                     .openPopup();
-                appMap.setView(pos, 14);
+                appMap.flyTo(pos, 14, { duration: 0.7 });
                 if (detailBox) {
                     detailBox.innerHTML = `
                         <div class="wk-card wk-card-alert">
                             <h4>Ubicación autorizada por alerta</h4>
-                            <p>${esc(state.activeAlert.locationName)} · Última actualización: ${esc(state.activeAlert.shortTime)}</p>
-                            <small style="color:#5B5470;">El acceso se revocará automáticamente cuando Marilyn finalice la alerta.</small>
+                            <p>${esc(state.activeAlert.locationName)} · Actualizado: ${esc(state.activeAlert.shortTime)}</p>
+                            <small style="color:#5A526E;">Esta ubicación dejará de mostrarse al finalizar la alerta.</small>
                         </div>
                     `;
                 }
             } else if (hasTrip) {
                 const pos = [state.activeTrip.lat, state.activeTrip.lng];
+                L.circle(pos, {
+                    radius: 360,
+                    stroke: false,
+                    fillColor: "#5EEAD4",
+                    fillOpacity: 0.35
+                }).addTo(appMapLayer);
                 L.circleMarker(pos, {
-                    radius: 11,
-                    color: "#0F766E",
-                    fillColor: "#0F766E",
-                    fillOpacity: 0.45
+                    radius: 10,
+                    color: "#0E7C73",
+                    fillColor: "#0E7C73",
+                    fillOpacity: 0.9
                 })
-                    .bindPopup(`<strong>Viaje compartido de Marilyn</strong><br>${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)}`)
+                    .bindPopup(`<strong>Viaje de Marilyn</strong><br>${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)}`)
                     .addTo(appMapLayer)
                     .openPopup();
-                appMap.setView(pos, 13);
+                appMap.flyTo(pos, 13, { duration: 0.7 });
                 if (detailBox) {
                     detailBox.innerHTML = `
                         <div class="wk-card wk-card-trip">
-                            <h4>Viaje en curso</h4>
+                            <h4>Viaje compartido en curso</h4>
                             <p>${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)} (Llegada est. ${esc(state.activeTrip.eta)})</p>
                         </div>
                     `;
@@ -1615,8 +1799,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (detailBox) {
                     detailBox.innerHTML = `
                         <div class="wk-card">
-                            <h4>Ubicación privada</h4>
-                            <p>Marilyn no tiene una alerta ni un viaje compartido activo contigo en este momento. Por privacidad (HU-018/HU-043), su posición no es visible.</p>
+                            <h4>Ubicación privada por el momento</h4>
+                            <p>Marilyn no tiene una alerta ni un viaje compartido activo ahora. Puedes simular una alerta desde Inicio para probar el rastreo.</p>
                         </div>
                     `;
                 }
@@ -1624,36 +1808,63 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        /* Vista S1: mapa colaborativo filtrable con color + símbolo + texto */
+        /* Vista Pasajera: mapa de calor con halos térmicos */
         const filtered = state.reports.filter((r) => {
             const okT = appMapFilterTransport === "todos" || r.transport === appMapFilterTransport;
             const okS = appMapFilterSlot === "todos" || r.slot === appMapFilterSlot;
             return okT && okS;
         });
 
+        renderAppZoneRadar(filtered);
+
         filtered.forEach((rep) => {
-            const circle = L.circle([rep.lat, rep.lng], {
-                radius: 580,
+            const esSinDatos = rep.level === "sindatos";
+            const baseR = rep.level === "alto" ? 1050 : rep.level === "medio" ? 880 : 720;
+
+            if (!esSinDatos) {
+                L.circle([rep.lat, rep.lng], {
+                    radius: baseR,
+                    stroke: false,
+                    fillColor: rep.colorHalo || rep.color,
+                    fillOpacity: 0.28,
+                    interactive: false
+                }).addTo(appMapLayer);
+
+                L.circle([rep.lat, rep.lng], {
+                    radius: baseR * 0.62,
+                    stroke: false,
+                    fillColor: rep.colorMedio || rep.color,
+                    fillOpacity: 0.42,
+                    interactive: false
+                }).addTo(appMapLayer);
+            }
+
+            const core = L.circle([rep.lat, rep.lng], {
+                radius: esSinDatos ? 520 : baseR * 0.35,
                 color: rep.color,
                 fillColor: rep.color,
-                fillOpacity: 0.28,
+                fillOpacity: esSinDatos ? 0.2 : 0.65,
                 weight: 2,
-                dashArray: rep.level === "sindatos" ? "5 5" : null
+                dashArray: esSinDatos ? "5 5" : null
             });
 
-            circle.bindTooltip(`${rep.symbol} ${rep.levelLabel}`, {
+            core.bindTooltip(`${rep.symbol} ${rep.levelLabel}`, {
                 permanent: true,
-                direction: "center",
+                direction: "top",
+                offset: [0, -6],
                 className: "zona-etiqueta"
             });
 
-            circle.on("click", () => renderZoneDetailCard(rep));
-            circle.addTo(appMapLayer);
+            core.on("click", () => {
+                selectedRadarId = rep.id;
+                renderAppZoneRadar(filtered);
+                renderZoneDetailCard(rep);
+            });
+            core.addTo(appMapLayer);
         });
 
-        /* Pin de ubicación actual/seleccionada */
         if (state.lastLocation && state.lastLocation.lat) {
-            appUserMarker = L.marker([state.lastLocation.lat, state.lastLocation.lng], {
+            L.marker([state.lastLocation.lat, state.lastLocation.lng], {
                 alt: state.lastLocation.name
             })
                 .bindPopup(`<strong>Tu punto actual</strong><br>${esc(state.lastLocation.name)}`)
@@ -1662,13 +1873,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (detailBox) {
             if (!filtered.length) {
-                detailBox.innerHTML = `
-                    <div class="wk-card">
-                        <p>No hay reportes para esta combinación de filtros. Prueba ampliar la búsqueda.</p>
-                    </div>
-                `;
+                detailBox.innerHTML = `<div class="wk-card"><p>Sin reportes para estos filtros.</p></div>`;
             } else {
-                renderZoneDetailCard(filtered[0]);
+                const chosen = filtered.find((x) => x.id === selectedRadarId) || filtered[0];
+                renderZoneDetailCard(chosen);
             }
         }
     }
@@ -1689,19 +1897,19 @@ document.addEventListener("DOMContentLoaded", () => {
                     </span>
                 </div>
                 <p>
-                    <strong>Situación:</strong> ${esc(rep.incidentType)}<br>
+                    <strong>Reportes:</strong> ${esc(rep.incidentType)}<br>
                     <strong>Detalle:</strong> ${esc(rep.description)}<br>
                     <strong>Punto de auxilio:</strong> ${esc(rep.helpPoint)}
                 </p>
-                <small style="color:#5B5470;">
-                    Registro colaborativo (${esc(rep.date)}) · ${rep.confirmations} confirmación(es) · Sin datos personales de reportantes.
+                <small style="color:#5A526E;">
+                    Registro colaborativo (${esc(rep.date)}) · ${rep.confirmations} confirmación(es) · Anónimo.
                 </small>
                 <div class="wk-modal-row">
                     <button type="button" class="wk-btn wk-btn-outline wk-btn-sm" id="btnConfirmRep" ${alreadyConfirmed || isOwn ? "disabled" : ""}>
-                        ${isOwn ? "Tu reporte" : alreadyConfirmed ? "✓ Confirmado" : "Confirmar experiencia"}
+                        ${isOwn ? "Tu reporte" : alreadyConfirmed ? "✓ Confirmado" : "Confirmar"}
                     </button>
                     <button type="button" class="wk-btn wk-btn-ghost wk-btn-sm" id="btnFlagRep">
-                        ${rep.flagged ? "Reportado a moderación" : "Marcar dudoso"}
+                        ${rep.flagged ? "En revisión" : "Reportar error"}
                     </button>
                 </div>
             </div>
@@ -1713,22 +1921,22 @@ document.addEventListener("DOMContentLoaded", () => {
             rep.confirmedBy.push(state.session.email);
             saveState();
             renderZoneDetailCard(rep);
-            showToast("Confirmación registrada de forma anónima.");
+            showToast("Confirmación añadida de forma anónima.");
         });
 
         $("btnFlagRep")?.addEventListener("click", () => {
             rep.flagged = true;
             saveState();
             renderZoneDetailCard(rep);
-            showToast("Reporte enviado a revisión de moderación (HU-029).");
+            showToast("Enviado a revisión para mantener el mapa limpio.");
         });
     }
 
     $("wkAppLocateBtn")?.addEventListener("click", () => {
         const doLocate = () => {
             if (!navigator.geolocation) {
-                showToast("Geolocalización no disponible. Centrado en Estación Central.");
-                appMap?.setView([-12.0567, -77.0365], 14);
+                appMap?.flyTo([-12.0567, -77.0365], 14, { duration: 0.7 });
+                showToast("Centrado en Estación Central.");
                 return;
             }
             navigator.geolocation.getCurrentPosition(
@@ -1739,20 +1947,20 @@ document.addEventListener("DOMContentLoaded", () => {
                         lng: pos.coords.longitude
                     };
                     saveState();
-                    appMap?.setView([pos.coords.latitude, pos.coords.longitude], 15);
+                    appMap?.flyTo([pos.coords.latitude, pos.coords.longitude], 15, { duration: 0.8 });
                     renderAppMapMarkers();
-                    showToast("Mapa centrado en tu ubicación actual.");
+                    showToast("Mapa centrado en tu ubicación.");
                 },
                 () => {
                     state.lastLocation = {
-                        name: "Estación Central · Lima (simulado)",
+                        name: "Estación Central · Lima",
                         lat: -12.0567,
                         lng: -77.0365
                     };
                     saveState();
-                    appMap?.setView([-12.0567, -77.0365], 14);
+                    appMap?.flyTo([-12.0567, -77.0365], 14, { duration: 0.8 });
                     renderAppMapMarkers();
-                    showToast("Ubicación simulada en Estación Central.");
+                    showToast("Ubicación centrada en Estación Central.");
                 }
             );
         };
@@ -1776,14 +1984,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const tabs =
             state.session.role === "s1"
                 ? [
-                      { id: "mapa", label: "Mapa" },
+                      { id: "mapa", label: "Mapa calor" },
                       { id: "reportar", label: "Reportar" },
-                      { id: "rutas", label: "Rutas" },
-                      { id: "orientacion", label: "Orientación" }
+                      { id: "asistente", label: "Asistente" },
+                      { id: "orientacion", label: "Guía" }
                   ]
                 : [
-                      { id: "seguimiento", label: "Mapa en vivo" },
+                      { id: "seguimiento", label: "Ubicación" },
                       { id: "como-ayudar", label: "Cómo ayudar" },
+                      { id: "asistente", label: "Asistente" },
                       { id: "orientacion", label: "Canales" }
                   ];
 
@@ -1823,7 +2032,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <option value="metro" ${appMapFilterTransport === "metro" ? "selected" : ""}>Metro Línea 1</option>
                             <option value="corredores" ${appMapFilterTransport === "corredores" ? "selected" : ""}>Corredores</option>
                         </select>
-                        <select id="appFilterSlot" aria-label="Filtrar por franja horaria">
+                        <select id="appFilterSlot" aria-label="Filtrar por horario">
                             <option value="todos" ${appMapFilterSlot === "todos" ? "selected" : ""}>Todo horario</option>
                             <option value="manana" ${appMapFilterSlot === "manana" ? "selected" : ""}>Mañana (6-9h)</option>
                             <option value="tarde" ${appMapFilterSlot === "tarde" ? "selected" : ""}>Tarde (13-17h)</option>
@@ -1846,15 +2055,20 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        /* Subpestaña: Reportar incidente (HU-025, HU-026, HU-037) */
+        if (currentExplorarSubtab === "asistente") {
+            subContent.innerHTML = `<div class="wk-card"><h4>Asistente de apoyo</h4>${renderChatbotHtml("tabBot")}</div>`;
+            bindChatbotEvents(subContent, "tabBot", renderExplorar);
+            return;
+        }
+
         if (currentExplorarSubtab === "reportar") {
             subContent.innerHTML = `
                 <div class="wk-card">
                     <h4>Reportar incidente en el mapa</h4>
-                    <p>Tu reporte ayuda a otras pasajeras a planificar sus trayectos. Su publicación pasa por revisión.</p>
+                    <p>Tu aviso ayuda a otras pasajeras. Puedes enviarlo de forma anónima.</p>
                     <form id="wkReportForm" class="wk-form" novalidate>
                         <div class="wk-field">
-                            <label for="repType">Tipo de situación *</label>
+                            <label for="repType">¿Qué ocurrió? *</label>
                             <select id="repType" required>
                                 <option value="">Selecciona una opción…</option>
                                 <option value="Tocamientos o roces no consentidos">Tocamientos o roces no consentidos</option>
@@ -1876,20 +2090,15 @@ document.addEventListener("DOMContentLoaded", () => {
                             </select>
                         </div>
                         <div class="wk-field">
-                            <label for="repDesc">Descripción (opcional)</label>
-                            <textarea id="repDesc" placeholder="Ej. Ocurrió en la puerta central durante hora punta."></textarea>
-                        </div>
-                        <div class="wk-field">
-                            <label for="repEvidence">Adjuntar nota/evidencia (opcional, máx. 5 MB)</label>
-                            <input id="repEvidence" type="file" accept="image/*,audio/*">
-                            <small style="font-size:11.5px;color:#5B5470;">⚠ Adjunta evidencia solo si te encuentras en un lugar seguro. Nunca se muestra en el mapa público (HU-037).</small>
+                            <label for="repDesc">Detalles (opcional)</label>
+                            <textarea id="repDesc" placeholder="Ej. Ocurrió al subir en hora punta."></textarea>
                         </div>
                         <label class="wk-check-row">
                             <input type="checkbox" id="repAnon" checked>
-                            <span>Reportar de forma anónima (mi nombre nunca aparece públicamente).</span>
+                            <span>Publicar de forma anónima (sin mostrar mi nombre).</span>
                         </label>
                         <div id="repErr" class="wk-form-error" hidden></div>
-                        <button type="submit" class="wk-btn wk-btn-primary wk-btn-block">Enviar reporte colaborativo</button>
+                        <button type="submit" class="wk-btn wk-btn-primary wk-btn-block">Enviar reporte</button>
                     </form>
                 </div>
             `;
@@ -1899,18 +2108,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 const type = $("repType").value;
                 const zone = $("repZone").value.trim();
                 const transport = $("repTrans").value;
-                const desc = $("repDesc").value.trim() || "Reporte registrado por usuaria.";
+                const desc = $("repDesc").value.trim() || "Incidente reportado por pasajera.";
                 const anon = $("repAnon").checked;
-                const fileInput = $("repEvidence");
                 const err = $("repErr");
 
                 if (!type || !zone) {
-                    err.textContent = "Completa el tipo de situación y la estación o paradero.";
-                    err.hidden = false;
-                    return;
-                }
-                if (fileInput?.files?.[0] && fileInput.files[0].size > 5 * 1024 * 1024) {
-                    err.textContent = "El archivo excede el límite permitido de 5 MB.";
+                    err.textContent = "Indica qué ocurrió y la estación o paradero.";
                     err.hidden = false;
                     return;
                 }
@@ -1918,15 +2121,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 const repId = `REP-${Date.now().toString().slice(-4)}`;
                 const newRep = {
                     id: repId,
+                    shortName: zone.slice(0, 14),
                     zone,
                     transport,
                     slot: "manana",
-                    level: "medio",
-                    levelLabel: "Riesgo medio",
-                    symbol: "●",
-                    color: "#D97706",
-                    lat: state.lastLocation.lat + (Math.random() - 0.5) * 0.015,
-                    lng: state.lastLocation.lng + (Math.random() - 0.5) * 0.015,
+                    level: "alto",
+                    levelLabel: "Calor alto",
+                    symbol: "▲",
+                    colorHalo: "#FB7185",
+                    colorMedio: "#F43F5E",
+                    color: "#BE123C",
+                    lat: state.lastLocation.lat + (Math.random() - 0.5) * 0.012,
+                    lng: state.lastLocation.lng + (Math.random() - 0.5) * 0.012,
                     incidentType: type,
                     description: desc,
                     anonymous: anon,
@@ -1935,130 +2141,74 @@ document.addEventListener("DOMContentLoaded", () => {
                     confirmations: 0,
                     confirmedBy: [],
                     flagged: false,
-                    helpPoint: "Personal de estación o Comisaría más cercana"
+                    helpPoint: "Personal de estación o Comisaría cercana"
                 };
 
                 state.reports.unshift(newRep);
+                selectedRadarId = repId;
                 state.history.unshift({
                     id: repId,
                     type: "reporte",
                     title: `Reporte ${anon ? "(Anónimo)" : ""} · ${zone}`,
                     date: nowDateTime(),
-                    status: "Recibido · En revisión",
+                    status: "Recibido",
                     location: zone,
                     notes: `${type}. ${desc}`,
-                    evidence: fileInput?.files?.[0] ? [fileInput.files[0].name] : []
+                    evidence: []
                 });
 
                 saveState();
-                showToast("Reporte registrado. Visible en el mapa y en tu historial privado.");
+                showToast("Reporte registrado y visible en el mapa de calor.");
                 currentExplorarSubtab = "mapa";
                 renderExplorar();
             });
             return;
         }
 
-        /* Subpestaña: Rutas comparativas (HU-030) */
-        if (currentExplorarSubtab === "rutas") {
-            subContent.innerHTML = `
-                <div class="wk-card">
-                    <h4>Comparar rutas por reportes</h4>
-                    <form id="wkRouteForm" class="wk-form">
-                        <div class="wk-field">
-                            <label for="rtOrigin">Origen</label>
-                            <input id="rtOrigin" value="Chorrillos (Est. Matellini)" required>
-                        </div>
-                        <div class="wk-field">
-                            <label for="rtDest">Destino</label>
-                            <input id="rtDest" value="San Isidro (Est. Canaval y Moreyra)" required>
-                        </div>
-                        <button type="submit" class="wk-btn wk-btn-primary wk-btn-block">Buscar alternativas</button>
-                    </form>
-                </div>
-                <div id="wkRouteResults"></div>
-            `;
-
-            const renderRoutes = () => {
-                const o = $("rtOrigin").value.trim();
-                const d = $("rtDest").value.trim();
-                $("wkRouteResults").innerHTML = `
-                    <div class="wk-card">
-                        <div class="wk-card-head">
-                            <h4>Ruta A · Expreso 1 + Corredor</h4>
-                            <span class="wk-badge wk-badge-teal">✓ Menor reporte</span>
-                        </div>
-                        <p>${esc(o)} → ${esc(d)} · Est. 34 min · Paraderos con presencia de orientadores ATU.</p>
-                    </div>
-                    <div class="wk-card">
-                        <div class="wk-card-head">
-                            <h4>Ruta B · Regular B (hora punta)</h4>
-                            <span class="wk-badge wk-badge-amber">● Reportes moderados</span>
-                        </div>
-                        <p>${esc(o)} → ${esc(d)} · Est. 29 min · Alta congestión entre 7:00 y 8:30 a. m.</p>
-                    </div>
-                    <div class="wk-info-note">
-                        Aviso (HU-030): las opciones se basan en reportes colaborativos; la ausencia de reportes no garantiza seguridad ni reemplaza una evaluación oficial.
-                    </div>
-                `;
-            };
-
-            $("wkRouteForm")?.addEventListener("submit", (e) => {
-                e.preventDefault();
-                renderRoutes();
-            });
-            renderRoutes();
-            return;
-        }
-
-        /* Subpestaña: Cómo ayudar para Contacto de Confianza S2 (HU-043) */
         if (currentExplorarSubtab === "como-ayudar") {
             subContent.innerHTML = `
                 <div class="wk-card">
-                    <h4>Cómo responder a una alerta (HU-043)</h4>
-                    <p>Sigue estas recomendaciones para apoyar sin aumentar el riesgo de la usuaria:</p>
-                    <ol style="padding-left:18px;font-size:13.5px;color:#5B5470;display:flex;flex-direction:column;gap:8px;">
-                        <li><strong>Confirma con calma:</strong> envía un mensaje breve desde Inicio y evita exigir llamadas si ella está en un bus congestionado.</li>
-                        <li><strong>Respeta sus decisiones:</strong> consulta qué tipo de apoyo necesita (acompañamiento, aviso a familiar cercano o llamada al 105).</li>
-                        <li><strong>No confrontes a distancia:</strong> oriéntala hacia estaciones con personal ATU, policía o espacios concurridos.</li>
-                        <li><strong>Escucha después del incidente:</strong> acompáñala sin culpabilizarla y ayúdala a revisar los canales oficiales si decide denunciar.</li>
+                    <h4>Recomendaciones para ofrecer apoyo</h4>
+                    <p>Si recibes una alerta de tu familiar o amiga, sigue estos pasos claros:</p>
+                    <ol style="padding-left:18px;font-size:13.5px;color:#5A526E;display:flex;flex-direction:column;gap:8px;">
+                        <li><strong>Confirma con tranquilidad:</strong> envíale un mensaje rápido desde Inicio sin exigirle hablar en voz alta si el bus está lleno.</li>
+                        <li><strong>Oriéntala a un lugar seguro:</strong> sugiérele bajar en una estación con personal ATU, policía o más personas.</li>
+                        <li><strong>Respeta lo que necesite:</strong> pregúntale si prefiere que la llames, te acerques a su paradero o contactes al 105.</li>
+                        <li><strong>Escúchala después:</strong> acompáñala sin culparla y revisen juntas los canales oficiales si desea denunciar.</li>
                     </ol>
                 </div>
             `;
             return;
         }
 
-        /* Subpestaña: Orientación, Guía post-incidente y Derechos (HU-015, HU-031 a HU-036) */
+        /* Orientación y guía */
         const tips = [
-            { id: "tip-1", title: "Antes de viajar", text: "Revisa los reportes por franja horaria y configura tus contactos de confianza." },
-            { id: "tip-2", title: "En la unidad", text: "Ubícate cerca de puertas o zonas visibles y ten tu alerta lista en un toque." },
-            { id: "tip-3", title: "En la estación", text: "Identifica al personal orientador de la ATU o efectivos PNP en el ingreso." }
+            { id: "tip-1", title: "Antes de salir", text: "Revisa el mapa de calor según tu horario y elige tus contactos de confianza." },
+            { id: "tip-2", title: "Durante el viaje", text: "Ten el botón «Pedir ayuda» listo en Inicio y prioriza viajar cerca de puertas o zonas visibles." },
+            { id: "tip-3", title: "En la estación", text: "Ubica al personal orientador de la ATU o efectivos policiales en el ingreso." }
         ];
 
         subContent.innerHTML = `
             <div class="wk-card">
-                <div class="wk-card-head">
-                    <h4>Qué hacer después de un incidente</h4>
-                    <span class="wk-badge wk-badge-purple">HU-033</span>
-                </div>
-                <ol style="padding-left:18px;font-size:13.5px;color:#5B5470;display:flex;flex-direction:column;gap:7px;">
-                    <li><strong>1. Ponte a salvo:</strong> baja en una estación concurrida y acércate al personal autorizado. No es tu culpa.</li>
-                    <li><strong>2. Pide acompañamiento:</strong> comunícate con tu red de confianza desde Inicio.</li>
-                    <li><strong>3. Registra detalles cuando estés segura:</strong> hora, estación, placa o número de unidad en tu Historial.</li>
-                    <li><strong>4. Consulta canales oficiales:</strong> puedes recibir orientación gratuita y confidencial antes de decidir si denuncias.</li>
+                <h4>Qué hacer después de un incidente</h4>
+                <ol style="padding-left:18px;font-size:13.5px;color:#5A526E;display:flex;flex-direction:column;gap:7px;">
+                    <li><strong>1. Ponte a salvo:</strong> baja en un lugar concurrido y acércate al personal autorizado. No es tu culpa.</li>
+                    <li><strong>2. Pide compañía:</strong> avisa a tu red de confianza desde Inicio.</li>
+                    <li><strong>3. Guarda detalles luego:</strong> cuando estés segura, anota hora, ruta o placa en tu Historial.</li>
+                    <li><strong>4. Conoce tus opciones:</strong> puedes recibir orientación gratuita y confidencial antes de decidir si denuncias.</li>
                 </ol>
             </div>
 
             <div class="wk-card">
-                <h4>Canales oficiales vigentes (Nov 2026)</h4>
-                <p><strong>Policía Nacional (105):</strong> Emergencias e intervención inmediata (24 h).</p>
-                <p><strong>Línea 100 · MIMP:</strong> Orientación psicológica y legal gratuita (24 h).</p>
-                <p><strong>ATU Lima y Callao:</strong> Protocolo contra el acoso en Metropolitano y corredores (personal en estaciones).</p>
-                <p><strong>Centros de Emergencia Mujer (CEM):</strong> Acompañamiento legal y social gratuito.</p>
+                <h4>Canales oficiales en el Perú</h4>
+                <p><strong>Policía Nacional (105):</strong> Emergencias e intervención inmediata las 24 horas.</p>
+                <p><strong>Línea 100 · MIMP:</strong> Orientación legal y psicológica gratuita las 24 horas.</p>
+                <p><strong>ATU Lima y Callao:</strong> Personal orientador y protocolo contra el acoso en estaciones.</p>
                 <a class="wk-btn wk-btn-outline wk-btn-sm" href="recursos.html">Abrir directorio completo ↗</a>
             </div>
 
             <div class="wk-card">
-                <h4>Recomendaciones de prevención (HU-035)</h4>
+                <h4>Consejos rápidos de prevención</h4>
                 ${tips
                     .map((tip) => {
                         const saved = state.savedTips.includes(tip.id);
@@ -2076,10 +2226,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     })
                     .join("")}
             </div>
-
-            <div class="wk-info-note">
-                <strong>Marco legal (Ley N.° 30314):</strong> el acoso sexual en espacios públicos y transporte está sancionado en el Perú. Esta información es orientativa y no reemplaza asesoría legal profesional (HU-036).
-            </div>
         `;
 
         subContent.querySelectorAll("[data-save-tip]").forEach((btn) => {
@@ -2096,13 +2242,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* ----------------------------------------------------------------------
-       7. PANTALLA CONFIGURACIÓN (PERMISOS, MODO DISCRETO, GESTO/PRÁCTICA, PROXIMIDAD)
-    ---------------------------------------------------------------------- */
+    /* 8. PANTALLA CONFIGURACIÓN */
     function permText(val) {
         if (val === "always") return "Permitido siempre";
-        if (val === "when_in_use") return "Al usar la app";
-        if (val === "denied") return "Denegado";
+        if (val === "when_in_use") return "Solo al usar la app";
+        if (val === "denied") return "Desactivado";
         return "Sin configurar";
     }
 
@@ -2113,38 +2257,38 @@ document.addEventListener("DOMContentLoaded", () => {
         container.innerHTML = `
             <div class="wk-card">
                 <div class="wk-card-head">
-                    <h4>Permisos del dispositivo (HU-004)</h4>
-                    <span class="wk-badge wk-badge-purple">Control total</span>
+                    <h4>Permisos del teléfono</h4>
+                    <span class="wk-badge wk-badge-purple">Tu control</span>
                 </div>
                 <div class="wk-switch-row">
                     <div>
                         <strong>Ubicación / GPS</strong>
-                        <small>Estado: ${permText(state.permissions.gps)}</small>
+                        <small>${permText(state.permissions.gps)}</small>
                     </div>
-                    <button type="button" class="wk-chip-btn" data-req-perm="gps">Configurar</button>
+                    <button type="button" class="wk-chip-btn" data-req-perm="gps">Cambiar</button>
                 </div>
                 <div class="wk-switch-row">
                     <div>
                         <strong>Notificaciones discretas</strong>
-                        <small>Estado: ${permText(state.permissions.notifications)}</small>
+                        <small>${permText(state.permissions.notifications)}</small>
                     </div>
-                    <button type="button" class="wk-chip-btn" data-req-perm="notifications">Configurar</button>
+                    <button type="button" class="wk-chip-btn" data-req-perm="notifications">Cambiar</button>
                 </div>
                 <div class="wk-switch-row">
                     <div>
-                        <strong>Acceso a contactos</strong>
-                        <small>Estado: ${permText(state.permissions.contacts)}</small>
+                        <strong>Contactos del teléfono</strong>
+                        <small>${permText(state.permissions.contacts)}</small>
                     </div>
-                    <button type="button" class="wk-chip-btn" data-req-perm="contacts">Configurar</button>
+                    <button type="button" class="wk-chip-btn" data-req-perm="contacts">Cambiar</button>
                 </div>
             </div>
 
             <div class="wk-card">
-                <h4>Privacidad y Modo Discreto (HU-048)</h4>
+                <h4>Privacidad y discreción</h4>
                 <div class="wk-switch-row">
                     <div>
-                        <strong>Activar modo discreto</strong>
-                        <small>Cambia la interfaz a tonos neutros y oculta texto sensible en avisos.</small>
+                        <strong>Modo discreto</strong>
+                        <small>Cambia la pantalla a colores neutros y oculta mensajes llamativos.</small>
                     </div>
                     <label class="wk-toggle">
                         <input type="checkbox" id="cfgDiscreet" ${state.settings.discreetMode ? "checked" : ""}>
@@ -2153,8 +2297,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
                 <div class="wk-switch-row">
                     <div>
-                        <strong>Simular sin conexión (offline)</strong>
-                        <small>Prueba el encolado automático de alertas con señal débil (HU-014).</small>
+                        <strong>Simular sin señal</strong>
+                        <small>Prueba cómo la alerta se guarda en cola cuando no hay internet.</small>
                     </div>
                     <label class="wk-toggle">
                         <input type="checkbox" id="cfgOffline" ${state.settings.offlineSim ? "checked" : ""}>
@@ -2167,18 +2311,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 state.session.role === "s1"
                     ? `
             <div class="wk-card">
-                <h4>Activación de alerta y avisos (HU-008, HU-009, HU-027)</h4>
+                <h4>Opciones de alerta</h4>
                 <div class="wk-field">
-                    <label for="cfgActivation">Mecanismo de activación</label>
+                    <label for="cfgActivation">Forma de activación</label>
                     <select id="cfgActivation">
-                        <option value="one_tap" ${state.settings.activationMode === "one_tap" ? "selected" : ""}>Botón en pantalla principal (1 toque)</option>
-                        <option value="triple_volume" ${state.settings.activationMode === "triple_volume" ? "selected" : ""}>Gesto discreto: 3 toques botón volumen (si es compatible)</option>
+                        <option value="one_tap" ${state.settings.activationMode === "one_tap" ? "selected" : ""}>Botón «Pedir ayuda» en Inicio (1 toque)</option>
+                        <option value="triple_volume" ${state.settings.activationMode === "triple_volume" ? "selected" : ""}>Gesto discreto: 3 toques botón volumen</option>
                     </select>
                 </div>
                 <div class="wk-switch-row">
                     <div>
                         <strong>Modo de práctica</strong>
-                        <small>Prueba activar tu alerta sin notificar a tus contactos reales.</small>
+                        <small>Ensaya la alerta sin avisar a tus contactos reales.</small>
                     </div>
                     <label class="wk-toggle">
                         <input type="checkbox" id="cfgPractice" ${state.settings.practiceMode ? "checked" : ""}>
@@ -2187,39 +2331,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
                 <div class="wk-switch-row">
                     <div>
-                        <strong>Avisos de proximidad</strong>
-                        <small>Notificación silenciosa al acercarte a zonas con más reportes.</small>
+                        <strong>Avisos de zonas con reportes</strong>
+                        <small>Notificación silenciosa al acercarte a estaciones con calor alto.</small>
                     </div>
                     <label class="wk-toggle">
                         <input type="checkbox" id="cfgProximity" ${state.settings.proximityAlerts ? "checked" : ""}>
                         <span class="wk-toggle-track"></span>
                     </label>
                 </div>
-                <button type="button" class="wk-btn wk-btn-outline wk-btn-sm" id="btnTestProximity">
-                    Probar aviso de proximidad
-                </button>
             </div>
             `
-                    : `
-            <div class="wk-card">
-                <h4>Preferencias de recepción S2</h4>
-                <div class="wk-switch-row">
-                    <div>
-                        <strong>Priorizar avisos de emergencia</strong>
-                        <small>Resaltar de inmediato alertas enviadas por usuarias vinculadas.</small>
-                    </div>
-                    <label class="wk-toggle">
-                        <input type="checkbox" id="cfgS2Sound" ${state.settings.s2SoundAlert ? "checked" : ""}>
-                        <span class="wk-toggle-track"></span>
-                    </label>
-                </div>
-            </div>
-            `
+                    : ""
             }
 
             <div class="wk-card">
                 <button type="button" class="wk-btn wk-btn-outline wk-btn-block" id="btnReopenOnboarding">
-                    Ver explicación inicial (Onboarding)
+                    Ver guía rápida de bienvenida
                 </button>
             </div>
         `;
@@ -2238,23 +2365,19 @@ document.addEventListener("DOMContentLoaded", () => {
         $("cfgOffline")?.addEventListener("change", (e) => {
             state.settings.offlineSim = e.target.checked;
             saveState();
-            showToast(e.target.checked ? "Sin conexión simulado." : "Conexión restaurada.");
+            showToast(e.target.checked ? "Sin señal simulado." : "Conexión restaurada.");
         });
 
         $("cfgActivation")?.addEventListener("change", (e) => {
             state.settings.activationMode = e.target.value;
             saveState();
-            showToast("Modo de activación guardado.");
+            showToast("Preferencia guardada.");
         });
 
         $("cfgPractice")?.addEventListener("change", (e) => {
             state.settings.practiceMode = e.target.checked;
             saveState();
-            showToast(
-                e.target.checked
-                    ? "Modo práctica activado: las alertas no notificarán contactos."
-                    : "Modo práctica desactivado."
-            );
+            showToast(e.target.checked ? "Modo práctica activado." : "Modo práctica desactivado.");
         });
 
         $("cfgProximity")?.addEventListener("change", (e) => {
@@ -2262,45 +2385,30 @@ document.addEventListener("DOMContentLoaded", () => {
             saveState();
         });
 
-        $("btnTestProximity")?.addEventListener("click", () => {
-            if (!state.settings.proximityAlerts) {
-                showToast("Los avisos de proximidad están desactivados.");
-                return;
-            }
-            showToast("Aviso discreto: te acercas a Estación Naranjal (reportes colaborativos disponibles).");
-        });
-
-        $("cfgS2Sound")?.addEventListener("change", (e) => {
-            state.settings.s2SoundAlert = e.target.checked;
-            saveState();
-        });
-
         $("btnReopenOnboarding")?.addEventListener("click", () => openOnboarding(true));
     }
 
-    /* ----------------------------------------------------------------------
-       8. PANTALLA PERFIL (DATOS, CONTACTOS/VINCULACIONES, HISTORIAL, PDF, PRIVACIDAD)
-    ---------------------------------------------------------------------- */
+    /*9. PANTALLA PERFIL */
     function openSummaryModal(item) {
         openGenericModal(
-            "Generar resumen del caso (HU-040)",
+            "Resumen personal del caso",
             `
-            <p style="font-size:13px;color:#5B5470;">
-                Elige qué elementos incluir en tu resumen personal imprimible o descargable.
+            <p style="font-size:13px;color:#5A526E;">
+                Selecciona qué datos incluir en tu resumen descargable.
             </p>
             <div class="wk-form">
                 <label class="wk-check-row"><input type="checkbox" id="sumDate" checked> <span>Fecha y hora original (${esc(item.date)})</span></label>
-                <label class="wk-check-row"><input type="checkbox" id="sumLoc" checked> <span>Ubicación registrada (${esc(item.location)})</span></label>
-                <label class="wk-check-row"><input type="checkbox" id="sumNotes" checked> <span>Descripción y notas</span></label>
+                <label class="wk-check-row"><input type="checkbox" id="sumLoc" checked> <span>Ubicación (${esc(item.location)})</span></label>
+                <label class="wk-check-row"><input type="checkbox" id="sumNotes" checked> <span>Notas y descripción</span></label>
                 <div class="wk-field">
-                    <label for="sumAddNotes">Completar o añadir detalles (HU-038)</label>
-                    <textarea id="sumAddNotes" placeholder="Ej. Unidad, color de bus o detalles útiles…">${esc(item.notes || "")}</textarea>
+                    <label for="sumAddNotes">Añadir o editar detalles</label>
+                    <textarea id="sumAddNotes" placeholder="Ej. Número de bus, paradero o detalles útiles…">${esc(item.notes || "")}</textarea>
                 </div>
                 <div class="wk-info-note">
-                    Aviso: este resumen es un recurso personal de apoyo generado por WarmiKallpa; no constituye una denuncia formal ni verificación oficial.
+                    Este resumen te ayuda a organizar tus datos personales; no reemplaza una denuncia formal.
                 </div>
                 <button type="button" class="wk-btn wk-btn-primary wk-btn-block" id="btnDownloadSummary">
-                    Descargar / Imprimir resumen
+                    Descargar resumen
                 </button>
             </div>
             `
@@ -2312,17 +2420,15 @@ document.addEventListener("DOMContentLoaded", () => {
             saveState();
 
             const lines = [
-                "RESUMEN PERSONAL DE REGISTRO — WARMIKALLPA (AYNITECH)",
-                "======================================================",
-                `Código de referencia: ${item.id}`,
+                "RESUMEN PERSONAL — WARMIKALLPA",
+                "==============================",
+                `Código: ${item.id}`,
                 `Tipo: ${item.type.toUpperCase()} · Estado: ${item.status}`,
-                $("sumDate").checked ? `Fecha y hora original (sistema): ${item.date}` : "",
-                $("sumLoc").checked ? `Ubicación disponible: ${item.location}` : "",
-                $("sumNotes").checked ? `Descripción registrada por usuaria: ${notesVal || "Sin notas adicionales"}` : "",
+                $("sumDate").checked ? `Fecha y hora: ${item.date}` : "",
+                $("sumLoc").checked ? `Ubicación: ${item.location}` : "",
+                $("sumNotes").checked ? `Notas: ${notesVal || "Sin notas"}` : "",
                 "",
-                "AVISO IMPORTANTE:",
-                "Este documento es un recurso personal generado por WarmiKallpa para organizar información.",
-                "No constituye una denuncia automática, constancia oficial ni acreditación de hechos."
+                "Documento personal de apoyo. No constituye una denuncia automática."
             ].filter(Boolean);
 
             const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
@@ -2347,9 +2453,9 @@ document.addEventListener("DOMContentLoaded", () => {
         let html = `
             <div class="wk-card">
                 <div class="wk-card-head">
-                    <h4>Mis datos personales (HU-005)</h4>
+                    <h4>Mis datos</h4>
                     <span class="wk-badge ${isS1 ? "wk-badge-purple" : "wk-badge-teal"}">
-                        ${isS1 ? "Usuaria S1" : "Contacto S2"}
+                        ${isS1 ? "Pasajera" : "Contacto de confianza"}
                     </span>
                 </div>
                 <form id="wkProfileForm" class="wk-form">
@@ -2366,7 +2472,6 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `;
 
-        /* Contactos de confianza para S1 (HU-016, HU-017, HU-020) */
         if (isS1) {
             html += `
                 <div class="wk-card">
@@ -2377,13 +2482,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     ${state.contacts
                         .map(
                             (c) => `
-                        <div style="padding:10px;border:1px solid #E3D8EE;border-radius:12px;display:flex;flex-direction:column;gap:8px;">
+                        <div style="padding:10px;border:1px solid #DFD2EE;border-radius:12px;display:flex;flex-direction:column;gap:8px;">
                             <div class="wk-card-head">
                                 <div>
-                                    <strong style="font-size:14px;color:#2F1A52;">${esc(c.name)}</strong>
-                                    <small style="display:block;color:#5B5470;">${esc(c.relation)} · ${esc(c.phone)} · ${esc(c.status)}</small>
+                                    <strong style="font-size:14px;color:#2A164B;">${esc(c.name)}</strong>
+                                    <small style="display:block;color:#5A526E;">${esc(c.relation)} · ${esc(c.phone)} · ${esc(c.status)}</small>
                                 </div>
-                                <button type="button" class="wk-chip-btn" data-del-contact="${esc(c.id)}" aria-label="Eliminar a ${esc(c.name)}">Quitar</button>
+                                <button type="button" class="wk-chip-btn" data-del-contact="${esc(c.id)}">Quitar</button>
                             </div>
                             <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;">
                                 <label class="wk-check-row" style="min-height:32px;">
@@ -2400,14 +2505,14 @@ document.addEventListener("DOMContentLoaded", () => {
                         )
                         .join("")}
 
-                    <form id="wkAddContactForm" class="wk-form" style="margin-top:6px;">
-                        <span class="wk-mini-label">Invitar nuevo contacto adulto</span>
+                    <form id="wkAddContactForm" class="wk-form" style="margin-top:4px;">
+                        <span class="wk-mini-label">Invitar nuevo contacto</span>
                         <div class="wk-field">
                             <label for="newCName">Nombre</label>
                             <input id="newCName" placeholder="Ej. Sergio Ramos" required>
                         </div>
                         <div class="wk-field">
-                            <label for="newCRel">Parentesco / relación</label>
+                            <label for="newCRel">Parentesco</label>
                             <input id="newCRel" placeholder="Ej. Hermano, Amiga" required>
                         </div>
                         <div class="wk-field">
@@ -2419,7 +2524,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             `;
 
-            /* Historial privado filtrable (HU-038, HU-039, HU-040) */
             const filteredHist = state.history.filter(
                 (h) => historyFilter === "todos" || h.type === historyFilter
             );
@@ -2427,8 +2531,8 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card">
                     <div class="wk-card-head">
-                        <h4>Historial privado (HU-039)</h4>
-                        <select id="wkHistFilter" aria-label="Filtrar historial" style="min-height:34px;border-radius:8px;border:1px solid #E3D8EE;padding:2px 8px;font-size:12px;">
+                        <h4>Mi historial privado</h4>
+                        <select id="wkHistFilter" aria-label="Filtrar historial" style="min-height:34px;border-radius:8px;border:1px solid #DFD2EE;padding:2px 8px;font-size:12px;">
                             <option value="todos" ${historyFilter === "todos" ? "selected" : ""}>Todos</option>
                             <option value="alerta" ${historyFilter === "alerta" ? "selected" : ""}>Alertas</option>
                             <option value="viaje" ${historyFilter === "viaje" ? "selected" : ""}>Viajes</option>
@@ -2440,25 +2544,24 @@ document.addEventListener("DOMContentLoaded", () => {
                             ? filteredHist
                                   .map(
                                       (h) => `
-                                <div style="padding:10px;border:1px solid #EDE5F5;border-radius:12px;display:flex;flex-direction:column;gap:4px;">
+                                <div style="padding:10px;border:1px solid #ECE2F8;border-radius:12px;display:flex;flex-direction:column;gap:4px;">
                                     <div class="wk-card-head">
-                                        <strong style="font-size:13px;color:#2F1A52;">${esc(h.title)}</strong>
+                                        <strong style="font-size:13px;color:#2A164B;">${esc(h.title)}</strong>
                                         <span class="wk-badge wk-badge-gray">${esc(h.id)}</span>
                                     </div>
-                                    <small style="color:#5B5470;">${esc(h.date)} · ${esc(h.status)}</small>
+                                    <small style="color:#5A526E;">${esc(h.date)} · ${esc(h.status)}</small>
                                     <button type="button" class="wk-link-btn" style="text-align:left;" data-open-summary="${esc(h.id)}">
-                                        Ver / Descargar resumen del caso →
+                                        Ver o descargar resumen →
                                     </button>
                                 </div>
                             `
                                   )
                                   .join("")
-                            : `<p>Aún no hay actividad registrada para este filtro.</p>`
+                            : `<p>Aún no hay actividad para este filtro.</p>`
                     }
                 </div>
             `;
         } else {
-            /* Gestión de vinculaciones para Contacto de Confianza S2 (HU-041) */
             const myEntry = state.contacts.find(
                 (c) =>
                     c.email?.toLowerCase() === state.session.email.toLowerCase() ||
@@ -2467,33 +2570,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
             html += `
                 <div class="wk-card">
-                    <h4>Usuarias vinculadas (HU-041)</h4>
+                    <h4>Personas vinculadas contigo</h4>
                     ${
                         myEntry
                             ? `
-                        <div style="padding:12px;border:1px solid #E3D8EE;border-radius:12px;">
-                            <strong style="color:#2F1A52;">Marilyn Verona</strong>
+                        <div style="padding:12px;border:1px solid #DFD2EE;border-radius:12px;">
+                            <strong style="color:#2A164B;">Marilyn Verona</strong>
                             <p style="margin:4px 0 8px;">
                                 Estado: <strong>Vinculación activa</strong><br>
-                                Permisos otorgados: ${myEntry.canAlert ? "Alertas" : ""}${myEntry.canAlert && myEntry.canTrip ? " y " : ""}${myEntry.canTrip ? "Viajes compartidos" : ""}${!myEntry.canAlert && !myEntry.canTrip ? "Sin permisos activos" : ""}
+                                Información autorizada: ${myEntry.canAlert ? "Alertas" : ""}${myEntry.canAlert && myEntry.canTrip ? " y " : ""}${myEntry.canTrip ? "Viajes compartidos" : ""}${!myEntry.canAlert && !myEntry.canTrip ? "Ninguna" : ""}
                             </p>
                             <button type="button" class="wk-btn wk-btn-danger wk-btn-sm" id="btnUnlinkS2">
                                 Finalizar vinculación
                             </button>
                         </div>
                     `
-                            : `<p>No mantienes vinculaciones activas actualmente.</p>`
+                            : `<p>No tienes vinculaciones activas.</p>`
                     }
                 </div>
             `;
         }
 
-        /* Privacidad y cierre de sesión (HU-047) */
         html += `
             <div class="wk-card">
-                <h4>Privacidad y cuenta (HU-047)</h4>
+                <h4>Tu cuenta y privacidad</h4>
                 <button type="button" class="wk-btn wk-btn-outline wk-btn-sm" id="btnExportMyData">
-                    Descargar copia de mis datos (JSON)
+                    Descargar copia de mis datos
                 </button>
                 <button type="button" class="wk-btn wk-btn-danger wk-btn-sm" id="btnLogoutApp">
                     Cerrar sesión
@@ -2503,13 +2605,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         container.innerHTML = html;
 
-        /* Eventos de Perfil */
         $("wkProfileForm")?.addEventListener("submit", (e) => {
             e.preventDefault();
             const name = $("profName").value.trim();
             const phone = $("profPhone").value.trim();
             if (!name || !/^9\d{8}$/.test(phone)) {
-                showToast("Ingresa un nombre y celular peruano válido (9 dígitos).");
+                showToast("Ingresa un nombre y celular válido de 9 dígitos.");
                 return;
             }
             state.session.name = name;
@@ -2520,7 +2621,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 u.phone = phone;
             }
             saveState();
-            showToast("Datos del perfil actualizados.");
+            showToast("Datos guardados correctamente.");
         });
 
         container.querySelectorAll("[data-perm-alert]").forEach((cb) => {
@@ -2529,7 +2630,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (c) {
                     c.canAlert = cb.checked;
                     saveState();
-                    showToast(`Permiso de alertas actualizado para ${c.name}.`);
+                    showToast(`Permisos actualizados para ${c.name}.`);
                 }
             });
         });
@@ -2540,7 +2641,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (c) {
                     c.canTrip = cb.checked;
                     saveState();
-                    showToast(`Permiso de viaje actualizado para ${c.name}.`);
+                    showToast(`Permisos actualizados para ${c.name}.`);
                 }
             });
         });
@@ -2550,14 +2651,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 const c = state.contacts.find((x) => x.id === btn.dataset.delContact);
                 if (!c) return;
                 openGenericModal(
-                    "Eliminar contacto de confianza",
+                    "Quitar contacto",
                     `
-                    <p style="font-size:13.5px;color:#5B5470;">
-                        ¿Seguro que deseas retirar a <strong>${esc(c.name)}</strong>? Se revocarán sus permisos de alertas y viajes activos de inmediato (HU-017).
+                    <p style="font-size:13.5px;color:#5A526E;">
+                        ¿Deseas retirar a <strong>${esc(c.name)}</strong>? Dejará de recibir tus alertas y viajes al instante.
                     </p>
                     <div class="wk-modal-row" style="margin-top:10px;">
                         <button type="button" class="wk-btn wk-btn-outline" id="cancelDelC">Cancelar</button>
-                        <button type="button" class="wk-btn wk-btn-danger" id="confirmDelC">Sí, eliminar</button>
+                        <button type="button" class="wk-btn wk-btn-danger" id="confirmDelC">Sí, quitar</button>
                     </div>
                     `
                 );
@@ -2567,7 +2668,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     saveState();
                     closeGenericModal();
                     renderPerfil();
-                    showToast(`${c.name} fue retirado de tu red.`);
+                    showToast(`${c.name} fue retirado.`);
                 });
             });
         });
@@ -2575,14 +2676,14 @@ document.addEventListener("DOMContentLoaded", () => {
         $("wkAddContactForm")?.addEventListener("submit", (e) => {
             e.preventDefault();
             if (state.contacts.length >= 5) {
-                showToast("Alcanzaste el límite de 5 contactos de confianza.");
+                showToast("Puedes tener hasta 5 contactos de confianza.");
                 return;
             }
             const name = $("newCName").value.trim();
             const relation = $("newCRel").value.trim();
             const phone = $("newCPhone").value.trim();
             if (!name || !relation || !/^9\d{8}$/.test(phone)) {
-                showToast("Completa nombre, relación y celular válido de 9 dígitos.");
+                showToast("Completa nombre, parentesco y celular de 9 dígitos.");
                 return;
             }
             state.contacts.push({
@@ -2612,32 +2713,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        $("btnUnlinkS2")?.addEventListener("click", () => {
-            openGenericModal(
-                "Finalizar vinculación (HU-041)",
-                `
-                <p style="font-size:13.5px;color:#5B5470;">
-                    Si finalizas tu vinculación con Marilyn Verona dejarás de recibir sus alertas y ubicaciones compartidas. Se le notificará esta acción.
-                </p>
-                <div class="wk-modal-row" style="margin-top:10px;">
-                    <button type="button" class="wk-btn wk-btn-outline" id="cancelUnlink">Cancelar</button>
-                    <button type="button" class="wk-btn wk-btn-danger" id="confirmUnlink">Desvincular</button>
-                </div>
-                `
-            );
-            $("cancelUnlink")?.addEventListener("click", closeGenericModal);
-            $("confirmUnlink")?.addEventListener("click", () => {
-                state.contacts = state.contacts.filter(
-                    (c) =>
-                        c.email?.toLowerCase() !== state.session.email.toLowerCase() &&
-                        c.phone !== state.session.phone
-                );
-                saveState();
-                closeGenericModal();
-                renderPerfil();
-                showToast("Vinculación finalizada y notificada a la usuaria.");
-            });
-        });
+        $("btnUnlinkS2")?.addEventListener("click", openUnlinkConfirmModal);
 
         $("btnExportMyData")?.addEventListener("click", () => {
             const payload = {
@@ -2647,27 +2723,25 @@ document.addEventListener("DOMContentLoaded", () => {
                 historial: state.history,
                 exportadoEl: nowDateTime()
             };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], {
-                type: "application/json"
-            });
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
             a.download = "mis-datos-warmikallpa.json";
             a.click();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast("Copia de datos personales descargada.");
+            showToast("Copia de datos descargada.");
         });
 
         $("btnLogoutApp")?.addEventListener("click", () => {
             state.session = { loggedIn: false, role: null, email: "", name: "", phone: "" };
             saveState();
             renderAppShell();
-            showToast("Sesión cerrada correctamente.");
+            showToast("Sesión cerrada.");
         });
     }
 
-    /* Botón externo de reinicio completo para pruebas de usabilidad */
+    /* Reinicio completo para nueva sesión de prueba */
     $("btnQuickReset")?.addEventListener("click", () => {
         try {
             localStorage.removeItem(STORAGE_KEY);
@@ -2675,9 +2749,10 @@ document.addEventListener("DOMContentLoaded", () => {
         state = createDefaultState();
         currentTab = "inicio";
         currentExplorarSubtab = "mapa";
+        selectedRadarId = null;
         saveState();
         renderAppShell();
-        showToast("Datos de prueba restablecidos a su estado inicial.");
+        showToast("Demostración reiniciada.");
     });
 
     /* Arranque inicial */
