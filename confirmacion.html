@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4B2A7B">
+    <title>Confirmación de prueba | WarmiKallpa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <nav class="navegacion contenedor" aria-label="Navegación principal">
+            <a href="index.html#inicio" class="marca" aria-label="WarmiKallpa, inicio">
+                <img src="iconos/logo-warmikallpa-movil.svg" alt="Logo de WarmiKallpa" width="156" height="56">
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Abrir menú de navegación"
+                aria-expanded="false"
+                aria-controls="menuPrincipal"
+            >
+                <svg class="menu-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                    <line class="menu-line menu-line-top" x1="3" y1="6" x2="21" y2="6" />
+                    <line class="menu-line menu-line-mid" x1="3" y1="12" x2="21" y2="12" />
+                    <line class="menu-line menu-line-bot" x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+
+            <div class="menu-principal" id="menuPrincipal">
+                <a href="index.html#funciones">Funciones</a>
+                <a href="index.html#app-interactiva">App interactiva</a>
+                <a href="index.html#mapa">Mapa de riesgo</a>
+                <a href="index.html#videos">Videos</a>
+                <a href="recursos.html">Recursos</a>
+                <a href="index.html#equipo">Equipo</a>
+                <a href="index.html#demo" class="boton boton-nav">Probar la alerta</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pagina-secundaria">
+        <div class="contenedor">
+            <article class="secundaria-card">
+                <div class="confirmacion-icono" aria-hidden="true">✓</div>
+                <span class="secundaria-eyebrow">WarmiKallpa · Validación de usabilidad</span>
+                <h1>¡Listo! Completaste el recorrido de demostración.</h1>
+                <p>
+                    Esta plataforma corresponde al prototipo funcional académico de <strong>WarmiKallpa (AyniTech)</strong>.
+                    Todas las alertas, mensajes, viajes compartidos y reportes se almacenan únicamente de forma
+                    local en tu navegador para pruebas de usabilidad; no se ha enviado información a ningún servidor
+                    ni se ha contactado a servicios reales de emergencia.
+                </p>
+
+                <h2>¿Quieres continuar evaluando ambos roles?</h2>
+                <p>
+                    Regresa a la aplicación interactiva para alternar entre el perfil de <strong>Usuaria Principal (S1)</strong>
+                    y <strong>Usuario de Confianza (S2)</strong>, revisar la sincronización de alertas y probar el modo discreto.
+                </p>
+
+                <div class="secundaria-actions">
+                    <a class="boton boton-principal" href="index.html#app-interactiva">Volver a la app interactiva</a>
+                    <a class="boton boton-secundario" href="recursos.html">Consultar canales oficiales</a>
+                    <a class="boton boton-secundario" href="index.html">Ir al inicio</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="footer-contenido contenedor">
+            <div class="footer-marca">
+                <a href="index.html#inicio" class="footer-logo">
+                    <img src="iconos/logo-warmikallpa-web.svg" alt="Logo de WarmiKallpa" width="150" height="54">
+                </a>
+                <p>Tu seguridad, tu decisión.</p>
+                <span class="footer-empresa">Una propuesta de AyniTech.</span>
+            </div>
+            <div class="footer-enlaces">
+                <h3>Explora</h3>
+                <a href="index.html#funciones">Funciones</a>
+                <a href="index.html#app-interactiva">App interactiva</a>
+                <a href="recursos.html">Recursos</a>
+            </div>
+            <div class="footer-enlaces">
+                <h3>WarmiKallpa</h3>
+                <a href="index.html#demo">Probar la alerta</a>
+                <a href="confirmacion.html">Confirmación</a>
+                <a href="index.html">Inicio</a>
+            </div>
+        </div>
+        <div class="footer-final contenedor">
+            <p>© 2026 WarmiKallpa · AyniTech</p>
+            <p>Proyecto académico · UPC</p>
+        </div>
+    </footer>
+
+    <script src="js/menu.js" defer></script>
+</body>
+</html>
