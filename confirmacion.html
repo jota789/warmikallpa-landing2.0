@@ -2,106 +2,216 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#4B2A7B">
-    <title>Confirmación de prueba | WarmiKallpa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Confirmación de actividad y resumen personal en WarmiKallpa.">
+    <meta name="theme-color" content="#F7ECFF">
+
+    <title>Confirmación | WarmiKallpa</title>
+
+    <link rel="icon" type="image/svg+xml" href="iconos/logo-warmikallpa-web.svg">
+    <link rel="shortcut icon" href="iconos/logo-warmikallpa-web.svg">
+    <link rel="apple-touch-icon" href="iconos/logo-warmikallpa-web.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/estilos.css">
+
+    <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 
-    <header class="encabezado">
-        <nav class="navegacion contenedor" aria-label="Navegación principal">
-            <a href="index.html#inicio" class="marca" aria-label="WarmiKallpa, inicio">
-                <img src="iconos/logo-warmikallpa-movil.svg" alt="Logo de WarmiKallpa" width="156" height="56">
-            </a>
+    <div class="wk-shell" id="wkConfRoot">
 
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                type="button"
-                aria-label="Abrir menú de navegación"
-                aria-expanded="false"
-                aria-controls="menuPrincipal"
-            >
-                <svg class="menu-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-                    <line class="menu-line menu-line-top" x1="3" y1="6" x2="21" y2="6" />
-                    <line class="menu-line menu-line-mid" x1="3" y1="12" x2="21" y2="12" />
-                    <line class="menu-line menu-line-bot" x1="3" y1="18" x2="21" y2="18" />
-                </svg>
-            </button>
-
-            <div class="menu-principal" id="menuPrincipal">
-                <a href="index.html#funciones">Funciones</a>
-                <a href="index.html#app-interactiva">App interactiva</a>
-                <a href="index.html#mapa">Mapa de riesgo</a>
-                <a href="index.html#videos">Videos</a>
-                <a href="recursos.html">Recursos</a>
-                <a href="index.html#equipo">Equipo</a>
-                <a href="index.html#demo" class="boton boton-nav">Probar la alerta</a>
-            </div>
-        </nav>
-    </header>
-
-    <main class="pagina-secundaria">
-        <div class="contenedor">
-            <article class="secundaria-card">
-                <div class="confirmacion-icono" aria-hidden="true">✓</div>
-                <span class="secundaria-eyebrow">WarmiKallpa · Validación de usabilidad</span>
-                <h1>¡Listo! Completaste el recorrido de demostración.</h1>
-                <p>
-                    Esta plataforma corresponde al prototipo funcional académico de <strong>WarmiKallpa (AyniTech)</strong>.
-                    Todas las alertas, mensajes, viajes compartidos y reportes se almacenan únicamente de forma
-                    local en tu navegador para pruebas de usabilidad; no se ha enviado información a ningún servidor
-                    ni se ha contactado a servicios reales de emergencia.
-                </p>
-
-                <h2>¿Quieres continuar evaluando ambos roles?</h2>
-                <p>
-                    Regresa a la aplicación interactiva para alternar entre el perfil de <strong>Usuaria Principal (S1)</strong>
-                    y <strong>Usuario de Confianza (S2)</strong>, revisar la sincronización de alertas y probar el modo discreto.
-                </p>
-
-                <div class="secundaria-actions">
-                    <a class="boton boton-principal" href="index.html#app-interactiva">Volver a la app interactiva</a>
-                    <a class="boton boton-secundario" href="recursos.html">Consultar canales oficiales</a>
-                    <a class="boton boton-secundario" href="index.html">Ir al inicio</a>
-                </div>
-            </article>
-        </div>
-    </main>
-
-    <footer class="pie-pagina">
-        <div class="footer-contenido contenedor">
-            <div class="footer-marca">
-                <a href="index.html#inicio" class="footer-logo">
-                    <img src="iconos/logo-warmikallpa-web.svg" alt="Logo de WarmiKallpa" width="150" height="54">
+        <!-- BARRA SUPERIOR -->
+        <header class="wk-appbar">
+            <div class="wk-appbar-inner">
+                <a href="index.html" class="wk-appbar-brand" aria-label="Volver a la aplicación WarmiKallpa">
+                    <img src="iconos/logo-warmikallpa-movil.svg" alt="Logo WarmiKallpa" class="wk-appbar-logo">
                 </a>
-                <p>Tu seguridad, tu decisión.</p>
-                <span class="footer-empresa">Una propuesta de AyniTech.</span>
-            </div>
-            <div class="footer-enlaces">
-                <h3>Explora</h3>
-                <a href="index.html#funciones">Funciones</a>
-                <a href="index.html#app-interactiva">App interactiva</a>
-                <a href="recursos.html">Recursos</a>
-            </div>
-            <div class="footer-enlaces">
-                <h3>WarmiKallpa</h3>
-                <a href="index.html#demo">Probar la alerta</a>
-                <a href="confirmacion.html">Confirmación</a>
-                <a href="index.html">Inicio</a>
-            </div>
-        </div>
-        <div class="footer-final contenedor">
-            <p>© 2026 WarmiKallpa · AyniTech</p>
-            <p>Proyecto académico · UPC</p>
-        </div>
-    </footer>
 
-    <script src="js/menu.js" defer></script>
+                <nav class="wk-appbar-actions" aria-label="Navegación de confirmación">
+                    <a href="recursos.html" class="wk-btn wk-btn-soft wk-btn-sm wk-btn-pill">Recursos</a>
+                    <a href="index.html" class="wk-btn wk-btn-primary wk-btn-sm wk-btn-pill">Volver a la app</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="wk-viewport" style="justify-content:center;">
+            <section class="wk-home-shell" aria-labelledby="confTitulo">
+                <article class="wk-card" style="padding:28px 22px;text-align:center;align-items:center;">
+
+                    <div class="wk-perm-icon" style="background:#DCFCE7;color:#15803D;width:66px;height:66px;border-radius:20px;" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+
+                    <span class="wk-badge wk-badge-green" id="confBadge">Acción registrada</span>
+                    <h1 id="confTitulo" style="font-size:clamp(22px, 4.5vw, 30px);">Confirmación completada</h1>
+                    <p id="confDesc" style="max-width:540px;">
+                        Tu actividad quedó registrada correctamente en tu dispositivo. Puedes descargar tu constancia personal o consultar recursos oficiales si necesitas acompañamiento adicional.
+                    </p>
+
+                    <!-- DETALLE DINÁMICO DE LA ÚLTIMA ACTIVIDAD -->
+                    <div id="confDetalleBox" class="wk-table-wrap" style="text-align:left;margin-top:6px;">
+                        <table class="wk-table">
+                            <tbody>
+                                <tr>
+                                    <th>Código de referencia</th>
+                                    <td id="confCodigo"><code>WK-2026-DEMO</code></td>
+                                </tr>
+                                <tr>
+                                    <th>Tipo de registro</th>
+                                    <td id="confTipo">Actividad de prueba</td>
+                                </tr>
+                                <tr>
+                                    <th>Fecha y hora</th>
+                                    <td id="confFecha">—</td>
+                                </tr>
+                                <tr>
+                                    <th>Ubicación / detalle</th>
+                                    <td id="confUbicacion">Lima Metropolitana</td>
+                                </tr>
+                                <tr>
+                                    <th>Estado</th>
+                                    <td id="confEstado">Confirmado localmente</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="wk-info-note" style="text-align:left;width:100%;margin-top:4px;">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        <span>
+                            <strong>Aviso importante:</strong> esta constancia es un recurso personal generado por WarmiKallpa. No constituye una denuncia oficial ni reemplaza a la Policía Nacional (105) ni a la Línea 100.
+                        </span>
+                    </div>
+
+                    <div class="wk-modal-row" style="width:100%;margin-top:6px;">
+                        <a href="index.html" class="wk-btn wk-btn-primary wk-btn-pill">
+                            Volver a la aplicación
+                        </a>
+                        <button type="button" id="btnDescargarConstancia" class="wk-btn wk-btn-outline wk-btn-pill">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>Descargar constancia</span>
+                        </button>
+                    </div>
+
+                    <a href="recursos.html" class="wk-btn wk-btn-soft wk-btn-pill wk-btn-sm wk-btn-block">
+                        Consultar recursos, guía y canales oficiales →
+                    </a>
+
+                </article>
+            </section>
+        </main>
+
+        <footer class="wk-web-footer" style="display:block;padding-bottom:24px;">
+            <div class="wk-web-footer-inner">
+                <div class="wk-wf-brand">
+                    <img src="iconos/logo-warmikallpa-movil.svg" alt="WarmiKallpa" width="120" height="36">
+                    <p>Tu seguridad, tu decisión. Una propuesta de <strong>AyniTech</strong>.</p>
+                </div>
+                <div class="wk-wf-links">
+                    <a href="index.html" class="wk-link-btn">Aplicación</a>
+                    <a href="recursos.html" class="wk-link-btn">Recursos y canales</a>
+                </div>
+            </div>
+            <div class="wk-wf-copy">
+                <span>© <span id="confYear">2026</span> WarmiKallpa · AyniTech</span>
+                <span>Proyecto académico · UPC</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const yearEl = document.getElementById("confYear");
+            if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+            const params = new URLSearchParams(window.location.search);
+            const tipoParam = (params.get("tipo") || "").toLowerCase();
+            const codigoParam = params.get("codigo") || "";
+
+            let state = null;
+            try {
+                state = JSON.parse(localStorage.getItem("wk_app_full_v8") || "null");
+            } catch (_) {}
+
+            if (state && state.settings && state.settings.discreetMode) {
+                document.getElementById("wkConfRoot")?.classList.add("is-discreet");
+            }
+
+            const history = (state && Array.isArray(state.history)) ? state.history : [];
+            const matched = codigoParam
+                ? history.find((h) => h.id === codigoParam)
+                : history[0];
+
+            const tipoFinal = tipoParam || (matched ? matched.type : "demo");
+            const codigoFinal = codigoParam || (matched ? matched.id : "WK-2026-DEMO");
+            const fechaFinal = matched ? matched.date : new Date().toLocaleString("es-PE");
+            const ubicFinal = matched ? matched.location : "Lima Metropolitana";
+            const estadoFinal = matched ? matched.status : "Confirmado localmente";
+
+            const textos = {
+                alerta: {
+                    badge: "Alerta finalizada",
+                    titulo: "Tu alerta fue cerrada con seguridad",
+                    desc: "Dejamos de compartir tu ubicación y notificamos discretamente a tus contactos de confianza que te encuentras a salvo.",
+                    tipo: "Alerta silenciosa"
+                },
+                reporte: {
+                    badge: "Reporte recibido",
+                    titulo: "Gracias por aportar al mapa colaborativo",
+                    desc: "Tu reporte quedó guardado en tu historial privado y ayuda a orientar a otras pasajeras en Lima Metropolitana sin exponer tu identidad.",
+                    tipo: "Reporte anónimo en el mapa"
+                },
+                viaje: {
+                    badge: "Llegada confirmada",
+                    titulo: "Llegaste a salvo a tu destino",
+                    desc: "Avisamos a tus contactos elegidos que tu trayecto terminó y detuvimos el intercambio de ubicación.",
+                    tipo: "Viaje compartido"
+                },
+                demo: {
+                    badge: "Confirmación lista",
+                    titulo: "Has completado este recorrido en WarmiKallpa",
+                    desc: "Tus registros permanecen únicamente en este dispositivo. Puedes volver a la aplicación o revisar los canales oficiales de atención.",
+                    tipo: "Demostración interactiva"
+                }
+            };
+
+            const cfg = textos[tipoFinal] || textos.demo;
+
+            document.getElementById("confBadge").textContent = cfg.badge;
+            document.getElementById("confTitulo").textContent = cfg.titulo;
+            document.getElementById("confDesc").textContent = cfg.desc;
+            document.getElementById("confCodigo").innerHTML = `<code>${codigoFinal}</code>`;
+            document.getElementById("confTipo").textContent = cfg.tipo;
+            document.getElementById("confFecha").textContent = fechaFinal;
+            document.getElementById("confUbicacion").textContent = ubicFinal;
+            document.getElementById("confEstado").textContent = estadoFinal;
+
+            document.getElementById("btnDescargarConstancia")?.addEventListener("click", () => {
+                const lines = [
+                    "CONSTANCIA PERSONAL DE ACTIVIDAD — WARMIKALLPA (AYNITECH)",
+                    "=========================================================",
+                    `Código de referencia: ${codigoFinal}`,
+                    `Tipo: ${cfg.tipo}`,
+                    `Fecha y hora: ${fechaFinal}`,
+                    `Ubicación / detalle: ${ubicFinal}`,
+                    `Estado: ${estadoFinal}`,
+                    "",
+                    "AVISO:",
+                    "Este archivo es un respaldo personal generado en tu dispositivo.",
+                    "No constituye una denuncia oficial ni sustituye a las autoridades (PNP 105 / Línea 100)."
+                ];
+                const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `Confirmacion-${codigoFinal}.txt`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            });
+        });
+    </script>
 </body>
 </html>

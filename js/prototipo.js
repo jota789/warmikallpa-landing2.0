@@ -1,10 +1,58 @@
-/* WARMIKALLPA — APLICACIÓN MÓVIL INTERACTIVA (PASAJERA Y CONTACTO DE CONFIANZA)
-   Sin jerga técnica · Mapa de calor + Rastreador · Chatbot integrado · Flujo
-   reforzado para localizar alertas, gestionar vinculaciones y ofrecer apoyo.*/
+/* ==========================================================================
+   WARMIKALLPA — APLICACIÓN COMPLETA RESPONSIVE (CELULAR, TABLET Y LAPTOP)
+   - Buscador real en tiempo real (barra izquierda en laptop + lupa en móvil)
+   - Chatbot desplegable estilo Facebook Messenger con ícono de robot
+   - Permisos con estado visual en verde + contador de permisos activos
+   - Gestor de cuentas estilo Instagram / Canva (ver, cambiar, agregar o salir)
+   - Validaciones en vivo (correo, clave segura 5 reglas, SMS con corregir número)
+   - Mapa de calor interactivo con 12 zonas de Lima + Ayuda completa
+   ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-    const STORAGE_KEY = "wk_mobile_app_state_v3";
+    const STORAGE_KEY = "wk_app_full_v8";
     const $ = (id) => document.getElementById(id);
+
+    /* ----------------------------------------------------------------------
+       1. ÍCONOS SVG VECTORIALES (SIN EMOJIS)
+    ---------------------------------------------------------------------- */
+    const ICO = {
+        user: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+        userPlus: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>`,
+        shield: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+        shieldAlert: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+        heart: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+        pin: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        users: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        route: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>`,
+        book: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+        bell: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+        phone: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+        link: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+        check: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+        checkCircle: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+        xCircle: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+        chevron: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`,
+        play: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
+        chat: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+        robot: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="4"/><line x1="12" y1="8" x2="12" y2="4"/><circle cx="12" cy="3" r="1.2" fill="currentColor"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/><line x1="9.5" y1="17.5" x2="14.5" y2="17.5"/></svg>`,
+        help: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+        search: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+        flame: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+        flag: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`,
+        bookmark: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
+        lock: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+        download: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+        logout: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`,
+        login: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>`,
+        info: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+        plus: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+        trash: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+        send: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+        eye: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+        eyeOff: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
+        sliders: `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+        chevronDown: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`
+    };
 
     function esc(str) {
         return String(str ?? "")
@@ -15,11 +63,15 @@ document.addEventListener("DOMContentLoaded", () => {
             .replace(/'/g, "&#39;");
     }
 
+    function normalizeText(str) {
+        return String(str ?? "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+
     function nowTime() {
-        return new Date().toLocaleTimeString("es-PE", {
-            hour: "2-digit",
-            minute: "2-digit"
-        });
+        return new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
     }
 
     function nowDateTime() {
@@ -32,7 +84,148 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* 1. ESTADO INICIAL Y PERSISTENCIA LOCAL */
+    function generateInviteCode() {
+        return `WK-${Math.floor(1000 + Math.random() * 9000)}`;
+    }
+
+    /* ----------------------------------------------------------------------
+       2. VALIDACIONES ESTRICTAS (CORREO, CONTRASEÑA SEGURA Y CELULAR PERÚ)
+    ---------------------------------------------------------------------- */
+    const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+    const PHONE_PE_REGEX = /^9\d{8}$/;
+
+    function isValidEmail(email) {
+        if (!email || email.includes(" ") || email.includes("..")) return false;
+        return EMAIL_REGEX.test(email);
+    }
+
+    function isValidPhone(phone) {
+        return PHONE_PE_REGEX.test(phone);
+    }
+
+    function evaluatePassword(pass) {
+        const rules = {
+            len: pass.length >= 8,
+            upper: /[A-Z]/.test(pass),
+            lower: /[a-z]/.test(pass),
+            num: /[0-9]/.test(pass),
+            sym: /[^A-Za-z0-9\s]/.test(pass)
+        };
+        const score = Object.values(rules).filter(Boolean).length;
+        return { rules, score, isStrong: score === 5 };
+    }
+
+    function setFieldState(inputEl, hintEl, status, message) {
+        if (inputEl) {
+            inputEl.classList.toggle("is-valid", status === "ok");
+            inputEl.classList.toggle("is-invalid", status === "err");
+        }
+        if (hintEl) {
+            hintEl.textContent = message || "";
+            hintEl.classList.toggle("is-ok", status === "ok");
+            hintEl.classList.toggle("is-err", status === "err");
+        }
+    }
+
+    document.querySelectorAll("[data-toggle-pass]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const input = $(btn.dataset.togglePass);
+            if (!input) return;
+            const revealing = input.type === "password";
+            input.type = revealing ? "text" : "password";
+            btn.innerHTML = revealing ? ICO.eyeOff : ICO.eye;
+        });
+    });
+
+    /* ----------------------------------------------------------------------
+       3. DATOS DEL EQUIPO, VIDEOS, PREGUNTAS Y ESTADO PERSISTENTE
+    ---------------------------------------------------------------------- */
+    const TEAM_MEMBERS = [
+        {
+            name: "Luciana Andrea Cerreño Ronceros",
+            role: "Liderazgo y Coordinación",
+            career: "Ingeniería de Sistemas de Información",
+            photo: "imagenes/equipo-luciana.jpg",
+            tag: "Team Leader",
+            desc: "Lidera la planificación, el diseño centrado en las usuarias y la integración general de WarmiKallpa."
+        },
+        {
+            name: "Shaell Andy Gutierrez Chancha",
+            role: "Accesibilidad y Análisis UX",
+            career: "Ingeniería de Sistemas de Información",
+            photo: "imagenes/equipo-shaell.jpg",
+            desc: "Especializado en contraste visual, lectura clara, accesibilidad inclusiva y análisis de necesidades."
+        },
+        {
+            name: "Kevin Abel Granthon Bonilla",
+            role: "Investigación y Validación",
+            career: "Ingeniería de Software",
+            photo: "imagenes/equipo-kevin.jpg",
+            desc: "Encargado de entrevistas a usuarias, definición de funcionalidades y pruebas de usabilidad."
+        },
+        {
+            name: "Joaquín Leonardo Martinez Talavera",
+            role: "Seguridad y Despliegue",
+            career: "Ingeniería de Sistemas de Información",
+            photo: "imagenes/equipo-joaquin.jpg",
+            desc: "Responsable del despliegue técnico y el enfoque de privacidad y protección de datos personales."
+        },
+        {
+            name: "Josué Artemio Romero Ayala",
+            role: "Diseño Visual e Implementación",
+            career: "Ingeniería de Software",
+            photo: "imagenes/equipo-josue.jpg",
+            desc: "Desarrolla la guía visual, los componentes interactivos y el estudio comparativo de soluciones."
+        }
+    ];
+
+    const VIDEOS_LIST = [
+        {
+            src: "ATU Perú · Campaña oficial",
+            title: "Ponle #FrenoAlAcoso en el transporte",
+            desc: "Mensaje oficial de la Autoridad de Transporte Urbano sobre prevención y actuación oportuna ante situaciones de acoso en unidades y estaciones.",
+            embed: "https://www.youtube.com/embed/hQzr5ftPuIA?rel=0",
+            url: "https://www.youtube.com/watch?v=hQzr5ftPuIA"
+        },
+        {
+            src: "Poder Judicial del Perú · Derechos",
+            title: "Acoso callejero: conoce tus derechos",
+            desc: "Explicación clara sobre las conductas que constituyen acoso en espacios públicos y el respaldo legal vigente en el Perú.",
+            embed: "https://www.youtube.com/embed/TxDtOUqjZU8?rel=0",
+            url: "https://www.youtube.com/watch?v=TxDtOUqjZU8"
+        },
+        {
+            src: "A.C.S. Calandria · Metropolitano",
+            title: "Actuemos frente al acoso en el Metropolitano",
+            desc: "Iniciativa ciudadana que combate la indiferencia en buses congestionados y promueve redes de acompañamiento seguro.",
+            embed: "https://www.youtube.com/embed/mKdGXQYSTgE?rel=0",
+            url: "https://www.youtube.com/watch?v=mKdGXQYSTgE"
+        }
+    ];
+
+    const FAQ_LIST = [
+        {
+            q: "¿Se guardan mis datos si me registro en WarmiKallpa?",
+            a: "Sí. Tu cuenta, contactos, códigos de invitación, permisos, alertas e historial se guardan automáticamente en el almacenamiento local de tu navegador para que puedas cerrar sesión y volver a ingresar."
+        },
+        {
+            q: "¿Cómo cambio o agrego otra cuenta?",
+            a: "Toca el botón con tu nombre e ícono de persona (abajo en la barra lateral en laptop o arriba en celular) para abrir el gestor de cuentas, cambiar entre tus cuentas guardadas o agregar una nueva."
+        },
+        {
+            q: "¿Cómo sé si los permisos de la app están activos?",
+            a: "En Configuración cada permiso autorizado se muestra resaltado en verde con su insignia «Permitido». También puedes ver el estado de GPS en verde en la parte superior."
+        },
+        {
+            q: "¿Cómo funciona el acceso como invitado con enlace?",
+            a: "Desde Perfil → Contactos de confianza agregas a tu familiar, pareja o amistad y se genera un enlace con un código único. Esa persona entra en «Ingresar como invitado», valida su celular y queda vinculada."
+        },
+        {
+            q: "¿Qué ocurre si pido ayuda y no tengo señal?",
+            a: "La alerta queda guardada en cola en tu dispositivo y se envía automáticamente en cuanto recuperas conexión."
+        }
+    ];
+
     function createDefaultState() {
         return {
             session: {
@@ -40,60 +233,45 @@ document.addEventListener("DOMContentLoaded", () => {
                 role: null,
                 email: "",
                 name: "",
-                phone: ""
+                phone: "",
+                contactId: null
+            },
+            primaryOwner: {
+                email: "maria@warmikallpa.pe",
+                name: "María",
+                phone: "987654321"
             },
             users: [
                 {
-                    email: "marilyn@warmikallpa.pe",
+                    email: "maria@warmikallpa.pe",
                     pass: "Warmi2026!",
                     role: "s1",
-                    name: "Marilyn Verona",
-                    phone: "987654321"
-                },
-                {
-                    email: "jurgen@warmikallpa.pe",
-                    pass: "Confianza2026!",
-                    role: "s2",
-                    name: "Jurgen Granda",
-                    phone: "987112233"
+                    name: "María",
+                    phone: "987654321",
+                    phoneVerified: true
                 }
             ],
             loginAttempts: { count: 0, lockedUntil: 0 },
             onboardingDone: { s1: false, s2: false },
-            permissions: {
-                gps: "unset",
-                notifications: "unset",
-                contacts: "unset"
-            },
+            permissions: { gps: "unset", notifications: "unset", contacts: "unset" },
             settings: {
                 discreetMode: false,
                 offlineSim: false,
                 practiceMode: false,
                 activationMode: "one_tap",
                 proximityAlerts: true,
-                cancelPin: "1234",
-                s2SoundAlert: true
+                cancelPin: "1234"
             },
             contacts: [
                 {
-                    id: "c-jurgen",
-                    email: "jurgen@warmikallpa.pe",
-                    name: "Jurgen Granda",
-                    relation: "Pareja",
+                    id: "c-inicial",
+                    name: "Contacto de confianza",
+                    relation: "Familiar",
                     phone: "987112233",
+                    inviteCode: "WK-INV-2026",
                     status: "Aceptado",
                     canAlert: true,
                     canTrip: true
-                },
-                {
-                    id: "c-elena",
-                    email: "elena@correo.pe",
-                    name: "Elena Verona",
-                    relation: "Madre",
-                    phone: "991445566",
-                    status: "Aceptado",
-                    canAlert: true,
-                    canTrip: false
                 }
             ],
             activeAlert: null,
@@ -107,29 +285,27 @@ document.addEventListener("DOMContentLoaded", () => {
                     date: "26/11/2026 07:42",
                     status: "Finalizado · Llegada confirmada",
                     location: "Metropolitano · Tramo Sur",
-                    notes: "Llegué sin inconvenientes a clases.",
-                    evidence: []
+                    notes: "Trayecto completado sin incidentes."
                 }
             ],
             reports: [
                 {
                     id: "rep-1",
                     shortName: "Naranjal",
-                    zone: "Estación Naranjal (Metropolitano)",
+                    zone: "Estación Naranjal (Independencia / Comas)",
                     transport: "metropolitano",
                     slot: "manana",
                     level: "alto",
                     levelLabel: "Calor alto",
-                    symbol: "▲",
                     colorHalo: "#FB7185",
                     colorMedio: "#F43F5E",
                     color: "#BE123C",
                     lat: -11.9818,
                     lng: -77.0588,
-                    incidentType: "Tocamientos en embarque",
+                    incidentType: "Tocamientos y roces en embarque",
                     description: "Aglomeración intensa en puerta norte durante hora punta.",
                     anonymous: true,
-                    authorEmail: "otra@correo.pe",
+                    authorEmail: "comunidad",
                     date: "25/11/2026 07:50",
                     confirmations: 4,
                     confirmedBy: [],
@@ -138,46 +314,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                     id: "rep-2",
-                    shortName: "Est. Central",
-                    zone: "Estación Central · Centro de Lima",
-                    transport: "metropolitano",
-                    slot: "noche",
-                    level: "medio",
-                    levelLabel: "Moderado",
-                    symbol: "●",
-                    colorHalo: "#FDBA74",
-                    colorMedio: "#FB923C",
-                    color: "#C2410C",
-                    lat: -12.0567,
-                    lng: -77.0365,
-                    incidentType: "Acoso verbal e invasión de espacio",
-                    description: "Comentarios inapropiados en zona de transbordo.",
-                    anonymous: true,
-                    authorEmail: "otra2@correo.pe",
-                    date: "24/11/2026 19:20",
-                    confirmations: 2,
-                    confirmedBy: [],
-                    flagged: false,
-                    helpPoint: "Comisaría Alfonso Ugarte (350 m) y orientadores ATU"
-                },
-                {
-                    id: "rep-3",
-                    shortName: "Bayóvar",
-                    zone: "Estación Bayóvar (Metro Línea 1)",
+                    shortName: "Bayóvar (SJL)",
+                    zone: "Estación Bayóvar (Metro Línea 1 · SJL)",
                     transport: "metro",
                     slot: "manana",
                     level: "alto",
                     levelLabel: "Calor alto",
-                    symbol: "▲",
                     colorHalo: "#FB7185",
                     colorMedio: "#F43F5E",
                     color: "#BE123C",
                     lat: -11.9585,
                     lng: -76.9936,
-                    incidentType: "Roces no consentidos",
-                    description: "Ingreso saturado al tren rumbo al sur.",
+                    incidentType: "Roces no consentidos en andén",
+                    description: "Ingreso saturado al tren rumbo al sur en primeras horas.",
                     anonymous: true,
-                    authorEmail: "otra3@correo.pe",
+                    authorEmail: "comunidad",
                     date: "26/11/2026 07:15",
                     confirmations: 3,
                     confirmedBy: [],
@@ -185,58 +336,240 @@ document.addEventListener("DOMContentLoaded", () => {
                     helpPoint: "Seguridad Línea 1 y Módulo de Atención"
                 },
                 {
+                    id: "rep-3",
+                    shortName: "Gamarra",
+                    zone: "Estación Gamarra · Av. Aviación (La Victoria)",
+                    transport: "metro",
+                    slot: "tarde",
+                    level: "alto",
+                    levelLabel: "Calor alto",
+                    colorHalo: "#FB7185",
+                    colorMedio: "#F43F5E",
+                    color: "#BE123C",
+                    lat: -12.0665,
+                    lng: -77.0122,
+                    incidentType: "Aglomeración, roces y acoso verbal",
+                    description: "Alta concentración de peatones en accesos y escaleras.",
+                    anonymous: true,
+                    authorEmail: "comunidad",
+                    date: "26/11/2026 16:40",
+                    confirmations: 5,
+                    confirmedBy: [],
+                    flagged: false,
+                    helpPoint: "Comisaría La Victoria y personal Línea 1"
+                },
+                {
                     id: "rep-4",
-                    shortName: "Miraflores",
-                    zone: "Estación Ricardo Palma · Miraflores",
+                    shortName: "Óv. Santa Anita / Ate",
+                    zone: "Óvalo Santa Anita · Carretera Central (Ate)",
+                    transport: "corredores",
+                    slot: "noche",
+                    level: "alto",
+                    levelLabel: "Calor alto",
+                    colorHalo: "#FB7185",
+                    colorMedio: "#F43F5E",
+                    color: "#BE123C",
+                    lat: -12.0445,
+                    lng: -76.9685,
+                    incidentType: "Tocamientos y persecuciones en paradero",
+                    description: "Paraderos congestionados al retorno laboral en Carretera Central.",
+                    anonymous: true,
+                    authorEmail: "comunidad",
+                    date: "27/11/2026 19:15",
+                    confirmations: 4,
+                    confirmedBy: [],
+                    flagged: false,
+                    helpPoint: "Comisaría Santa Anita y Serenazgo Ate"
+                },
+                {
+                    id: "rep-5",
+                    shortName: "Ceres (Ate)",
+                    zone: "Paradero Ceres · Av. Prolong. Javier Prado (Ate)",
+                    transport: "corredores",
+                    slot: "noche",
+                    level: "medio",
+                    levelLabel: "Moderado",
+                    colorHalo: "#FDBA74",
+                    colorMedio: "#FB923C",
+                    color: "#C2410C",
+                    lat: -12.0265,
+                    lng: -76.9175,
+                    incidentType: "Comentarios sexuales en paradero nocturno",
+                    description: "Mayor vulnerabilidad al anochecer en zona de espera.",
+                    anonymous: true,
+                    authorEmail: "comunidad",
+                    date: "26/11/2026 20:05",
+                    confirmations: 2,
+                    confirmedBy: [],
+                    flagged: false,
+                    helpPoint: "Comisaría de Vitarte (450 m) y módulo Serenazgo Ate"
+                },
+                {
+                    id: "rep-6",
+                    shortName: "Est. Central",
+                    zone: "Estación Central · Centro de Lima",
                     transport: "metropolitano",
+                    slot: "noche",
+                    level: "medio",
+                    levelLabel: "Moderado",
+                    colorHalo: "#FDBA74",
+                    colorMedio: "#FB923C",
+                    color: "#C2410C",
+                    lat: -12.0567,
+                    lng: -77.0365,
+                    incidentType: "Acoso verbal e invasión de espacio",
+                    description: "Comentarios inapropiados en pasillos de transbordo.",
+                    anonymous: true,
+                    authorEmail: "comunidad",
+                    date: "24/11/2026 19:20",
+                    confirmations: 2,
+                    confirmedBy: [],
+                    flagged: false,
+                    helpPoint: "Comisaría Alfonso Ugarte (350 m) y orientadores ATU"
+                },
+                {
+                    id: "rep-7",
+                    shortName: "Los Jardines",
+                    zone: "Estación Los Jardines (Metro Línea 1 · SJL)",
+                    transport: "metro",
+                    slot: "manana",
+                    level: "medio",
+                    levelLabel: "Moderado",
+                    colorHalo: "#FDBA74",
+                    colorMedio: "#FB923C",
+                    color: "#C2410C",
+                    lat: -11.9990,
+                    lng: -77.0085,
+                    incidentType: "Empujones e invasión de espacio",
+                    description: "Congestión durante el ingreso a trenes hacia el centro.",
+                    anonymous: true,
+                    authorEmail: "comunidad",
+                    date: "25/11/2026 08:10",
+                    confirmations: 2,
+                    confirmedBy: [],
+                    flagged: false,
+                    helpPoint: "Orientadores Línea 1 y Comisaría La Huayrona"
+                },
+                {
+                    id: "rep-8",
+                    shortName: "Javier Prado",
+                    zone: "Corredor Rojo · Av. Javier Prado (San Isidro)",
+                    transport: "corredores",
+                    slot: "tarde",
+                    level: "medio",
+                    levelLabel: "Moderado",
+                    colorHalo: "#FDBA74",
+                    colorMedio: "#FB923C",
+                    color: "#C2410C",
+                    lat: -12.0920,
+                    lng: -77.0240,
+                    incidentType: "Comentarios inapropiados en paradero",
+                    description: "Flujo intenso en salida de oficinas.",
+                    anonymous: true,
+                    authorEmail: "comunidad",
+                    date: "23/11/2026 18:10",
+                    confirmations: 2,
+                    confirmedBy: [],
+                    flagged: false,
+                    helpPoint: "Serenazgo San Isidro y módulo ATU"
+                },
+                {
+                    id: "rep-9",
+                    shortName: "Matellini",
+                    zone: "Terminal Matellini (Chorrillos)",
+                    transport: "metropolitano",
+                    slot: "manana",
+                    level: "medio",
+                    levelLabel: "Moderado",
+                    colorHalo: "#FDBA74",
+                    colorMedio: "#FB923C",
+                    color: "#C2410C",
+                    lat: -12.1760,
+                    lng: -77.0150,
+                    incidentType: "Acoso verbal en colas y alimentadores",
+                    description: "Congestión en horas punta de la mañana.",
+                    anonymous: true,
+                    authorEmail: "comunidad",
+                    date: "25/11/2026 07:20",
+                    confirmations: 1,
+                    confirmedBy: [],
+                    flagged: false,
+                    helpPoint: "Personal ATU en terminal y Comisaría Villa Chorrillos"
+                },
+                {
+                    id: "rep-10",
+                    shortName: "Jesús María",
+                    zone: "Av. Salaverry · Campo de Marte (Jesús María)",
+                    transport: "corredores",
                     slot: "tarde",
                     level: "bajo",
-                    levelLabel: "Bajo",
-                    symbol: "✓",
+                    levelLabel: "Bajo (más seguro)",
                     colorHalo: "#86EFAC",
                     colorMedio: "#4ADE80",
                     color: "#15803D",
-                    lat: -12.1190,
-                    lng: -77.0291,
-                    incidentType: "Miradas persistentes",
-                    description: "Situación incómoda en paradero externo.",
+                    lat: -12.0755,
+                    lng: -77.0465,
+                    incidentType: "Zona más tranquila · reportes aislados",
+                    description: "Menor incidencia de reportes, buena iluminación y patrullaje constante.",
                     anonymous: true,
-                    authorEmail: "otra4@correo.pe",
+                    authorEmail: "comunidad",
+                    date: "24/11/2026 15:30",
+                    confirmations: 1,
+                    confirmedBy: [],
+                    flagged: false,
+                    helpPoint: "Comisaría Jesús María y caseta Serenazgo Campo de Marte"
+                },
+                {
+                    id: "rep-11",
+                    shortName: "Miraflores",
+                    zone: "Estación Ricardo Palma (Miraflores)",
+                    transport: "metropolitano",
+                    slot: "tarde",
+                    level: "bajo",
+                    levelLabel: "Bajo (más seguro)",
+                    colorHalo: "#86EFAC",
+                    colorMedio: "#4ADE80",
+                    color: "#15803D",
+                    lat: -12.1195,
+                    lng: -77.0295,
+                    incidentType: "Acoso expresivo aislado",
+                    description: "Zona iluminada con presencia frecuente de vigilancia.",
+                    anonymous: true,
+                    authorEmail: "comunidad",
                     date: "22/11/2026 15:10",
                     confirmations: 1,
                     confirmedBy: [],
                     flagged: false,
-                    helpPoint: "Comisaría Miraflores y módulo Serenazgo"
+                    helpPoint: "Comisaría Miraflores y Serenazgo 24 horas"
                 },
                 {
-                    id: "rep-5",
-                    shortName: "Ceres · Ate",
-                    zone: "Paradero Ceres · Ate",
+                    id: "rep-12",
+                    shortName: "Huaycán (Ate)",
+                    zone: "Entrada de Huaycán · Carretera Central (Ate Este)",
                     transport: "corredores",
                     slot: "noche",
                     level: "sindatos",
                     levelLabel: "Sin datos",
-                    symbol: "○",
                     colorHalo: "#CBD5E1",
                     colorMedio: "#94A3B8",
                     color: "#64748B",
-                    lat: -12.0260,
-                    lng: -76.9170,
-                    incidentType: "Sin reportes suficientes",
-                    description: "Zona con pocos datos; esto no garantiza seguridad.",
+                    lat: -12.0110,
+                    lng: -76.8260,
+                    incidentType: "Sin suficientes reportes aún",
+                    description: "Aún faltan registros en esta zona; la falta de datos no garantiza seguridad.",
                     anonymous: true,
                     authorEmail: "sistema",
                     date: "Actualizado Nov 2026",
                     confirmations: 0,
                     confirmedBy: [],
                     flagged: false,
-                    helpPoint: "Comisaría de Vitarte (600 m)"
+                    helpPoint: "Comisaría de Huaycán (400 m)"
                 }
             ],
             botMessages: [
                 {
                     sender: "bot",
-                    text: "Hola, soy el asistente de WarmiKallpa. Puedo ayudarte a usar la app, encontrar el mapa de calor, compartir un viaje o saber cómo actuar ante una emergencia. ¿Qué necesitas?",
+                    text: "Hola, soy tu asistente de WarmiKallpa. Puedo orientarte sobre alertas silenciosas, el mapa de calor, contactos de confianza o líneas oficiales (105 y 100). ¿En qué te ayudo?",
                     time: nowTime()
                 }
             ],
@@ -263,6 +596,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let state = loadState();
     let currentTab = "inicio";
     let currentExplorarSubtab = "mapa";
+    let currentAyudaSubtab = "videos";
     let historyFilter = "todos";
     let appMapFilterTransport = "todos";
     let appMapFilterSlot = "todos";
@@ -272,111 +606,756 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (_) {}
-        updateExternalSyncPanel();
-        updateStatusChrome();
+        updateChrome();
     }
 
-    /*  2. TOAST, RELOJ, MODALES DE PERMISOS Y BIENVENIDA*/
+    const yearEl = $("wkYear");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    /* ----------------------------------------------------------------------
+       4. MOTOR DE BÚSQUEDA REAL (BARRA IZQUIERDA + LUPA MÓVIL/TABLET)
+    ---------------------------------------------------------------------- */
+    function buildSearchIndex() {
+        const items = [];
+
+        /* Zonas del mapa de calor */
+        state.reports.forEach((rep) => {
+            items.push({
+                id: `zone-${rep.id}`,
+                title: rep.zone,
+                subtitle: `Mapa de calor · ${rep.levelLabel} · ${rep.helpPoint}`,
+                keywords: `${rep.zone} ${rep.shortName} ${rep.levelLabel} ${rep.transport} ${rep.incidentType} ${rep.helpPoint} mapa calor zona riesgo`,
+                icon: ICO.pin,
+                action: () => {
+                    selectedRadarId = rep.id;
+                    appMapFilterTransport = "todos";
+                    appMapFilterSlot = "todos";
+                    currentExplorarSubtab = state.session.role === "s2" ? "mapa-general" : "mapa";
+                    switchTab("explorar");
+                    setTimeout(() => {
+                        if (appMap) appMap.flyTo([rep.lat, rep.lng], 14, { duration: 0.8 });
+                        renderZoneDetailCard(rep);
+                    }, 260);
+                }
+            });
+        });
+
+        /* Contactos guardados */
+        state.contacts.forEach((c) => {
+            items.push({
+                id: `contact-${c.id}`,
+                title: c.name,
+                subtitle: `Contacto de confianza · ${c.relation} · ${c.status}`,
+                keywords: `${c.name} ${c.relation} ${c.phone} ${c.inviteCode} contacto confianza invitado enlace`,
+                icon: ICO.users,
+                action: () => switchTab("perfil")
+            });
+        });
+
+        /* Videos de prevención */
+        VIDEOS_LIST.forEach((v, idx) => {
+            items.push({
+                id: `video-${idx}`,
+                title: v.title,
+                subtitle: `Video · ${v.src}`,
+                keywords: `${v.title} ${v.src} ${v.desc} video youtube prevencion acoso`,
+                icon: ICO.play,
+                action: () => {
+                    currentAyudaSubtab = "videos";
+                    switchTab("ayuda");
+                }
+            });
+        });
+
+        /* Preguntas frecuentes */
+        FAQ_LIST.forEach((f, idx) => {
+            items.push({
+                id: `faq-${idx}`,
+                title: f.q,
+                subtitle: "Pregunta frecuente · Ayuda",
+                keywords: `${f.q} ${f.a} pregunta frecuente faq ayuda`,
+                icon: ICO.help,
+                action: () => {
+                    currentAyudaSubtab = "faq";
+                    switchTab("ayuda");
+                }
+            });
+        });
+
+        /* Equipo Quiénes somos */
+        TEAM_MEMBERS.forEach((m, idx) => {
+            items.push({
+                id: `team-${idx}`,
+                title: m.name,
+                subtitle: `Equipo AyniTech · ${m.role}`,
+                keywords: `${m.name} ${m.role} ${m.career} quienes somos equipo aynitech upc`,
+                icon: ICO.user,
+                action: () => {
+                    currentAyudaSubtab = "nosotros";
+                    switchTab("ayuda");
+                }
+            });
+        });
+
+        /* Acciones y líneas oficiales */
+        const actions = [
+            {
+                id: "act-sos",
+                title: "Pedir ayuda / Alerta silenciosa",
+                subtitle: "Inicio · Activar aviso discreto en 1 toque",
+                keywords: "pedir ayuda sos alerta silenciosa emergencia peligro boton",
+                icon: ICO.shieldAlert,
+                action: () => switchTab("inicio")
+            },
+            {
+                id: "act-trip",
+                title: "Planifica y comparte tu viaje",
+                subtitle: "Inicio · Compartir recorrido temporal",
+                keywords: "planificar viaje compartir ruta trayecto origen destino",
+                icon: ICO.route,
+                action: () => {
+                    switchTab("inicio");
+                    if (state.session.role === "s1") openTripPlannerModal();
+                }
+            },
+            {
+                id: "act-report",
+                title: "Reportar incidente en el mapa",
+                subtitle: "Explorar · Reporte anónimo colaborativo",
+                keywords: "reportar incidente denuncia anonimo mapa",
+                icon: ICO.flag,
+                action: () => {
+                    currentExplorarSubtab = "reportar";
+                    switchTab("explorar");
+                }
+            },
+            {
+                id: "act-105",
+                title: "Policía Nacional del Perú (105)",
+                subtitle: "Emergencias · Atención 24 horas",
+                keywords: "105 policia pnp emergencia llamar denuncia comisaria",
+                icon: ICO.phone,
+                action: () => openCallDialog("Policía Nacional", "105", "emergency")
+            },
+            {
+                id: "act-100",
+                title: "Línea 100 · MIMP",
+                subtitle: "Orientación legal y psicológica gratuita 24 h",
+                keywords: "100 linea mimp mujer orientacion psicologica legal gratis cem",
+                icon: ICO.phone,
+                action: () => openCallDialog("Línea 100 · MIMP", "100", "orient")
+            },
+            {
+                id: "act-atu",
+                title: "Central ATU Lima y Callao",
+                subtitle: "Protocolo en Metropolitano y corredores",
+                keywords: "atu transporte metropolitano corredor orientador protocolo",
+                icon: ICO.phone,
+                action: () => openCallDialog("ATU Lima", "01 203 9000", "orient")
+            },
+            {
+                id: "act-perm",
+                title: "Permisos del dispositivo (GPS, Notificaciones, Contactos)",
+                subtitle: "Configuración · Ver o activar permisos",
+                keywords: "permisos gps ubicacion notificaciones contactos configuracion ajustes",
+                icon: ICO.lock,
+                action: () => switchTab("configuracion")
+            },
+            {
+                id: "act-discreet",
+                title: "Modo discreto",
+                subtitle: "Configuración · Interfaz neutra sin alertas visibles",
+                keywords: "modo discreto ocultar silencio neutro privacidad",
+                icon: ICO.eyeOff,
+                action: () => switchTab("configuracion")
+            },
+            {
+                id: "act-bot",
+                title: "Abrir asistente robot (Chatbot)",
+                subtitle: "Chat de ayuda inmediata",
+                keywords: "chatbot bot robot asistente chat ayuda mensaje",
+                icon: ICO.robot,
+                action: () => openMessengerWidget(true)
+            },
+            {
+                id: "act-accounts",
+                title: "Administrar o agregar cuenta",
+                subtitle: "Cambiar entre cuentas guardadas o crear otra",
+                keywords: "cuenta cambiar agregar perfil sesion cerrar invitado",
+                icon: ICO.userPlus,
+                action: () => openAccountMenuModal()
+            }
+        ];
+
+        return items.concat(actions);
+    }
+
+    function runSearchQuery(rawQuery) {
+        const q = normalizeText(rawQuery.trim());
+        const index = buildSearchIndex();
+        if (!q) {
+            return index.filter((x) =>
+                ["act-sos", "zone-rep-10", "zone-rep-4", "act-105", "act-perm", "act-bot"].includes(x.id)
+            );
+        }
+        const terms = q.split(/\s+/).filter(Boolean);
+        return index
+            .filter((item) => {
+                const hay = normalizeText(`${item.title} ${item.subtitle} ${item.keywords}`);
+                return terms.every((t) => hay.includes(t));
+            })
+            .slice(0, 8);
+    }
+
+    function renderSearchResultsInto(container, query, onItemPicked) {
+        if (!container) return;
+        const matches = runSearchQuery(query);
+        if (!matches.length) {
+            container.innerHTML = `<div class="wk-search-empty">No encontramos resultados para «${esc(query)}». Prueba con «Ate», «Jesús María», «105», «Permisos» o «Videos».</div>`;
+            return;
+        }
+        container.innerHTML = matches
+            .map(
+                (item, idx) => `
+                <button type="button" class="wk-search-item" role="option" data-search-idx="${idx}">
+                    <span class="wk-search-item-ico">${item.icon}</span>
+                    <span class="wk-search-item-body">
+                        <strong>${esc(item.title)}</strong>
+                        <small>${esc(item.subtitle)}</small>
+                    </span>
+                </button>
+            `
+            )
+            .join("");
+
+        container.querySelectorAll("[data-search-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const chosen = matches[Number(btn.dataset.searchIdx)];
+                if (onItemPicked) onItemPicked();
+                if (chosen && chosen.action) chosen.action();
+            });
+        });
+    }
+
+    /* Buscador de la barra lateral izquierda (Laptop / Desktop) */
+    const sideSearchInput = $("wkSideSearchInput");
+    const sideSearchClear = $("wkSideSearchClear");
+    const sideSearchResults = $("wkSideSearchResults");
+    const sideSearchBox = $("wkSideSearchBox");
+
+    function closeSideSearch() {
+        if (sideSearchResults) sideSearchResults.hidden = true;
+    }
+
+    function updateSideSearch() {
+        if (!sideSearchInput || !sideSearchResults) return;
+        const q = sideSearchInput.value;
+        if (sideSearchClear) sideSearchClear.hidden = !q.length;
+        renderSearchResultsInto(sideSearchResults, q, () => {
+            sideSearchInput.value = "";
+            if (sideSearchClear) sideSearchClear.hidden = true;
+            closeSideSearch();
+        });
+        sideSearchResults.hidden = false;
+    }
+
+    sideSearchInput?.addEventListener("input", updateSideSearch);
+    sideSearchInput?.addEventListener("focus", updateSideSearch);
+    sideSearchInput?.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            closeSideSearch();
+            sideSearchInput.blur();
+        }
+    });
+    sideSearchClear?.addEventListener("click", () => {
+        sideSearchInput.value = "";
+        sideSearchClear.hidden = true;
+        updateSideSearch();
+        sideSearchInput.focus();
+    });
+    document.addEventListener("click", (e) => {
+        if (sideSearchBox && !sideSearchBox.contains(e.target)) {
+            closeSideSearch();
+        }
+    });
+
+    /* Buscador rápido en celular / tablet (botón lupa en barra superior) */
+    $("wkTopSearchBtn")?.addEventListener("click", () => {
+        openGenericModal(
+            "Buscar en WarmiKallpa",
+            `
+            <div class="wk-search-box" style="margin-bottom:8px;">
+                <span class="wk-search-ico">${ICO.search}</span>
+                <input id="wkModalSearchInput" type="search" autocomplete="off" placeholder="Busca zonas (Ate, Jesús María…), 105, videos…">
+            </div>
+            <div id="wkModalSearchList" style="display:flex;flex-direction:column;gap:4px;"></div>
+            `
+        );
+        const inp = $("wkModalSearchInput");
+        const list = $("wkModalSearchList");
+        const refresh = () => renderSearchResultsInto(list, inp.value, closeGenericModal);
+        inp?.addEventListener("input", refresh);
+        refresh();
+        inp?.focus();
+    });
+
+    /* ----------------------------------------------------------------------
+       5. CHATBOT DESPLEGABLE ESTILO FACEBOOK MESSENGER CON ROBOT
+    ---------------------------------------------------------------------- */
+    const chatFab = $("wkChatFab");
+    const chatWidget = $("wkChatWidget");
+    const chatFeed = $("wkChatFeed");
+    const chatForm = $("wkChatForm");
+    const chatInput = $("wkChatInput");
+
+    function getBotReply(query) {
+        const q = normalizeText(query);
+        if (/peligro|ahora|urgente|acoso|toc|sigu|miedo|ayuda ya/.test(q)) {
+            return "Si estás en riesgo ahora, prioriza ponerte a salvo: acércate al personal de la estación, al conductor o a un lugar concurrido. Pulsa «Pedir ayuda» en Inicio o llama al 105 (Policía).";
+        }
+        if (/invit|enlace|codigo|contacto|pareja|vincul/.test(q)) {
+            return "Agrega a tu persona de confianza en Perfil → Contactos de confianza. Se crea un código y enlace propio; al ingresar como invitado quedará conectada al instante.";
+        }
+        if (/mapa|calor|zona|riesgo|ate|jesus maria|estaci/.test(q)) {
+            return "En Explorar tienes el mapa de calor con 12 zonas de Lima, incluyendo varios puntos en Ate y zonas más tranquilas como Jesús María y Miraflores. También puedes buscarlas directo en el buscador.";
+        }
+        if (/permiso|gps|ubicacion|notificacion|verde/.test(q)) {
+            return "En Configuración puedes activar los permisos de GPS, Notificaciones y Contactos. Cada permiso activo se muestra en verde con su marca de verificación.";
+        }
+        if (/denunci|policia|105|100|atu|mimp|canal/.test(q)) {
+            return "Canales oficiales en Perú: Policía Nacional (105, 24 h), Línea 100 del MIMP (orientación gratuita 24 h) y personal orientador de la ATU en estaciones.";
+        }
+        if (/discreto|ocult|pin|cancel/.test(q)) {
+            return "Activa «Modo discreto» debajo del botón Pedir ayuda en Inicio para usar tonos neutros. El código predeterminado para finalizar una alerta es 1234.";
+        }
+        return "Puedo orientarte sobre alertas silenciosas, el mapa de calor, permisos de la app, contactos invitados o líneas oficiales (105 y Línea 100). ¿Qué deseas revisar?";
+    }
+
+    function pushBotConversation(userText) {
+        const clean = userText.trim();
+        if (!clean) return;
+        state.botMessages.push({ sender: "user", text: clean, time: nowTime() });
+        state.botMessages.push({ sender: "bot", text: getBotReply(clean), time: nowTime() });
+        if (state.botMessages.length > 26) state.botMessages = state.botMessages.slice(-26);
+        saveState();
+        renderMessengerFeed();
+        if (currentTab === "ayuda" && currentAyudaSubtab === "asistente") renderAyuda();
+    }
+
+    function renderMessengerFeed() {
+        if (!chatFeed) return;
+        chatFeed.innerHTML = state.botMessages
+            .map(
+                (m) => `
+                <div class="wk-msg wk-msg-${m.sender}">
+                    <div>${esc(m.text)}</div>
+                    <span class="wk-msg-meta">${m.sender === "user" ? "Tú" : "Asistente WarmiKallpa"} · ${esc(m.time)}</span>
+                </div>
+            `
+            )
+            .join("");
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+    }
+
+    function openMessengerWidget(open) {
+        if (!chatWidget || !chatFab) return;
+        chatWidget.hidden = !open;
+        chatFab.hidden = open;
+        chatFab.setAttribute("aria-expanded", String(open));
+        if (open) {
+            renderMessengerFeed();
+            setTimeout(() => chatInput?.focus(), 80);
+        }
+    }
+
+    chatFab?.addEventListener("click", () => openMessengerWidget(true));
+    $("wkChatMin")?.addEventListener("click", () => openMessengerWidget(false));
+    $("wkChatClose")?.addEventListener("click", () => openMessengerWidget(false));
+
+    $("wkChatChips")?.querySelectorAll("[data-widget-q]").forEach((btn) => {
+        btn.addEventListener("click", () => pushBotConversation(btn.dataset.widgetQ));
+    });
+
+    chatForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!chatInput || !chatInput.value.trim()) return;
+        pushBotConversation(chatInput.value);
+        chatInput.value = "";
+        chatInput.focus();
+    });
+
+    function renderChatbotInlineHtml(prefix) {
+        const msgsHtml = state.botMessages
+            .map(
+                (m) => `
+                <div class="wk-msg wk-msg-${m.sender}">
+                    <div>${esc(m.text)}</div>
+                    <span class="wk-msg-meta">${m.sender === "user" ? "Tú" : "Asistente WarmiKallpa"} · ${esc(m.time)}</span>
+                </div>
+            `
+            )
+            .join("");
+
+        return `
+            <div class="wk-info-note">${ICO.info}<span>Orientación inmediata guiada. Ante una emergencia real acude al personal autorizado o llama al 105.</span></div>
+            <div class="wk-msg-feed" id="${prefix}Feed">${msgsHtml}</div>
+            <div class="wk-quick-chips">
+                <button type="button" class="wk-chip-btn" data-${prefix}-q="Estoy en peligro ahora">Necesito ayuda ahora</button>
+                <button type="button" class="wk-chip-btn" data-${prefix}-q="¿Cómo invito a un contacto de confianza?">Invitar contacto</button>
+                <button type="button" class="wk-chip-btn" data-${prefix}-q="¿Cómo uso el mapa de calor?">Mapa de calor</button>
+                <button type="button" class="wk-chip-btn" data-${prefix}-q="Canales oficiales 105 y 100">Canales oficiales</button>
+            </div>
+            <form class="wk-inline-form" id="${prefix}Form">
+                <label class="sr-only" for="${prefix}Input">Escribe tu consulta</label>
+                <input id="${prefix}Input" type="text" maxlength="220" placeholder="Escribe tu pregunta…" required>
+                <button type="submit" class="wk-btn wk-btn-primary wk-btn-sm">${ICO.send}<span>Enviar</span></button>
+            </form>
+        `;
+    }
+
+    function bindChatbotInlineEvents(container, prefix, onRefresh) {
+        const feed = $(`${prefix}Feed`);
+        if (feed) feed.scrollTop = feed.scrollHeight;
+        container.querySelectorAll(`[data-${prefix}-q]`).forEach((btn) => {
+            btn.addEventListener("click", () => {
+                pushBotConversation(btn.getAttribute(`data-${prefix}-q`));
+                onRefresh();
+            });
+        });
+        $(`${prefix}Form`)?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const inp = $(`${prefix}Input`);
+            if (!inp || !inp.value.trim()) return;
+            pushBotConversation(inp.value);
+            onRefresh();
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       6. UTILIDADES, TOAST, GESTOR DE CUENTAS Y SMS MODAL
+    ---------------------------------------------------------------------- */
     let toastTimer = null;
     function showToast(message, isAlert = false) {
         const toast = $("wkToast");
         if (!toast) return;
-        const text =
-            state.settings.discreetMode && isAlert
-                ? "Actividad actualizada."
-                : message;
+        const text = state.settings.discreetMode && isAlert ? "Actividad actualizada." : message;
         toast.textContent = text;
         toast.classList.toggle("is-alert", isAlert && !state.settings.discreetMode);
         toast.hidden = false;
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
             toast.hidden = true;
-        }, 3200);
+        }, 3400);
     }
 
-    function updateClock() {
-        const el = $("wkStatusTime");
-        if (el) el.textContent = nowTime();
+    function getCurrentContactEntry() {
+        if (!state.session.loggedIn || state.session.role !== "s2") return null;
+        return (
+            state.contacts.find((c) => c.id === state.session.contactId) ||
+            state.contacts.find((c) => c.phone && c.phone === state.session.phone) ||
+            null
+        );
     }
-    updateClock();
-    setInterval(updateClock, 30000);
 
-    function updateStatusChrome() {
-        const phone = $("wkPhone");
+    function isPermGranted(val) {
+        return val === "always" || val === "when_in_use";
+    }
+
+    function updateChrome() {
+        const root = $("wkPhone");
         const gpsEl = $("wkStatusGps");
         const netEl = $("wkStatusNet");
-        const badgeInicio = $("wkBadgeInicio");
+        const bellDot = $("wkBellDot");
+        const sideRole = $("wkSideRole");
+        const sideAcctName = $("wkSideAcctName");
+        const sideAcctRole = $("wkSideAcctRole");
+        const topAcctName = $("wkTopAcctName");
+        const sideAvatar = document.querySelector("#btnSideAccount .wk-account-avatar");
 
-        if (phone) phone.classList.toggle("is-discreet", Boolean(state.settings.discreetMode));
+        if (root) root.classList.toggle("is-discreet", Boolean(state.settings.discreetMode));
 
         if (gpsEl) {
-            const gpsOn = state.permissions.gps === "always" || state.permissions.gps === "when_in_use";
-            gpsEl.textContent = gpsOn ? "GPS" : "Sin GPS";
+            const gpsOn = isPermGranted(state.permissions.gps);
+            gpsEl.innerHTML = gpsOn ? `${ICO.check}<span>GPS activo</span>` : "Sin GPS";
             gpsEl.classList.toggle("is-off", !gpsOn);
         }
 
         if (netEl) {
-            netEl.textContent = state.settings.offlineSim ? "Sin red" : "5G";
+            netEl.textContent = state.settings.offlineSim ? "Sin señal" : "5G";
             netEl.classList.toggle("is-off", Boolean(state.settings.offlineSim));
         }
 
-        if (badgeInicio) {
-            const hasAlert = Boolean(state.activeAlert);
-            badgeInicio.hidden = !hasAlert;
-            if (hasAlert) {
-                badgeInicio.textContent = String(state.activeAlert.messages.length || 1);
-            }
+        if (state.session.loggedIn) {
+            const firstName = state.session.name.split(" ")[0] || "Cuenta";
+            const roleLabel = state.session.role === "s1" ? "Cuenta principal" : "Invitado";
+            if (sideRole) sideRole.textContent = roleLabel;
+            if (sideAcctName) sideAcctName.textContent = state.session.name;
+            if (sideAcctRole) sideAcctRole.textContent = roleLabel;
+            if (topAcctName) topAcctName.textContent = firstName;
+            if (sideAvatar) sideAvatar.classList.toggle("is-guest", state.session.role === "s2");
+        }
+
+        const hasAlert = Boolean(state.activeAlert);
+        document.querySelectorAll('[data-badge="inicio"]').forEach((badge) => {
+            badge.hidden = !hasAlert;
+            if (hasAlert) badge.textContent = String(state.activeAlert.messages.length || 1);
+        });
+
+        if (bellDot) {
+            const hasPending = state.contacts.some((c) => c.status === "Invitado");
+            bellDot.hidden = !(hasAlert || hasPending || Boolean(state.activeTrip));
         }
     }
 
-    function updateExternalSyncPanel() {
-        const dot = $("liveSyncDot");
-        const title = $("liveSyncTitle");
-        const text = $("liveSyncText");
-        if (!dot || !title || !text) return;
+    function openGenericModal(title, htmlContent) {
+        $("wkGenTitle").textContent = title;
+        $("wkGenBody").innerHTML = htmlContent;
+        $("wkGenericModal").hidden = false;
+    }
 
+    function closeGenericModal() {
+        $("wkGenericModal").hidden = true;
+    }
+    $("wkGenClose")?.addEventListener("click", closeGenericModal);
+
+    /* Gestor de Cuentas estilo Instagram / Canva */
+    function openAccountMenuModal() {
+        const activeRole = state.session.role;
+        const activeEmail = state.session.email;
+        const activeContactId = state.session.contactId;
+
+        const userRows = state.users
+            .map((u) => {
+                const isCurrent = activeRole === "s1" && u.email === activeEmail;
+                return `
+                    <button type="button" class="wk-acct-row ${isCurrent ? "is-current" : ""}" data-switch-user="${esc(u.email)}">
+                        <span class="wk-account-avatar">${ICO.user}</span>
+                        <span class="wk-account-meta">
+                            <strong>${esc(u.name)}</strong>
+                            <small>${esc(u.email)} · Cuenta principal</small>
+                        </span>
+                        ${isCurrent ? `<span class="wk-badge wk-badge-green">${ICO.check}<span>Activa</span></span>` : `<span class="wk-tile-chev">${ICO.chevron}</span>`}
+                    </button>
+                `;
+            })
+            .join("");
+
+        const acceptedGuests = state.contacts.filter((c) => c.status === "Aceptado");
+        const guestRows = acceptedGuests
+            .map((c) => {
+                const isCurrent = activeRole === "s2" && c.id === activeContactId;
+                return `
+                    <button type="button" class="wk-acct-row ${isCurrent ? "is-current" : ""}" data-switch-guest="${esc(c.id)}">
+                        <span class="wk-account-avatar is-guest">${ICO.users}</span>
+                        <span class="wk-account-meta">
+                            <strong>${esc(c.name)}</strong>
+                            <small>Contacto invitado · ${esc(c.phone)}</small>
+                        </span>
+                        ${isCurrent ? `<span class="wk-badge wk-badge-green">${ICO.check}<span>Activa</span></span>` : `<span class="wk-tile-chev">${ICO.chevron}</span>`}
+                    </button>
+                `;
+            })
+            .join("");
+
+        openGenericModal(
+            "Cuentas de WarmiKallpa",
+            `
+            <p style="font-size:13px;color:#5C5270;">
+                Sesión actual: <strong>${esc(state.session.name)}</strong> (${activeRole === "s1" ? "Cuenta principal" : "Modo invitado"}).
+            </p>
+            <div class="wk-acct-list">
+                ${userRows}
+                ${guestRows}
+            </div>
+            <div class="wk-acct-divider"></div>
+            <div class="wk-acct-list">
+                <button type="button" class="wk-btn wk-btn-outline wk-btn-pill wk-btn-sm wk-btn-block" id="acctAddNew">
+                    ${ICO.userPlus}<span>Agregar otra cuenta nueva</span>
+                </button>
+                <button type="button" class="wk-btn wk-btn-soft wk-btn-pill wk-btn-sm wk-btn-block" id="acctLoginOther">
+                    ${ICO.login}<span>Iniciar sesión con otro correo</span>
+                </button>
+                <button type="button" class="wk-btn wk-btn-soft wk-btn-pill wk-btn-sm wk-btn-block" id="acctJoinGuest">
+                    ${ICO.link}<span>Ingresar como invitado con enlace</span>
+                </button>
+                <button type="button" class="wk-btn wk-btn-danger wk-btn-pill wk-btn-sm wk-btn-block" id="acctLogoutNow">
+                    ${ICO.logout}<span>Cerrar sesión</span>
+                </button>
+            </div>
+            `
+        );
+
+        document.querySelectorAll("[data-switch-user]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const u = state.users.find((x) => x.email === btn.dataset.switchUser);
+                closeGenericModal();
+                if (!u) return;
+                if (state.session.role === "s1" && state.session.email === u.email) return;
+                signInUser(u, false);
+                showToast(`Cambiaste a la cuenta de ${u.name}.`);
+            });
+        });
+
+        document.querySelectorAll("[data-switch-guest]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const c = state.contacts.find((x) => x.id === btn.dataset.switchGuest);
+                closeGenericModal();
+                if (!c) return;
+                if (state.session.role === "s2" && state.session.contactId === c.id) return;
+                signInUser(
+                    {
+                        role: "s2",
+                        name: c.name,
+                        phone: c.phone,
+                        email: `${c.id}@invitado.warmikallpa.pe`,
+                        contactId: c.id
+                    },
+                    false
+                );
+                showToast(`Ahora estás en la cuenta invitada de ${c.name}.`);
+            });
+        });
+
+        $("acctAddNew")?.addEventListener("click", () => {
+            closeGenericModal();
+            logoutToStep("register");
+        });
+        $("acctLoginOther")?.addEventListener("click", () => {
+            closeGenericModal();
+            logoutToStep("login");
+        });
+        $("acctJoinGuest")?.addEventListener("click", () => {
+            closeGenericModal();
+            logoutToStep("guest");
+        });
+        $("acctLogoutNow")?.addEventListener("click", () => {
+            closeGenericModal();
+            logoutToStep("menu");
+            showToast("Sesión cerrada correctamente.");
+        });
+    }
+
+    document.querySelectorAll("[data-open-account-menu]").forEach((btn) => {
+        btn.addEventListener("click", openAccountMenuModal);
+    });
+
+    function logoutToStep(step = "menu") {
+        openMessengerWidget(false);
+        state.session = { loggedIn: false, role: null, email: "", name: "", phone: "", contactId: null };
+        saveState();
+        renderAppShell();
+        showAuthStep(step);
+    }
+
+    /* Verificación de número celular por código SMS */
+    let pendingSms = null;
+
+    function generateSmsCode() {
+        return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    function openSmsVerification({ phone, sourceInputId, onVerified }) {
+        const code = generateSmsCode();
+        pendingSms = { phone, code, sourceInputId, onVerified };
+
+        $("wkSmsSubtitle").textContent = `Verifica que +51 ${phone} es tu número real ingresando el código de 6 dígitos.`;
+        $("wkSmsPreview").innerHTML = `
+            <small>SMS recibido en +51 ${esc(phone)}</small>
+            Tu código de verificación WarmiKallpa es: <strong>${esc(code)}</strong>
+        `;
+        $("wkSmsInput").value = "";
+        $("wkSmsError").hidden = true;
+        $("wkSmsModal").hidden = false;
+        $("wkSmsInput").focus();
+    }
+
+    $("wkSmsInput")?.addEventListener("input", (e) => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
+    });
+
+    $("wkSmsResend")?.addEventListener("click", () => {
+        if (!pendingSms) return;
+        pendingSms.code = generateSmsCode();
+        $("wkSmsPreview").innerHTML = `
+            <small>Nuevo SMS recibido en +51 ${esc(pendingSms.phone)}</small>
+            Tu nuevo código de verificación WarmiKallpa es: <strong>${esc(pendingSms.code)}</strong>
+        `;
+        $("wkSmsError").hidden = true;
+        $("wkSmsInput").value = "";
+        $("wkSmsInput").focus();
+        showToast("Nuevo código SMS enviado.");
+    });
+
+    $("wkSmsFixPhone")?.addEventListener("click", () => {
+        $("wkSmsModal").hidden = true;
+        const focusId = pendingSms?.sourceInputId;
+        pendingSms = null;
+        if (focusId && $(focusId)) {
+            $(focusId).focus();
+            $(focusId).select();
+        }
+        showToast("Corrige tu número de celular y vuelve a continuar.");
+    });
+
+    $("wkSmsForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!pendingSms) return;
+        const entered = $("wkSmsInput").value.trim();
+        if (entered !== pendingSms.code) {
+            $("wkSmsError").textContent = "Código incorrecto. Revisa el SMS recibido o corrige tu número.";
+            $("wkSmsError").hidden = false;
+            $("wkSmsInput").focus();
+            return;
+        }
+        const cb = pendingSms.onVerified;
+        pendingSms = null;
+        $("wkSmsModal").hidden = true;
+        if (cb) cb();
+    });
+
+    /* Campana de notificaciones */
+    $("wkAppBell")?.addEventListener("click", () => {
+        const items = [];
         if (state.activeAlert) {
-            dot.classList.add("is-alert");
-            title.textContent = `Alerta en curso · ${state.activeAlert.id}`;
-            text.textContent =
-                `${state.activeAlert.statusLabel}. Cambia de perfil para ver cómo la recibe la otra persona.`;
-        } else if (state.activeTrip) {
-            dot.classList.remove("is-alert");
-            title.textContent = "Viaje compartido activo";
-            text.textContent = `${state.activeTrip.origin} → ${state.activeTrip.destination} (Llegada est.: ${state.activeTrip.eta}).`;
-        } else if (state.session.loggedIn) {
-            dot.classList.remove("is-alert");
-            title.textContent = `Sesión activa: ${state.session.name}`;
-            text.textContent =
-                state.session.role === "s1"
-                    ? "Perfil Pasajera. Puedes pedir ayuda silenciosa, explorar el mapa de calor o compartir tu viaje."
-                    : "Perfil Contacto de confianza. Aquí recibirás alertas y podrás ver la ubicación autorizada.";
-        } else {
-            dot.classList.remove("is-alert");
-            title.textContent = "Listo para empezar";
-            text.textContent = "Elige «Soy pasajera» o «Soy contacto de confianza» para probar la app.";
+            items.push(`<li><strong>Alerta activa (${esc(state.activeAlert.id)}):</strong> ${esc(state.activeAlert.statusLabel)}</li>`);
         }
-    }
+        if (state.activeTrip) {
+            items.push(`<li><strong>Viaje compartido:</strong> ${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)}</li>`);
+        }
+        state.contacts
+            .filter((c) => c.status === "Invitado")
+            .forEach((c) => {
+                items.push(`<li><strong>Invitación pendiente:</strong> ${esc(c.name)} (código <code>${esc(c.inviteCode)}</code>)</li>`);
+            });
+        if (!items.length) items.push("<li>No tienes avisos pendientes en este momento.</li>");
+        openGenericModal(
+            "Notificaciones",
+            `<ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:#5C5270;">${items.join("")}</ul>`
+        );
+    });
 
-    /* Modal realista de permisos */
+    /* Modales de permisos con confirmación visual clara */
     const permissionMeta = {
         gps: {
-            icon: "📍",
+            label: "Ubicación / GPS",
+            icon: ICO.pin,
             title: "¿Permitir acceso a tu ubicación?",
-            desc: "Se usa solo cuando pides ayuda, ubicas estaciones cercanas o compartes un viaje.",
-            impact: "Si eliges «Ahora no», podrás seguir usando la app eligiendo zonas manualmente."
+            desc: "Se usa únicamente cuando activas una alerta silenciosa, consultas zonas cercanas o compartes un viaje.",
+            impact: "Si eliges «Ahora no», podrás seguir usando la aplicación indicando zonas manualmente."
         },
         notifications: {
-            icon: "🔔",
+            label: "Notificaciones discretas",
+            icon: ICO.bell,
             title: "¿Permitir notificaciones discretas?",
-            desc: "Te avisarán de forma silenciosa cuando tus contactos respondan o te acerques a zonas con reportes.",
+            desc: "Te avisarán de forma silenciosa cuando tus contactos respondan o te acerques a zonas con más reportes.",
             impact: "Si eliges «Ahora no», verás los avisos solo cuando abras la aplicación."
         },
         contacts: {
-            icon: "👥",
+            label: "Contactos del teléfono",
+            icon: ICO.users,
             title: "¿Permitir acceso a tus contactos?",
-            desc: "Facilita añadir familiares o amistades de confianza sin escribir sus números uno por uno.",
-            impact: "Si eliges «Ahora no», podrás ingresar el nombre y celular manualmente."
+            desc: "Facilita invitar familiares o amistades de confianza sin escribir cada número manualmente.",
+            impact: "Si eliges «Ahora no», podrás ingresar el nombre y número de forma manual."
         }
     };
 
@@ -392,12 +1371,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         activePermKey = key;
         permissionCallback = onDone || null;
-
-        $("wkPermIcon").textContent = meta.icon;
+        $("wkPermIcon").innerHTML = meta.icon;
         $("wkPermTitle").textContent = meta.title;
         $("wkPermDesc").textContent = meta.desc;
         $("wkPermImpact").textContent = meta.impact;
-
         const btnUse = $("wkPermAllowUse");
         if (btnUse) btnUse.hidden = key !== "gps";
         modal.hidden = false;
@@ -405,14 +1382,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function resolvePermission(value) {
         if (activePermKey) {
+            const label = permissionMeta[activePermKey]?.label || "Permiso";
             state.permissions[activePermKey] = value;
             saveState();
-            const labelMap = {
-                always: "Permitido siempre",
-                when_in_use: "Permitido al usar la app",
-                denied: "Ahora no (puedes activarlo luego en Configuración)"
+            const mapTxt = {
+                always: `${label}: Permitido siempre`,
+                when_in_use: `${label}: Permitido al usar la app`,
+                denied: `${label}: Desactivado (puedes activarlo luego en Configuración)`
             };
-            showToast(`Permiso actualizado: ${labelMap[value]}`);
+            showToast(mapTxt[value]);
         }
         $("wkPermissionModal").hidden = true;
         const cb = permissionCallback;
@@ -426,41 +1404,17 @@ document.addEventListener("DOMContentLoaded", () => {
     $("wkPermAllowUse")?.addEventListener("click", () => resolvePermission("when_in_use"));
     $("wkPermDeny")?.addEventListener("click", () => resolvePermission("denied"));
 
-    /* Bienvenida rápida de 3 pasos */
+    /* Bienvenida en 3 pasos */
     const onboardingStepsS1 = [
-        {
-            icon: "🛡️",
-            title: "Pide ayuda en 1 toque",
-            desc: "Pulsa el botón «Pedir ayuda» en Inicio para avisar en silencio a tus personas de confianza."
-        },
-        {
-            icon: "🔥",
-            title: "Rastrea el mapa de calor",
-            desc: "En «Explorar» verás las zonas con mayor concentración de reportes en Lima antes de viajar."
-        },
-        {
-            icon: "🔒",
-            title: "Tú decides qué compartir",
-            desc: "Tu ubicación solo se comparte mientras una alerta o viaje esté activo. Nunca de forma permanente."
-        }
+        { icon: ICO.shieldAlert, title: "Pide ayuda en un toque", desc: "Pulsa «Pedir ayuda» en Inicio para avisar en silencio a tus personas de confianza sin confrontación." },
+        { icon: ICO.pin, title: "Rastrea el mapa de calor", desc: "En Explorar consulta 12 zonas de Lima con intensidad térmica, filtros y puntos de auxilio cercanos." },
+        { icon: ICO.link, title: "Invita con un enlace", desc: "Agrega tus contactos en Perfil y compárteles su código para que ingresen como invitados." }
     ];
 
     const onboardingStepsS2 = [
-        {
-            icon: "🔔",
-            title: "Recibe alertas claras",
-            desc: "En «Inicio» aparecerá al instante si tu persona vinculada pide ayuda o comparte su viaje."
-        },
-        {
-            icon: "📍",
-            title: "Localiza su ubicación autorizada",
-            desc: "Con un toque podrás abrir su posición en el mapa mientras la alerta o viaje siga activo."
-        },
-        {
-            icon: "🤝",
-            title: "Apoya con calma y respeto",
-            desc: "Consulta la guía «Cómo ayudar» y gestiona o finaliza tu vinculación cuando quieras."
-        }
+        { icon: ICO.users, title: "Entraste como invitado", desc: "Estás vinculado como contacto de confianza para acompañar cuando sea necesario." },
+        { icon: ICO.pin, title: "Ubicación solo autorizada", desc: "Verás la posición únicamente durante una alerta activa o un viaje compartido." },
+        { icon: ICO.book, title: "Apoyo claro y sin pánico", desc: "Responde con mensajes rápidos y revisa las recomendaciones en Ayuda cuando lo necesites." }
     ];
 
     let onbIndex = 0;
@@ -477,11 +1431,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const steps = state.session.role === "s2" ? onboardingStepsS2 : onboardingStepsS1;
         const step = steps[onbIndex];
         $("wkOnbStep").textContent = `Paso ${onbIndex + 1} de ${steps.length}`;
-        $("wkOnbIcon").textContent = step.icon;
+        $("wkOnbIcon").innerHTML = step.icon;
         $("wkOnbTitle").textContent = step.title;
         $("wkOnbDesc").textContent = step.desc;
         $("wkOnbNext").textContent = onbIndex === steps.length - 1 ? "Empezar ahora" : "Siguiente";
-
         $("wkOnbDots").innerHTML = steps
             .map((_, idx) => `<span class="wk-onb-dot ${idx === onbIndex ? "is-active" : ""}"></span>`)
             .join("");
@@ -492,14 +1445,10 @@ document.addEventListener("DOMContentLoaded", () => {
         state.onboardingDone[role] = true;
         saveState();
         $("wkOnboardingModal").hidden = true;
-
         if (!runPermissions) return;
-
         if (state.permissions.gps === "unset" && role === "s1") {
             requestPermissionModal("gps", () => {
-                if (state.permissions.notifications === "unset") {
-                    requestPermissionModal("notifications");
-                }
+                if (state.permissions.notifications === "unset") requestPermissionModal("notifications");
             });
         } else if (state.permissions.notifications === "unset") {
             requestPermissionModal("notifications");
@@ -515,213 +1464,259 @@ document.addEventListener("DOMContentLoaded", () => {
             finishOnboarding(true);
         }
     });
-
     $("wkOnbSkip")?.addEventListener("click", () => finishOnboarding(false));
 
-    /* Modal genérico */
-    function openGenericModal(title, htmlContent) {
-        $("wkGenTitle").textContent = title;
-        $("wkGenBody").innerHTML = htmlContent;
-        $("wkGenericModal").hidden = false;
-    }
-
-    function closeGenericModal() {
-        $("wkGenericModal").hidden = true;
-    }
-
-    $("wkGenClose")?.addEventListener("click", closeGenericModal);
-
-    /* 3. CHATBOT ASISTENTE DE APOYO INTEGRADO (MODAL FLOTANTE Y EXPLORAR) */
-    function getBotReply(query) {
-        const q = query.toLowerCase();
-        if (/peligro|ahora|urgente|acoso|toc|sigu|miedo|ayuda ya/.test(q)) {
-            return "Si estás en riesgo ahora, prioriza ponerte a salvo: acércate al personal de la estación, al conductor o a un lugar concurrido. Puedes activar el botón «Pedir ayuda» en Inicio o llamar directamente al 105 (Policía).";
-        }
-        if (/entrar|usar|funciona|empez|perd|edad|dificil|como/.test(q)) {
-            return "Es muy sencillo: en la barra inferior tienes 4 botones claros. Usa «Inicio» para pedir ayuda o ver alertas, «Explorar» para el mapa de calor, «Configuración» para permisos y «Perfil» para tus contactos.";
-        }
-        if (/mapa|calor|zona|riesgo|estaci|rastrear/.test(q)) {
-            return "En la pestaña «Explorar» puedes ver el mapa de calor de Lima. Los tonos rojos indican mayor concentración de reportes y puedes tocar los botones de cada estación para enfocarla automáticamente.";
-        }
-        if (/vincul|contacto|desvincul|familia|pareja|compart/.test(q)) {
-            return "Tu ubicación solo se comparte cuando tú inicias un viaje o activas una alerta, nunca de forma permanente. Si eres contacto de confianza, puedes ver o finalizar tu vinculación en «Perfil» o desde el botón de Inicio.";
-        }
-        if (/denunci|policia|105|100|atu|mimp|canal|recurso/.test(q)) {
-            return "Canales oficiales en Perú: Policía Nacional (105, emergencias 24 h), Línea 100 del MIMP (orientación gratuita 24 h) y personal orientador de la ATU en estaciones del Metropolitano y corredores.";
-        }
-        if (/discreto|ocult|silenc|pin|codigo|cancel/.test(q)) {
-            return "Puedes activar el «Modo discreto» desde el ícono del ojo arriba o en Configuración para usar tonos neutros. Para cancelar una alerta activa de prueba, ingresa el código 1234.";
-        }
-        return "Puedo orientarte sobre cómo usar la app, el botón de ayuda silenciosa, el mapa de calor, cómo responder como contacto de confianza o los canales oficiales (105 y Línea 100). ¿Qué tema deseas consultar?";
-    }
-
-    function pushBotConversation(userText) {
-        const clean = userText.trim();
-        if (!clean) return;
-        state.botMessages.push({ sender: "user", text: clean, time: nowTime() });
-        state.botMessages.push({ sender: "bot", text: getBotReply(clean), time: nowTime() });
-        if (state.botMessages.length > 24) {
-            state.botMessages = state.botMessages.slice(-24);
-        }
-        saveState();
-    }
-
-    function renderChatbotHtml(prefix) {
-        const msgsHtml = state.botMessages
-            .map(
-                (m) => `
-                <div class="wk-msg wk-msg-${m.sender}">
-                    <div>${esc(m.text)}</div>
-                    <span class="wk-msg-meta">${m.sender === "user" ? "Tú" : "Asistente WarmiKallpa"} · ${esc(m.time)}</span>
-                </div>
-            `
-            )
-            .join("");
-
-        return `
-            <div class="wk-info-note">
-                Respuestas guiadas de apoyo inmediato. En emergencias reales acude al personal autorizado o llama al 105.
-            </div>
-            <div class="wk-msg-feed" id="${prefix}Feed">${msgsHtml}</div>
-            <div class="wk-quick-chips" aria-label="Consultas rápidas">
-                <button type="button" class="wk-chip-btn" data-${prefix}-q="Estoy en peligro ahora">Necesito ayuda ahora</button>
-                <button type="button" class="wk-chip-btn" data-${prefix}-q="¿Cómo uso la aplicación?">¿Cómo usar la app?</button>
-                <button type="button" class="wk-chip-btn" data-${prefix}-q="¿Qué información se comparte con mis contactos?">Privacidad y contactos</button>
-                <button type="button" class="wk-chip-btn" data-${prefix}-q="¿Cómo funciona el mapa de calor?">Mapa de calor</button>
-            </div>
-            <form class="wk-inline-form" id="${prefix}Form">
-                <label class="sr-only" for="${prefix}Input">Escribe tu pregunta</label>
-                <input id="${prefix}Input" type="text" maxlength="220" placeholder="Escribe tu consulta…" required>
-                <button type="submit" class="wk-btn wk-btn-primary wk-btn-sm">Enviar</button>
-            </form>
-        `;
-    }
-
-    function bindChatbotEvents(container, prefix, onRefresh) {
-        const feed = $(`${prefix}Feed`);
-        if (feed) feed.scrollTop = feed.scrollHeight;
-
-        container.querySelectorAll(`[data-${prefix}-q]`).forEach((btn) => {
-            btn.addEventListener("click", () => {
-                pushBotConversation(btn.getAttribute(`data-${prefix}-q`));
-                onRefresh();
-            });
-        });
-
-        $(`${prefix}Form`)?.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const inp = $(`${prefix}Input`);
-            if (!inp || !inp.value.trim()) return;
-            pushBotConversation(inp.value);
-            onRefresh();
-        });
-    }
-
-    function openChatbotModal() {
-        openGenericModal("Asistente de apoyo", renderChatbotHtml("modalBot"));
-        bindChatbotEvents($("wkGenBody"), "modalBot", openChatbotModal);
-    }
-
-    $("wkChatFab")?.addEventListener("click", openChatbotModal);
-
-    /* 4. ACCESO SIMPLE Y FORMULARIOS DESPLEGABLES */
-    const toggleManualBtn = $("btnToggleManualAuth");
-    const manualBox = $("wkManualAuthBox");
-
-    toggleManualBtn?.addEventListener("click", () => {
-        if (!manualBox) return;
-        const opening = manualBox.hidden;
-        manualBox.hidden = !opening;
-        toggleManualBtn.setAttribute("aria-expanded", String(opening));
-        toggleManualBtn.textContent = opening
-            ? "Ocultar opciones con correo y código ▴"
-            : "Ingresar con correo, crear cuenta o usar código de invitación ▾";
-    });
-
-    const authTabs = document.querySelectorAll("[data-auth-mode]");
+    /* ----------------------------------------------------------------------
+       7. PANTALLA DE ACCESO CON VALIDACIONES EN VIVO
+    ---------------------------------------------------------------------- */
+    const authMenu = $("wkAuthMenu");
     const loginForm = $("wkLoginForm");
     const registerForm = $("wkRegisterForm");
-    const inviteForm = $("wkInviteForm");
+    const guestForm = $("wkGuestForm");
 
-    function switchAuthMode(mode) {
-        authTabs.forEach((tab) => {
-            const active = tab.dataset.authMode === mode;
-            tab.classList.toggle("is-active", active);
-            tab.setAttribute("aria-selected", String(active));
-        });
-        if (loginForm) loginForm.hidden = mode !== "login";
-        if (registerForm) registerForm.hidden = mode !== "register";
-        if (inviteForm) inviteForm.hidden = mode !== "invite";
+    function updateGuestBanner() {
+        const banner = $("guestInviteBanner");
+        if (!banner) return;
+        const ownerName = state.primaryOwner?.name || "tu persona de confianza";
+        const latestPending = state.contacts.find((c) => c.status === "Invitado");
+        const latestAny = latestPending || state.contacts[0];
+
+        if (latestPending) {
+            banner.innerHTML = `${ICO.link}<span><strong>Te enviaron un enlace de acompañamiento.</strong> ${esc(ownerName)} te invitó (${esc(latestPending.name)}). Código: <code>${esc(latestPending.inviteCode)}</code>.</span>`;
+        } else if (latestAny) {
+            banner.innerHTML = `${ICO.link}<span><strong>Acceso como invitado de ${esc(ownerName)}.</strong> Ingresa el enlace o código compartido (activo: <code>${esc(latestAny.inviteCode)}</code>).</span>`;
+        } else {
+            banner.innerHTML = `${ICO.link}<span>Si <strong>${esc(ownerName)}</strong> te compartió un enlace o código (ej. <code>WK-INV-2026</code>), ingrésalo aquí.</span>`;
+        }
     }
 
-    authTabs.forEach((tab) => {
-        tab.addEventListener("click", () => switchAuthMode(tab.dataset.authMode));
+    function showAuthStep(step) {
+        if (authMenu) authMenu.hidden = step !== "menu";
+        if (loginForm) loginForm.hidden = step !== "login";
+        if (registerForm) registerForm.hidden = step !== "register";
+        if (guestForm) guestForm.hidden = step !== "guest";
+        if (step === "guest") updateGuestBanner();
+    }
+
+    document.querySelectorAll("[data-open-auth]").forEach((btn) => {
+        btn.addEventListener("click", () => showAuthStep(btn.dataset.openAuth));
+    });
+    document.querySelectorAll("[data-back-auth]").forEach((btn) => {
+        btn.addEventListener("click", () => showAuthStep("menu"));
     });
 
-    function signInUser(user, triggerOnboarding = true) {
+    const regNameEl = $("regName");
+    const regEmailEl = $("regEmail");
+    const regPhoneEl = $("regPhone");
+    const regPhoneConfirmEl = $("regPhoneConfirm");
+    const regPassEl = $("regPass");
+    const regPassConfirmEl = $("regPassConfirm");
+
+    regNameEl?.addEventListener("blur", () => {
+        const val = regNameEl.value.trim();
+        if (val.length < 2) setFieldState(regNameEl, $("regNameHint"), "err", "Ingresa tu nombre completo (mínimo 2 letras).");
+        else setFieldState(regNameEl, $("regNameHint"), "ok", "Nombre válido.");
+    });
+
+    regEmailEl?.addEventListener("input", () => {
+        const val = regEmailEl.value.trim().toLowerCase();
+        if (!val) {
+            setFieldState(regEmailEl, $("regEmailHint"), "", "");
+            return;
+        }
+        if (!isValidEmail(val)) {
+            setFieldState(regEmailEl, $("regEmailHint"), "err", "Ingresa un correo real, ej. lucia@gmail.com");
+        } else if (state.users.some((u) => u.email.toLowerCase() === val)) {
+            setFieldState(regEmailEl, $("regEmailHint"), "err", "Este correo ya está registrado. Inicia sesión.");
+        } else {
+            setFieldState(regEmailEl, $("regEmailHint"), "ok", "Correo válido y disponible.");
+        }
+    });
+
+    function checkPhonePair(p1El, p2El, hintEl) {
+        if (!p1El || !p2El) return false;
+        p1El.value = p1El.value.replace(/\D/g, "").slice(0, 9);
+        p2El.value = p2El.value.replace(/\D/g, "").slice(0, 9);
+        const v1 = p1El.value;
+        const v2 = p2El.value;
+
+        if (!v1 && !v2) {
+            setFieldState(p1El, hintEl, "", "");
+            p2El.classList.remove("is-valid", "is-invalid");
+            return false;
+        }
+        if (!isValidPhone(v1)) {
+            setFieldState(p1El, hintEl, "err", "El celular en Perú debe tener 9 dígitos y empezar con 9.");
+            p2El.classList.remove("is-valid", "is-invalid");
+            return false;
+        }
+        if (!v2) {
+            setFieldState(p1El, hintEl, "", "Ahora repite el número en «Confirmar celular».");
+            return false;
+        }
+        if (v1 !== v2) {
+            p1El.classList.add("is-valid");
+            setFieldState(p2El, hintEl, "err", "Los números no coinciden. Revísalos para que te llegue el SMS.");
+            return false;
+        }
+        p1El.classList.remove("is-invalid");
+        p1El.classList.add("is-valid");
+        setFieldState(p2El, hintEl, "ok", "Número confirmado. Te enviaremos un SMS de validación.");
+        return true;
+    }
+
+    regPhoneEl?.addEventListener("input", () => checkPhonePair(regPhoneEl, regPhoneConfirmEl, $("regPhoneHint")));
+    regPhoneConfirmEl?.addEventListener("input", () => checkPhonePair(regPhoneEl, regPhoneConfirmEl, $("regPhoneHint")));
+
+    const guestPhoneEl = $("guestPhone");
+    const guestPhoneConfirmEl = $("guestPhoneConfirm");
+    guestPhoneEl?.addEventListener("input", () => checkPhonePair(guestPhoneEl, guestPhoneConfirmEl, $("guestPhoneHint")));
+    guestPhoneConfirmEl?.addEventListener("input", () => checkPhonePair(guestPhoneEl, guestPhoneConfirmEl, $("guestPhoneHint")));
+
+    function updatePasswordUI() {
+        if (!regPassEl) return;
+        const val = regPassEl.value;
+        const { rules, score, isStrong } = evaluatePassword(val);
+
+        document.querySelectorAll("#passRules li[data-rule]").forEach((li) => {
+            li.classList.toggle("is-met", Boolean(rules[li.dataset.rule]));
+        });
+
+        const bar = $("passStrengthBar");
+        const txt = $("passStrengthText");
+        const widths = ["0%", "20%", "40%", "62%", "82%", "100%"];
+        const colors = ["#E11D48", "#E11D48", "#EA580C", "#D97706", "#0E7C73", "#15803D"];
+        const labels = ["Seguridad: pendiente", "Muy débil", "Débil", "Media", "Casi segura", "Contraseña segura"];
+
+        if (bar) {
+            bar.style.width = widths[score];
+            bar.style.background = colors[score];
+        }
+        if (txt) {
+            txt.textContent = labels[score];
+            txt.style.color = score === 0 ? "#5C5270" : colors[score];
+        }
+
+        regPassEl.classList.toggle("is-valid", isStrong);
+        regPassEl.classList.toggle("is-invalid", val.length > 0 && !isStrong);
+        if (regPassConfirmEl && regPassConfirmEl.value) checkPassConfirm();
+    }
+
+    function checkPassConfirm() {
+        if (!regPassEl || !regPassConfirmEl) return false;
+        const v1 = regPassEl.value;
+        const v2 = regPassConfirmEl.value;
+        if (!v2) {
+            setFieldState(regPassConfirmEl, $("regPassConfirmHint"), "", "");
+            return false;
+        }
+        if (v1 !== v2) {
+            setFieldState(regPassConfirmEl, $("regPassConfirmHint"), "err", "Las contraseñas no coinciden.");
+            return false;
+        }
+        setFieldState(regPassConfirmEl, $("regPassConfirmHint"), "ok", "Las contraseñas coinciden.");
+        return true;
+    }
+
+    regPassEl?.addEventListener("input", updatePasswordUI);
+    regPassConfirmEl?.addEventListener("input", checkPassConfirm);
+
+    const loginEmailEl = $("loginEmail");
+    loginEmailEl?.addEventListener("blur", () => {
+        const val = loginEmailEl.value.trim().toLowerCase();
+        if (!val) setFieldState(loginEmailEl, $("loginEmailHint"), "", "");
+        else if (!isValidEmail(val)) setFieldState(loginEmailEl, $("loginEmailHint"), "err", "Formato de correo inválido (ej. nombre@correo.pe).");
+        else setFieldState(loginEmailEl, $("loginEmailHint"), "ok", "");
+    });
+
+    $("btnAuthAbout")?.addEventListener("click", () => {
+        const teamHtml = TEAM_MEMBERS.map(
+            (m) => `
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #E4D4F2;border-radius:14px;background:#FBF6FF;">
+                <img src="${esc(m.photo)}" alt="${esc(m.name)}" style="width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:center top;flex-shrink:0;">
+                <div>
+                    <strong style="font-size:13.5px;color:#2C124C;display:block;">${esc(m.name)}</strong>
+                    <small style="color:#0E7C73;font-weight:700;display:block;">${esc(m.role)}</small>
+                    <small style="color:#5C5270;">${esc(m.career)}</small>
+                </div>
+            </div>
+        `
+        ).join("");
+
+        openGenericModal(
+            "Quiénes somos · AyniTech",
+            `
+            <p style="font-size:13.5px;color:#5C5270;">
+                <strong>WarmiKallpa</strong> es una iniciativa de <strong>AyniTech</strong> (estudiantes de la UPC) creada para ofrecer alertas silenciosas, mapa de calor colaborativo y acompañamiento seguro en el transporte público de Lima Metropolitana.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:8px;">${teamHtml}</div>
+            <div class="wk-info-note" style="margin-top:4px;">
+                ${ICO.phone}
+                <span><strong>Canales oficiales 24 h:</strong> Policía Nacional <strong>105</strong> · Línea <strong>100</strong> (MIMP) · Personal ATU en estaciones.</span>
+            </div>
+            `
+        );
+    });
+
+    function signInUser(userObj, triggerOnboarding = true) {
         state.session = {
             loggedIn: true,
-            role: user.role,
-            email: user.email,
-            name: user.name,
-            phone: user.phone
+            role: userObj.role,
+            email: userObj.email || "",
+            name: userObj.name,
+            phone: userObj.phone || "",
+            contactId: userObj.contactId || null
         };
+        if (userObj.role === "s1") {
+            state.primaryOwner = { email: userObj.email, name: userObj.name, phone: userObj.phone };
+        }
         state.loginAttempts = { count: 0, lockedUntil: 0 };
         saveState();
 
         currentTab = "inicio";
-        currentExplorarSubtab = user.role === "s2" ? "seguimiento" : "mapa";
+        currentExplorarSubtab = userObj.role === "s2" ? "seguimiento" : "mapa";
         renderAppShell();
 
-        if (triggerOnboarding && !state.onboardingDone[user.role]) {
+        if (triggerOnboarding && !state.onboardingDone[userObj.role]) {
             openOnboarding(false);
         }
     }
 
-    function quickLogin(role) {
-        const user = state.users.find((u) => u.role === role);
-        if (!user) return;
-        signInUser(user, true);
-        showToast(
-            role === "s1"
-                ? `Hola, ${user.name}. Entraste como Pasajera.`
-                : `Hola, ${user.name}. Entraste como Contacto de confianza.`
-        );
+    $("btnFillDemo")?.addEventListener("click", () => {
+        const primary = state.users.find((u) => u.role === "s1") || state.users[0];
+        if (!primary) return;
+        $("loginEmail").value = primary.email;
+        $("loginPass").value = primary.pass;
+        $("loginError").hidden = true;
+        setFieldState(loginEmailEl, $("loginEmailHint"), "ok", "");
+        showToast("Datos completados. Pulsa «Ingresar a mi cuenta».");
+    });
+
+    function prefillGuestInvite(specificContact = null) {
+        const target =
+            specificContact ||
+            state.contacts.find((c) => c.status === "Invitado") ||
+            state.contacts[0];
+
+        if (target) {
+            $("guestCode").value = target.inviteCode || "WK-INV-2026";
+            $("guestName").value = target.name || "";
+            $("guestPhone").value = target.phone || "";
+            $("guestPhoneConfirm").value = target.phone || "";
+            checkPhonePair($("guestPhone"), $("guestPhoneConfirm"), $("guestPhoneHint"));
+        } else {
+            $("guestCode").value = "WK-INV-2026";
+            $("guestName").value = "";
+            $("guestPhone").value = "";
+            $("guestPhoneConfirm").value = "";
+        }
+        $("guestAdult").checked = true;
+        $("guestError").hidden = true;
     }
 
-    $("quickLoginS1")?.addEventListener("click", () => quickLogin("s1"));
-    $("quickLoginS2")?.addEventListener("click", () => quickLogin("s2"));
-    $("btnQuickUsuaria")?.addEventListener("click", () => {
-        quickLogin("s1");
-        $("wkPhone")?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-    $("btnQuickContacto")?.addEventListener("click", () => {
-        quickLogin("s2");
-        $("wkPhone")?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-
-    $("wkBtnRoleSwitch")?.addEventListener("click", () => {
-        const nextRole = state.session.role === "s1" ? "s2" : "s1";
-        const target = state.users.find((u) => u.role === nextRole);
-        if (target) {
-            signInUser(target, false);
-            showToast(
-                nextRole === "s1"
-                    ? `Cambiaste a Pasajera (${target.name})`
-                    : `Cambiaste a Contacto de confianza (${target.name})`
-            );
-        }
-    });
-
-    $("wkBtnDiscreetQuick")?.addEventListener("click", () => {
-        state.settings.discreetMode = !state.settings.discreetMode;
-        saveState();
-        renderAppShell();
-        showToast(
-            state.settings.discreetMode
-                ? "Modo discreto activado: interfaz neutra."
-                : "Modo discreto desactivado."
-        );
+    $("btnFillGuestInvite")?.addEventListener("click", () => {
+        prefillGuestInvite();
+        showToast("Invitación cargada. Confirma tus datos y valida tu número.");
     });
 
     loginForm?.addEventListener("submit", (event) => {
@@ -731,21 +1726,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (state.loginAttempts.lockedUntil > now) {
             const secs = Math.ceil((state.loginAttempts.lockedUntil - now) / 1000);
-            err.textContent = `Acceso bloqueado temporalmente. Espera ${secs}s o recupera tu contraseña.`;
+            err.textContent = `Acceso bloqueado por seguridad. Espera ${secs}s o recupera tu contraseña.`;
             err.hidden = false;
             return;
         }
 
         const email = $("loginEmail").value.trim().toLowerCase();
         const pass = $("loginPass").value;
-        const found = state.users.find((u) => u.email.toLowerCase() === email && u.pass === pass);
 
+        if (!isValidEmail(email)) {
+            err.textContent = "Ingresa un correo electrónico con formato válido.";
+            err.hidden = false;
+            $("loginEmail").focus();
+            return;
+        }
+
+        const found = state.users.find((u) => u.email.toLowerCase() === email && u.pass === pass);
         if (!found) {
             state.loginAttempts.count += 1;
             if (state.loginAttempts.count >= 3) {
                 state.loginAttempts.lockedUntil = Date.now() + 30000;
                 state.loginAttempts.count = 0;
-                err.textContent = "Varios intentos fallidos. Acceso bloqueado por 30 segundos.";
+                err.textContent = "Varios intentos fallidos. Espera 30 segundos para reintentar.";
             } else {
                 err.textContent = "Correo o contraseña incorrectos.";
             }
@@ -756,6 +1758,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         err.hidden = true;
         loginForm.reset();
+        setFieldState(loginEmailEl, $("loginEmailHint"), "", "");
         signInUser(found, true);
     });
 
@@ -763,16 +1766,14 @@ document.addEventListener("DOMContentLoaded", () => {
         openGenericModal(
             "Recuperar contraseña",
             `
-            <p style="font-size:13.5px;color:#5A526E;margin-bottom:8px;">
-                Ingresa tu correo registrado para recibir un enlace temporal de restablecimiento.
-            </p>
+            <p style="font-size:13.5px;color:#5C5270;">Ingresa tu correo registrado para recibir un enlace temporal de restablecimiento.</p>
             <form id="wkRecoverForm" class="wk-form">
                 <div class="wk-field">
                     <label for="recEmail">Correo electrónico</label>
-                    <input id="recEmail" type="email" placeholder="marilyn@warmikallpa.pe" required>
+                    <input id="recEmail" type="email" placeholder="tu@correo.pe" required>
                 </div>
                 <div id="recMsg" class="wk-info-note" hidden></div>
-                <button type="submit" class="wk-btn wk-btn-primary wk-btn-block">Enviar enlace</button>
+                <button type="submit" class="wk-btn wk-btn-primary wk-btn-pill wk-btn-block">Enviar enlace</button>
             </form>
             `
         );
@@ -780,8 +1781,8 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             const email = $("recEmail").value.trim().toLowerCase();
             const msg = $("recMsg");
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                msg.textContent = "Ingresa un correo con formato válido.";
+            if (!isValidEmail(email)) {
+                msg.textContent = "Ingresa un correo electrónico válido.";
                 msg.hidden = false;
                 return;
             }
@@ -793,25 +1794,54 @@ document.addEventListener("DOMContentLoaded", () => {
     registerForm?.addEventListener("submit", (event) => {
         event.preventDefault();
         const err = $("regError");
-        const name = $("regName").value.trim();
-        const email = $("regEmail").value.trim().toLowerCase();
-        const phone = $("regPhone").value.trim();
-        const pass = $("regPass").value;
+        const name = regNameEl.value.trim();
+        const email = regEmailEl.value.trim().toLowerCase();
+        const phone = regPhoneEl.value.trim();
+        const phone2 = regPhoneConfirmEl.value.trim();
+        const pass = regPassEl.value;
+        const pass2 = regPassConfirmEl.value;
         const isAdult = $("regAdult").checked;
 
-        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            err.textContent = "Ingresa tu nombre completo y un correo válido.";
+        if (name.length < 2) {
+            err.textContent = "Ingresa tu nombre completo.";
             err.hidden = false;
+            regNameEl.focus();
             return;
         }
-        if (!/^9\d{8}$/.test(phone)) {
-            err.textContent = "Ingresa un número de celular peruano válido (9 dígitos).";
+        if (!isValidEmail(email)) {
+            err.textContent = "Ingresa un correo electrónico válido (ej. lucia@gmail.com).";
             err.hidden = false;
+            regEmailEl.focus();
             return;
         }
-        if (pass.length < 8) {
-            err.textContent = "La contraseña debe tener al menos 8 caracteres.";
+        if (state.users.some((u) => u.email.toLowerCase() === email)) {
+            err.textContent = "Este correo ya está registrado. Intenta iniciar sesión.";
             err.hidden = false;
+            regEmailEl.focus();
+            return;
+        }
+        if (!isValidPhone(phone)) {
+            err.textContent = "Ingresa un celular válido en Perú (9 dígitos, empieza con 9).";
+            err.hidden = false;
+            regPhoneEl.focus();
+            return;
+        }
+        if (phone !== phone2) {
+            err.textContent = "Los números de celular no coinciden. Corrígelos para recibir tu SMS.";
+            err.hidden = false;
+            regPhoneConfirmEl.focus();
+            return;
+        }
+        if (!evaluatePassword(pass).isStrong) {
+            err.textContent = "Tu contraseña debe cumplir los 5 requisitos de seguridad mostrados arriba.";
+            err.hidden = false;
+            regPassEl.focus();
+            return;
+        }
+        if (pass !== pass2) {
+            err.textContent = "La confirmación de contraseña no coincide.";
+            err.hidden = false;
+            regPassConfirmEl.focus();
             return;
         }
         if (!isAdult) {
@@ -819,37 +1849,63 @@ document.addEventListener("DOMContentLoaded", () => {
             err.hidden = false;
             return;
         }
-        if (state.users.some((u) => u.email.toLowerCase() === email)) {
-            err.textContent = "Ese correo ya tiene una cuenta registrada.";
-            err.hidden = false;
-            return;
-        }
 
-        const newUser = { email, pass, role: "s1", name, phone };
-        state.users.push(newUser);
-        state.onboardingDone.s1 = false;
         err.hidden = true;
-        registerForm.reset();
-        showToast("Cuenta creada con éxito.");
-        signInUser(newUser, true);
+
+        openSmsVerification({
+            phone,
+            sourceInputId: "regPhone",
+            onVerified: () => {
+                const newUser = { email, pass, role: "s1", name, phone, phoneVerified: true };
+                state.users.push(newUser);
+                state.onboardingDone.s1 = false;
+                registerForm.reset();
+                updatePasswordUI();
+                setFieldState(regNameEl, $("regNameHint"), "", "");
+                setFieldState(regEmailEl, $("regEmailHint"), "", "");
+                setFieldState(regPhoneEl, $("regPhoneHint"), "", "");
+                setFieldState(regPassConfirmEl, $("regPassConfirmHint"), "", "");
+                regPhoneConfirmEl.classList.remove("is-valid", "is-invalid");
+                showToast(`Número verificado y cuenta guardada. ¡Bienvenida, ${name}!`);
+                signInUser(newUser, true);
+            }
+        });
     });
 
-    inviteForm?.addEventListener("submit", (event) => {
+    guestForm?.addEventListener("submit", (event) => {
         event.preventDefault();
-        const err = $("invError");
-        const code = $("invCode").value.trim().toUpperCase();
-        const name = $("invName").value.trim();
-        const phone = $("invPhone").value.trim();
-        const adult = $("invAdult").checked;
+        const err = $("guestError");
+        const rawCode = $("guestCode").value.trim();
+        const name = $("guestName").value.trim();
+        const phone = guestPhoneEl.value.trim();
+        const phone2 = guestPhoneConfirmEl.value.trim();
+        const adult = $("guestAdult").checked;
 
-        if (code !== "WK-INV-2026") {
-            err.textContent = "Código inválido o expirado. Usa WK-INV-2026 para la prueba.";
+        const matchCode = rawCode.match(/WK-[A-Z0-9-]+/i);
+        const code = (matchCode ? matchCode[0] : rawCode).toUpperCase();
+
+        if (!code || !code.startsWith("WK-")) {
+            err.textContent = "Ingresa un enlace o código válido (ej. WK-INV-2026 o el código generado en Contactos).";
             err.hidden = false;
+            $("guestCode").focus();
             return;
         }
-        if (!name || !/^9\d{8}$/.test(phone)) {
-            err.textContent = "Ingresa tu nombre y celular válido de 9 dígitos.";
+        if (name.length < 2) {
+            err.textContent = "Escribe tu nombre completo.";
             err.hidden = false;
+            $("guestName").focus();
+            return;
+        }
+        if (!isValidPhone(phone)) {
+            err.textContent = "Ingresa un celular peruano válido (9 dígitos, empieza con 9).";
+            err.hidden = false;
+            guestPhoneEl.focus();
+            return;
+        }
+        if (phone !== phone2) {
+            err.textContent = "Los números de celular no coinciden. Revísalos antes de validar.";
+            err.hidden = false;
+            guestPhoneConfirmEl.focus();
             return;
         }
         if (!adult) {
@@ -858,142 +1914,172 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const email = `${name.toLowerCase().replace(/\s+/g, ".")}@confianza.pe`;
-        const newContactUser = { email, pass: "Confianza2026!", role: "s2", name, phone };
-
-        if (!state.users.some((u) => u.email === email)) state.users.push(newContactUser);
-        if (!state.contacts.some((c) => c.phone === phone)) {
-            state.contacts.push({
-                id: `c-${Date.now()}`,
-                email,
-                name,
-                relation: "Contacto invitado",
-                phone,
-                status: "Aceptado",
-                canAlert: true,
-                canTrip: true
-            });
-        }
-
         err.hidden = true;
-        inviteForm.reset();
-        showToast("Invitación aceptada. Ya estás vinculado con Marilyn.");
-        signInUser(newContactUser, true);
+
+        openSmsVerification({
+            phone,
+            sourceInputId: "guestPhone",
+            onVerified: () => {
+                let contact =
+                    state.contacts.find((c) => (c.inviteCode || "").toUpperCase() === code) ||
+                    state.contacts.find((c) => c.phone === phone);
+
+                if (contact) {
+                    contact.name = name;
+                    contact.phone = phone;
+                    contact.status = "Aceptado";
+                    contact.canAlert = true;
+                    contact.canTrip = true;
+                } else {
+                    contact = {
+                        id: `c-${Date.now()}`,
+                        name,
+                        relation: "Contacto invitado",
+                        phone,
+                        inviteCode: code,
+                        status: "Aceptado",
+                        canAlert: true,
+                        canTrip: true
+                    };
+                    state.contacts.unshift(contact);
+                }
+
+                guestForm.reset();
+                setFieldState(guestPhoneEl, $("guestPhoneHint"), "", "");
+                guestPhoneConfirmEl.classList.remove("is-valid", "is-invalid");
+                showToast(`Número validado. Entraste como invitado de ${state.primaryOwner.name}.`);
+                signInUser(
+                    {
+                        role: "s2",
+                        name: contact.name,
+                        phone: contact.phone,
+                        email: `${contact.id}@invitado.warmikallpa.pe`,
+                        contactId: contact.id
+                    },
+                    true
+                );
+            }
+        });
     });
 
-    /* 5. NAVEGACIÓN PRINCIPAL (BOTTOM NAVIGATION BAR)*/
-    const navItems = document.querySelectorAll(".wk-nav-item[data-tab]");
+    /* ----------------------------------------------------------------------
+       8. NAVEGACIÓN UNIFICADA
+    ---------------------------------------------------------------------- */
+    const allNavButtons = document.querySelectorAll("[data-tab]");
 
     function switchTab(tabName) {
         currentTab = tabName;
-        ["inicio", "explorar", "configuracion", "perfil"].forEach((v) => {
+        ["inicio", "explorar", "ayuda", "configuracion", "perfil"].forEach((v) => {
             const el = document.querySelector(`[data-app-view="${v}"]`);
             if (el) el.hidden = v !== tabName;
         });
 
-        navItems.forEach((btn) => {
+        allNavButtons.forEach((btn) => {
             const active = btn.dataset.tab === tabName;
             btn.classList.toggle("is-active", active);
             if (active) btn.setAttribute("aria-current", "page");
             else btn.removeAttribute("aria-current");
         });
 
-        const firstName = state.session.name.split(" ")[0] || "Hola";
-        const titleMap = {
-            inicio: state.settings.discreetMode
-                ? "Notas rápidas"
-                : state.session.role === "s1"
-                ? `Hola, ${firstName}`
-                : `Acompañamiento · ${firstName}`,
-            explorar: state.session.role === "s1" ? "Mapa de calor y apoyo" : "Ubicación y guía",
-            configuracion: "Configuración",
-            perfil: "Mi Perfil"
-        };
+        const showLogo = tabName === "inicio";
+        if ($("wkHeaderLogo")) $("wkHeaderLogo").hidden = !showLogo;
+        if ($("wkHeaderTitleWrap")) $("wkHeaderTitleWrap").hidden = showLogo;
 
-        $("wkHeaderKicker").textContent = state.settings.discreetMode
-            ? "MODO DISCRETO"
-            : state.session.role === "s1"
-            ? "PASAJERA"
-            : "CONTACTO DE CONFIANZA";
-        $("wkHeaderTitle").textContent = titleMap[tabName] || "WarmiKallpa";
+        const titles = {
+            inicio: "Inicio",
+            explorar: state.session.role === "s1" ? "Mapa de calor" : "Ubicación en vivo",
+            ayuda: "Ayuda y recursos",
+            configuracion: "Configuración",
+            perfil: "Mi perfil"
+        };
+        if ($("wkHeaderKicker")) {
+            $("wkHeaderKicker").textContent = state.settings.discreetMode
+                ? "MODO DISCRETO"
+                : state.session.role === "s1"
+                ? "WARMIKALLPA"
+                : "MODO INVITADO";
+        }
+        if ($("wkHeaderTitle")) $("wkHeaderTitle").textContent = titles[tabName] || "WarmiKallpa";
 
         if (tabName === "inicio") renderInicio();
         if (tabName === "explorar") renderExplorar();
+        if (tabName === "ayuda") renderAyuda();
         if (tabName === "configuracion") renderConfig();
         if (tabName === "perfil") renderPerfil();
 
-        const vp = $("wkViewport");
-        if (vp) vp.scrollTop = 0;
+        window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    navItems.forEach((btn) => {
+    allNavButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
             if (!state.session.loggedIn) return;
             switchTab(btn.dataset.tab);
         });
     });
 
+    document.querySelectorAll("[data-jump-ayuda]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            if (!state.session.loggedIn) return;
+            currentAyudaSubtab = btn.dataset.jumpAyuda;
+            switchTab("ayuda");
+        });
+    });
+
     function renderAppShell() {
         const logged = state.session.loggedIn;
-        $("wkViewAuth").hidden = logged;
-        $("wkAppHeader").hidden = !logged;
-        $("wkBottomNav").hidden = !logged;
-        if ($("wkChatFab")) $("wkChatFab").hidden = !logged;
+        if ($("wkViewAuth")) $("wkViewAuth").hidden = logged;
+        if ($("wkWorkspace")) $("wkWorkspace").hidden = !logged;
 
         if (!logged) {
-            ["inicio", "explorar", "configuracion", "perfil"].forEach((v) => {
-                const el = document.querySelector(`[data-app-view="${v}"]`);
-                if (el) el.hidden = true;
-            });
+            showAuthStep("menu");
+            openMessengerWidget(false);
         } else {
+            renderMessengerFeed();
             switchTab(currentTab);
         }
-        updateStatusChrome();
-        updateExternalSyncPanel();
+        updateChrome();
     }
 
-    /*6. PANTALLA INICIO (SIMPLIFICADA Y CLARA PARA AMBOS PERFILES) */
+    /* ----------------------------------------------------------------------
+       9. PANTALLA INICIO
+    ---------------------------------------------------------------------- */
     function activateSilentAlert(forceOnlineDemo = false) {
         if (state.settings.practiceMode && !forceOnlineDemo) {
             showToast("Modo práctica: alerta simulada sin avisar a tus contactos.");
             return;
         }
 
-        const authorizedContacts = state.contacts.filter((c) => c.status === "Aceptado" && c.canAlert);
-        const gpsAllowed =
-            forceOnlineDemo ||
-            state.permissions.gps === "always" ||
-            state.permissions.gps === "when_in_use";
+        const authorized = state.contacts.filter((c) => c.status === "Aceptado" && c.canAlert);
+        const gpsAllowed = forceOnlineDemo || isPermGranted(state.permissions.gps);
 
         const code = `WK-2026-${String(state.alertCounter).padStart(3, "0")}`;
         state.alertCounter += 1;
-
         const isOffline = !forceOnlineDemo && Boolean(state.settings.offlineSim);
         const timestamp = nowDateTime();
         const shortTime = nowTime();
 
         const alertObj = {
             id: code,
+            ownerName: state.primaryOwner.name,
             startedAt: timestamp,
             shortTime,
             status: isOffline ? "en_cola" : "enviada",
             statusLabel: isOffline
                 ? "Sin señal · se enviará automáticamente al reconectarte"
-                : `Enviada a ${authorizedContacts.length} contacto(s) de confianza`,
-            locationName: gpsAllowed
-                ? state.lastLocation.name
-                : "Ubicación no autorizada",
+                : authorized.length
+                ? `Enviada a ${authorized.map((c) => c.name).join(", ")}`
+                : "Alerta registrada (aún sin contactos aceptados)",
+            locationName: gpsAllowed ? state.lastLocation.name : "Ubicación no autorizada",
             lat: gpsAllowed ? state.lastLocation.lat : null,
             lng: gpsAllowed ? state.lastLocation.lng : null,
             gpsAuthorized: gpsAllowed,
-            notifiedIds: authorizedContacts.map((c) => c.id),
             seenByContact: false,
             messages: [
                 {
                     sender: "sys",
                     author: "WarmiKallpa",
                     text: isOffline
-                        ? `Alerta ${code} guardada sin conexión. Se enviará al recuperar señal.`
+                        ? `Alerta ${code} guardada localmente sin señal.`
                         : `Alerta silenciosa ${code} enviada desde ${gpsAllowed ? state.lastLocation.name : "ubicación privada"}.`,
                     time: shortTime
                 }
@@ -1008,15 +2094,14 @@ document.addEventListener("DOMContentLoaded", () => {
             date: timestamp,
             status: isOffline ? "En cola (sin señal)" : "Activa",
             location: alertObj.locationName,
-            notes: "",
-            evidence: []
+            notes: ""
         });
 
         saveState();
         renderInicio();
         showToast(
             isOffline
-                ? "Sin conexión. Tu alerta saldrá en cuanto recuperes señal."
+                ? "Sin señal. Tu alerta saldrá en cuanto recuperes conexión."
                 : `Alerta ${code} enviada en silencio.`,
             true
         );
@@ -1025,20 +2110,17 @@ document.addEventListener("DOMContentLoaded", () => {
     function sendAlertMessage(senderRole, text) {
         const clean = text.trim();
         if (!clean || !state.activeAlert) return;
-
         state.activeAlert.messages.push({
             sender: senderRole,
             author: state.session.name,
             text: clean,
             time: nowTime()
         });
-
         if (senderRole === "s2") {
             state.activeAlert.seenByContact = true;
             state.activeAlert.status = "recibida_s2";
             state.activeAlert.statusLabel = `Respondida por ${state.session.name}`;
         }
-
         saveState();
         renderInicio();
         showToast("Mensaje enviado.");
@@ -1057,43 +2139,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $("wkPinForm")?.addEventListener("submit", (event) => {
         event.preventDefault();
-        const code = $("wkPinInput").value.trim();
-        if (code !== state.settings.cancelPin) {
+        if ($("wkPinInput").value.trim() !== state.settings.cancelPin) {
             $("wkPinError").textContent = "Código incorrecto. La alerta continúa activa.";
             $("wkPinError").hidden = false;
             return;
         }
-
         if (state.activeAlert) {
-            const finishedId = state.activeAlert.id;
-            const histItem = state.history.find((h) => h.id === finishedId);
-            if (histItem) histItem.status = `Finalizada (${nowTime()})`;
+            const hist = state.history.find((h) => h.id === state.activeAlert.id);
+            if (hist) hist.status = `Finalizada (${nowTime()})`;
             state.activeAlert = null;
             saveState();
             $("wkPinModal").hidden = true;
             renderInicio();
-            showToast("Alerta finalizada. Avisamos a tus contactos que estás bien.");
+            showToast("Alerta finalizada. Avisamos discretamente a tus contactos.");
 
             openGenericModal(
                 "Alerta finalizada",
                 `
-                <p style="font-size:13.5px;color:#5A526E;">
-                    Dejamos de compartir tu ubicación y avisamos discretamente a tu red de confianza.
-                </p>
-                <div class="wk-info-note">
-                    Cuando estés en un lugar seguro puedes revisar los pasos sugeridos después de un incidente.
-                </div>
+                <p style="font-size:13.5px;color:#5C5270;">Dejamos de compartir tu ubicación y avisamos a tu red de confianza que estás a salvo.</p>
+                <div class="wk-info-note">${ICO.book}<span>Cuando estés en un lugar seguro puedes revisar la guía «Qué hacer después» en Ayuda.</span></div>
                 <div class="wk-modal-row" style="margin-top:8px;">
-                    <button type="button" class="wk-btn wk-btn-outline" id="btnGuideLater">Más tarde</button>
-                    <button type="button" class="wk-btn wk-btn-primary" id="btnGuideNow">Ver guía</button>
+                    <button type="button" class="wk-btn wk-btn-outline wk-btn-pill" id="btnGuideLater">Más tarde</button>
+                    <button type="button" class="wk-btn wk-btn-primary wk-btn-pill" id="btnGuideNow">Ir a Ayuda</button>
                 </div>
                 `
             );
             $("btnGuideLater")?.addEventListener("click", closeGenericModal);
             $("btnGuideNow")?.addEventListener("click", () => {
                 closeGenericModal();
-                currentExplorarSubtab = "orientacion";
-                switchTab("explorar");
+                currentAyudaSubtab = "canales";
+                switchTab("ayuda");
             });
         }
     });
@@ -1102,16 +2177,14 @@ document.addEventListener("DOMContentLoaded", () => {
         openGenericModal(
             `${type === "emergency" ? "Emergencia" : "Orientación"} · ${label}`,
             `
-            <p style="font-size:13.5px;color:#5A526E;">
-                Se abrirá el marcador de tu celular con el número listo. Tú decides si realizas la llamada.
-            </p>
-            <div style="text-align:center;padding:12px;background:#F6F1FC;border-radius:14px;">
-                <strong style="font-size:26px;color:#532E88;">${esc(number)}</strong>
-                <div style="font-size:12px;color:#5A526E;">${esc(label)}</div>
+            <p style="font-size:13.5px;color:#5C5270;">Se abrirá el marcador de tu teléfono con el número listo. Tú decides si realizas la llamada.</p>
+            <div style="text-align:center;padding:14px;background:#FBF6FF;border-radius:16px;">
+                <strong style="font-size:26px;color:#5A1E8A;">${esc(number)}</strong>
+                <div style="font-size:12.5px;color:#5C5270;">${esc(label)}</div>
             </div>
             <div class="wk-modal-row" style="margin-top:8px;">
-                <button type="button" class="wk-btn wk-btn-outline" id="btnCopyNum">Copiar</button>
-                <a class="wk-btn wk-btn-fucsia" href="tel:${esc(number.replace(/\s+/g, ""))}">Abrir marcador</a>
+                <button type="button" class="wk-btn wk-btn-outline wk-btn-pill" id="btnCopyNum">Copiar</button>
+                <a class="wk-btn wk-btn-fucsia wk-btn-pill" href="tel:${esc(number.replace(/\s+/g, ""))}">${ICO.phone}<span>Llamar</span></a>
             </div>
             `
         );
@@ -1119,6 +2192,95 @@ document.addEventListener("DOMContentLoaded", () => {
             if (navigator.clipboard) navigator.clipboard.writeText(number).catch(() => {});
             showToast(`Número ${number} copiado.`);
             closeGenericModal();
+        });
+    }
+
+    function openTripPlannerModal() {
+        const tripContacts = state.contacts.filter((c) => c.status === "Aceptado" && c.canTrip);
+        openGenericModal(
+            "Planifica y comparte tu viaje",
+            `
+            <form id="modalTripForm" class="wk-form">
+                <div class="wk-field">
+                    <label for="mTripOrigin">Origen</label>
+                    <input id="mTripOrigin" value="Estación Matellini (Chorrillos)" required>
+                </div>
+                <div class="wk-field">
+                    <label for="mTripDest">Destino</label>
+                    <input id="mTripDest" value="Estación Central (Lima)" required>
+                </div>
+                <div class="wk-field">
+                    <label for="mTripEta">Hora estimada de llegada</label>
+                    <input id="mTripEta" type="time" value="08:30" required>
+                </div>
+                <div>
+                    <span class="wk-mini-label">Compartir ubicación con:</span>
+                    ${
+                        tripContacts.length
+                            ? tripContacts
+                                  .map(
+                                      (c) => `
+                                <label class="wk-check-row">
+                                    <input type="checkbox" name="mTripContacts" value="${esc(c.id)}" checked>
+                                    <span>${esc(c.name)} (${esc(c.relation)})</span>
+                                </label>
+                            `
+                                  )
+                                  .join("")
+                            : `<p style="font-size:13px;color:#5C5270;">Agrega y vincula al menos un contacto en Perfil para compartir viajes.</p>`
+                    }
+                </div>
+                <button type="submit" class="wk-btn wk-btn-teal wk-btn-pill wk-btn-block">${ICO.route}<span>Iniciar viaje compartido</span></button>
+            </form>
+            `
+        );
+
+        $("modalTripForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const checked = [...document.querySelectorAll('input[name="mTripContacts"]:checked')].map((i) => i.value);
+            if (!checked.length) {
+                showToast("Selecciona al menos un contacto de confianza aceptado.");
+                return;
+            }
+            const origin = $("mTripOrigin").value.trim();
+            const destination = $("mTripDest").value.trim();
+            const eta = $("mTripEta").value;
+            const names = state.contacts.filter((c) => checked.includes(c.id)).map((c) => c.name);
+
+            const startTrip = () => {
+                state.activeTrip = {
+                    id: `VJ-${Date.now()}`,
+                    ownerName: state.primaryOwner.name,
+                    origin,
+                    destination,
+                    eta,
+                    startedAt: nowTime(),
+                    contactIds: checked,
+                    contactNames: names,
+                    lat: state.lastLocation.lat,
+                    lng: state.lastLocation.lng
+                };
+                state.history.unshift({
+                    id: state.activeTrip.id,
+                    type: "viaje",
+                    title: `Viaje compartido · ${origin} → ${destination}`,
+                    date: nowDateTime(),
+                    status: "En curso",
+                    location: `${origin} → ${destination}`,
+                    notes: `Compartido con: ${names.join(", ")}`
+                });
+                saveState();
+                closeGenericModal();
+                renderInicio();
+                showToast("Viaje compartido iniciado.");
+            };
+
+            if (state.permissions.gps === "unset") {
+                closeGenericModal();
+                requestPermissionModal("gps", startTrip);
+            } else {
+                startTrip();
+            }
         });
     }
 
@@ -1130,39 +2292,40 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderInicioS1(container) {
+        const firstName = state.session.name.split(" ")[0] || "Hola";
         const alert = state.activeAlert;
         const trip = state.activeTrip;
-        const acceptedContacts = state.contacts.filter((c) => c.status === "Aceptado");
-        const alertContacts = acceptedContacts.filter((c) => c.canAlert);
-        const gpsOk = state.permissions.gps === "always" || state.permissions.gps === "when_in_use";
 
-        let html = "";
+        let html = `<div class="wk-home-shell">
+            <div class="wk-home-hero-row">
+                <div>
+                    <div class="wk-greeting-hi">Hola, ${esc(firstName)}</div>
+                    <div class="wk-greeting-title">${state.settings.discreetMode ? "Resumen de hoy." : "Estamos contigo."}</div>
+                    <div class="wk-greeting-sub">¿Qué necesitas hacer hoy?</div>
+                </div>
+                <div class="wk-hero-emblem" aria-hidden="true">${ICO.shield}</div>
+            </div>
+        `;
 
         if (state.settings.practiceMode) {
-            html += `
-                <div class="wk-info-note" style="background:#FEF3DC;color:#9A5B06;font-weight:600;">
-                    Modo práctica activo: al probar el botón no se avisará a ningún contacto.
-                </div>
-            `;
+            html += `<div class="wk-info-note" style="background:#FEF3DC;color:#9A5B06;">${ICO.info}<span><strong>Modo práctica activo:</strong> al pulsar el botón solo ensayarás sin avisar a tus contactos.</span></div>`;
         }
 
         if (!alert) {
             html += `
-                <div class="wk-card wk-sos-stage">
-                    <span class="wk-badge ${gpsOk ? "wk-badge-teal" : "wk-badge-amber"}">
-                        ${gpsOk ? "● Ubicación lista" : "Ubicación desactivada"}
+                <button type="button" class="wk-pill-sos" id="btnAppSosTrigger">
+                    ${ICO.heart}
+                    <span>${state.settings.discreetMode ? "Guardar nota rápida" : "Pedir ayuda"}</span>
+                </button>
+
+                <label class="wk-discreet-pill" for="wkHomeDiscreetToggle">
+                    ${ICO.eyeOff}
+                    <span>Modo discreto</span>
+                    <span class="wk-toggle">
+                        <input type="checkbox" id="wkHomeDiscreetToggle" ${state.settings.discreetMode ? "checked" : ""}>
+                        <span class="wk-toggle-track"></span>
                     </span>
-                    <button type="button" class="wk-sos-circle" id="btnAppSosTrigger">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                        <strong>${state.settings.discreetMode ? "Guardar nota" : "Pedir ayuda"}</strong>
-                        <small>1 toque · en silencio</small>
-                    </button>
-                    <p>
-                        ${state.settings.discreetMode
-                            ? "Modo discreto activo. Toca una vez para enviar aviso."
-                            : `Avisará en silencio a ${alertContacts.length} persona(s) de confianza.`}
-                    </p>
-                </div>
+                </label>
             `;
         } else {
             const msgsHtml = alert.messages
@@ -1179,17 +2342,17 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card wk-card-alert">
                     <div class="wk-card-head">
-                        <span class="wk-badge wk-badge-pink">● ${esc(alert.id)}</span>
-                        <span class="wk-badge ${alert.status === "en_cola" ? "wk-badge-amber" : "wk-badge-teal"}">
-                            ${alert.status === "en_cola" ? "En cola" : alert.seenByContact ? "Leída" : "Enviada"}
+                        <span class="wk-badge wk-badge-pink">${esc(alert.id)}</span>
+                        <span class="wk-badge ${alert.status === "en_cola" ? "wk-badge-amber" : "wk-badge-green"}">
+                            ${alert.status === "en_cola" ? "En cola" : alert.seenByContact ? "Respondida" : "Enviada"}
                         </span>
                     </div>
-                    <h4>${state.settings.discreetMode ? "Nota en curso" : "Alerta silenciosa activa"}</h4>
+                    <h4>${ICO.shieldAlert}<span>${state.settings.discreetMode ? "Registro en curso" : "Alerta silenciosa activa"}</span></h4>
                     <p>
                         <strong>Estado:</strong> ${esc(alert.statusLabel)}<br>
                         <strong>Ubicación:</strong> ${esc(alert.locationName)} · ${esc(alert.shortTime)}
                     </p>
-                    ${alert.status === "en_cola" ? `<button type="button" class="wk-btn wk-btn-teal wk-btn-sm" id="btnReconnectNow">Reconectar y enviar</button>` : ""}
+                    ${alert.status === "en_cola" ? `<button type="button" class="wk-btn wk-btn-teal wk-btn-sm" id="btnReconnectNow">Reconectar y enviar ahora</button>` : ""}
 
                     <div class="wk-msg-feed" id="s1MsgFeed">${msgsHtml}</div>
 
@@ -1200,102 +2363,75 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
 
                     <form class="wk-inline-form" id="s1MsgForm">
-                        <label class="sr-only" for="s1MsgInput">Mensaje discreto</label>
-                        <input id="s1MsgInput" type="text" maxlength="180" placeholder="Escribe un mensaje rápido…" required>
-                        <button type="submit" class="wk-btn wk-btn-primary wk-btn-sm">Enviar</button>
+                        <label class="sr-only" for="s1MsgInput">Mensaje rápido</label>
+                        <input id="s1MsgInput" type="text" maxlength="180" placeholder="Escribe un aviso discreto…" required>
+                        <button type="submit" class="wk-btn wk-btn-primary wk-btn-sm">${ICO.send}<span>Enviar</span></button>
                     </form>
 
-                    <button type="button" class="wk-btn wk-btn-outline wk-btn-block" id="btnCancelAlertPin">
-                        Finalizar alerta (código 1234)
+                    <button type="button" class="wk-btn wk-btn-outline wk-btn-pill wk-btn-block" id="btnCancelAlertPin">
+                        ${ICO.lock}<span>Finalizar alerta con código</span>
                     </button>
                 </div>
             `;
         }
 
-        /* Tarjeta compacta de viaje compartido (menos sobrecarga visual) */
-        if (!trip) {
-            const tripContacts = acceptedContacts.filter((c) => c.canTrip);
-            html += `
-                <div class="wk-card">
-                    <div class="wk-card-head">
-                        <h4>Compartir mi viaje</h4>
-                        <span class="wk-badge wk-badge-purple">Voluntario</span>
-                    </div>
-                    <p>Comparte tu trayecto solo mientras viajas y avisa con un toque al llegar.</p>
-                    <button type="button" class="wk-btn wk-btn-teal wk-btn-block" id="btnOpenTripSetup">
-                        Iniciar viaje compartido
-                    </button>
-                    <form id="s1TripForm" class="wk-form" hidden>
-                        <div class="wk-field">
-                            <label for="tripOrigin">Origen</label>
-                            <input id="tripOrigin" type="text" value="Estación Matellini (Chorrillos)" required>
-                        </div>
-                        <div class="wk-field">
-                            <label for="tripDest">Destino</label>
-                            <input id="tripDest" type="text" value="Estación Central (Lima)" required>
-                        </div>
-                        <div class="wk-field">
-                            <label for="tripEta">Hora estimada de llegada</label>
-                            <input id="tripEta" type="time" value="08:30" required>
-                        </div>
-                        <div>
-                            <span class="wk-mini-label">¿Quién puede verlo?</span>
-                            ${
-                                tripContacts.length
-                                    ? tripContacts
-                                          .map(
-                                              (c) => `
-                                        <label class="wk-check-row">
-                                            <input type="checkbox" name="tripContacts" value="${esc(c.id)}" checked>
-                                            <span>${esc(c.name)} (${esc(c.relation)})</span>
-                                        </label>
-                                    `
-                                          )
-                                          .join("")
-                                    : `<p>Activa este permiso a un contacto en Perfil.</p>`
-                            }
-                        </div>
-                        <button type="submit" class="wk-btn wk-btn-teal wk-btn-block">Confirmar y compartir viaje</button>
-                    </form>
-                </div>
-            `;
-        } else {
+        if (trip) {
             html += `
                 <div class="wk-card wk-card-trip">
                     <div class="wk-card-head">
-                        <h4>Viaje compartido activo</h4>
-                        <span class="wk-badge wk-badge-teal">● En curso</span>
+                        <h4>${ICO.route}<span>Viaje compartido activo</span></h4>
+                        <span class="wk-badge wk-badge-green">En curso</span>
                     </div>
-                    <p>
-                        <strong>Ruta:</strong> ${esc(trip.origin)} → ${esc(trip.destination)}<br>
-                        <strong>Llegada estimada:</strong> ${esc(trip.eta)} · <strong>Con:</strong> ${esc(trip.contactNames.join(", "))}
-                    </p>
-                    <button type="button" class="wk-btn wk-btn-teal wk-btn-block" id="btnFinishTripSafe">
-                        ✓ Llegué a salvo (dejar de compartir)
+                    <p><strong>${esc(trip.origin)} → ${esc(trip.destination)}</strong> · Est. ${esc(trip.eta)} · Con: ${esc(trip.contactNames.join(", "))}</p>
+                    <button type="button" class="wk-btn wk-btn-green wk-btn-pill wk-btn-block" id="btnFinishTripSafe">
+                        ${ICO.check}<span>Llegué a salvo (dejar de compartir)</span>
                     </button>
                 </div>
             `;
         }
 
         html += `
+            <div class="wk-home-grid">
+                <button type="button" class="wk-home-tile" id="tileMap">
+                    <span class="wk-tile-ico pink">${ICO.pin}</span>
+                    <span class="wk-tile-label">Mapa de riesgo</span>
+                    <span class="wk-tile-chev">${ICO.chevron}</span>
+                </button>
+
+                <button type="button" class="wk-home-tile" id="tileContacts">
+                    <span class="wk-tile-ico purple">${ICO.users}</span>
+                    <span class="wk-tile-label">Contactos de confianza</span>
+                    <span class="wk-tile-chev">${ICO.chevron}</span>
+                </button>
+
+                <button type="button" class="wk-home-tile" id="tileTrip">
+                    <span class="wk-tile-ico pink">${ICO.route}</span>
+                    <span class="wk-tile-label">Planifica tu viaje</span>
+                    <span class="wk-tile-chev">${ICO.chevron}</span>
+                </button>
+
+                <button type="button" class="wk-home-tile" id="tileResources">
+                    <span class="wk-tile-ico purple">${ICO.book}</span>
+                    <span class="wk-tile-label">Ayuda y videos</span>
+                    <span class="wk-tile-chev">${ICO.chevron}</span>
+                </button>
+            </div>
+
             <div class="wk-card">
-                <h4>Líneas oficiales de apoyo</h4>
+                <h4>${ICO.phone}<span>Líneas oficiales de apoyo</span></h4>
                 <div class="wk-emg-grid">
                     <button type="button" class="wk-emg-btn is-emergency" data-call-label="Policía Nacional" data-call-num="105" data-call-type="emergency">
-                        <strong>105</strong>
-                        <small>Policía</small>
+                        <strong>105</strong><small>Policía</small>
                     </button>
                     <button type="button" class="wk-emg-btn is-orient" data-call-label="Línea 100 · MIMP" data-call-num="100" data-call-type="orient">
-                        <strong>100</strong>
-                        <small>Orientación</small>
+                        <strong>100</strong><small>Orientación</small>
                     </button>
                     <button type="button" class="wk-emg-btn is-orient" data-call-label="ATU Lima" data-call-num="01 203 9000" data-call-type="orient">
-                        <strong>ATU</strong>
-                        <small>Transporte</small>
+                        <strong>ATU</strong><small>Transporte</small>
                     </button>
                 </div>
             </div>
-        `;
+        </div>`;
 
         container.innerHTML = html;
 
@@ -1307,11 +2443,22 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        $("btnOpenTripSetup")?.addEventListener("click", (e) => {
-            const form = $("s1TripForm");
-            if (!form) return;
-            form.hidden = false;
-            e.currentTarget.hidden = true;
+        $("wkHomeDiscreetToggle")?.addEventListener("change", (e) => {
+            state.settings.discreetMode = e.target.checked;
+            saveState();
+            renderInicio();
+            showToast(e.target.checked ? "Modo discreto activado." : "Modo discreto desactivado.");
+        });
+
+        $("tileMap")?.addEventListener("click", () => {
+            currentExplorarSubtab = "mapa";
+            switchTab("explorar");
+        });
+        $("tileContacts")?.addEventListener("click", () => switchTab("perfil"));
+        $("tileTrip")?.addEventListener("click", openTripPlannerModal);
+        $("tileResources")?.addEventListener("click", () => {
+            currentAyudaSubtab = "videos";
+            switchTab("ayuda");
         });
 
         $("btnReconnectNow")?.addEventListener("click", () => {
@@ -1344,55 +2491,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         $("btnCancelAlertPin")?.addEventListener("click", openPinModal);
 
-        $("s1TripForm")?.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const checked = [...container.querySelectorAll('input[name="tripContacts"]:checked')].map(
-                (i) => i.value
-            );
-            if (!checked.length) {
-                showToast("Elige al menos una persona de confianza.");
-                return;
-            }
-            const startTrip = () => {
-                const origin = $("tripOrigin").value.trim();
-                const destination = $("tripDest").value.trim();
-                const eta = $("tripEta").value;
-                const names = state.contacts
-                    .filter((c) => checked.includes(c.id))
-                    .map((c) => c.name);
-                state.activeTrip = {
-                    id: `VJ-${Date.now()}`,
-                    origin,
-                    destination,
-                    eta,
-                    startedAt: nowTime(),
-                    contactIds: checked,
-                    contactNames: names,
-                    lat: state.lastLocation.lat,
-                    lng: state.lastLocation.lng
-                };
-                state.history.unshift({
-                    id: state.activeTrip.id,
-                    type: "viaje",
-                    title: `Viaje compartido · ${origin} → ${destination}`,
-                    date: nowDateTime(),
-                    status: "En curso",
-                    location: `${origin} → ${destination}`,
-                    notes: `Compartido con: ${names.join(", ")}`,
-                    evidence: []
-                });
-                saveState();
-                renderInicio();
-                showToast("Viaje compartido iniciado.");
-            };
-
-            if (state.permissions.gps === "unset") {
-                requestPermissionModal("gps", startTrip);
-            } else {
-                startTrip();
-            }
-        });
-
         $("btnFinishTripSafe")?.addEventListener("click", () => {
             if (!state.activeTrip) return;
             const hist = state.history.find((h) => h.id === state.activeTrip.id);
@@ -1413,34 +2511,41 @@ document.addEventListener("DOMContentLoaded", () => {
         if (feed) feed.scrollTop = feed.scrollHeight;
     }
 
-    /* Inicio reforzado para Contacto de confianza (resuelve hallazgos de encuesta) */
     function renderInicioS2(container) {
-        const myContactEntry = state.contacts.find(
-            (c) =>
-                c.email?.toLowerCase() === state.session.email.toLowerCase() ||
-                c.phone === state.session.phone
-        );
-        const linked = Boolean(myContactEntry);
+        const myContact = getCurrentContactEntry();
+        const linked = Boolean(myContact && myContact.status === "Aceptado");
+        const ownerName = state.primaryOwner?.name || "tu persona de confianza";
+        const firstName = state.session.name.split(" ")[0] || "Hola";
+
         const canSeeAlert =
             linked &&
-            myContactEntry.canAlert &&
+            myContact.canAlert &&
             state.activeAlert &&
             state.activeAlert.status !== "en_cola";
         const canSeeTrip =
             linked &&
-            myContactEntry.canTrip &&
+            myContact.canTrip &&
             state.activeTrip &&
-            state.activeTrip.contactIds.includes(myContactEntry.id);
+            state.activeTrip.contactIds.includes(myContact.id);
 
-        let html = "";
+        let html = `<div class="wk-home-shell">
+            <div class="wk-home-hero-row">
+                <div>
+                    <div class="wk-greeting-hi">Hola, ${esc(firstName)}</div>
+                    <div class="wk-greeting-title">Modo invitado</div>
+                    <div class="wk-greeting-sub">Acompañamiento vinculado con <strong>${esc(ownerName)}</strong></div>
+                </div>
+                <div class="wk-hero-emblem" aria-hidden="true">${ICO.users}</div>
+            </div>
+        `;
 
         if (!linked) {
             html += `
                 <div class="wk-card">
-                    <h4>Sin vinculaciones activas</h4>
-                    <p>Finalizaste tu vinculación. Ya no recibes alertas ni ubicaciones compartidas.</p>
-                    <button type="button" class="wk-btn wk-btn-teal wk-btn-block" id="btnRelinkDemo">
-                        Volver a vincularme con Marilyn (demo)
+                    <h4>${ICO.info}<span>Sin vinculación activa</span></h4>
+                    <p>Tu vinculación con ${esc(ownerName)} fue finalizada. Ya no recibes alertas ni ubicaciones.</p>
+                    <button type="button" class="wk-btn wk-btn-teal wk-btn-pill wk-btn-block" id="btnRelinkDemo">
+                        ${ICO.link}<span>Volver a vincularme con ${esc(ownerName)}</span>
                     </button>
                 </div>
             `;
@@ -1460,23 +2565,21 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card wk-card-alert">
                     <div class="wk-card-head">
-                        <span class="wk-badge wk-badge-pink">⚠ ALERTA RECIBIDA</span>
+                        <span class="wk-badge wk-badge-pink">Alerta recibida</span>
                         <span class="wk-badge wk-badge-purple">${esc(alert.id)}</span>
                     </div>
-                    <h4>Marilyn Verona pidió apoyo</h4>
+                    <h4>${ICO.shieldAlert}<span>${esc(ownerName)} pidió apoyo</span></h4>
                     <p>
                         <strong>Hora:</strong> ${esc(alert.startedAt)}<br>
                         <strong>Ubicación autorizada:</strong> ${
-                            alert.gpsAuthorized
-                                ? esc(alert.locationName)
-                                : "Ubicación no compartida en esta alerta."
+                            alert.gpsAuthorized ? esc(alert.locationName) : "Ubicación no compartida."
                         }
                     </p>
-                    <button type="button" class="wk-btn wk-btn-fucsia wk-btn-block" id="s2SeeMapBtn">
-                        📍 Localizar alerta en el mapa ahora
+                    <button type="button" class="wk-btn wk-btn-fucsia wk-btn-pill wk-btn-block" id="s2SeeMapBtn">
+                        ${ICO.pin}<span>Localizar alerta en el mapa</span>
                     </button>
                     <button type="button" class="wk-btn wk-btn-outline wk-btn-sm" id="s2SeeGuideBtn">
-                        Ver recomendaciones: ¿Cómo ayudar?
+                        ${ICO.book}<span>Ver recomendaciones: ¿Cómo ayudar?</span>
                     </button>
 
                     <div class="wk-msg-feed" id="s2MsgFeed">${msgsHtml}</div>
@@ -1484,13 +2587,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="wk-quick-chips">
                         <button type="button" class="wk-chip-btn" data-s2-msg="Recibí tu alerta, estoy atento. Acércate al personal de estación.">Estoy atento</button>
                         <button type="button" class="wk-chip-btn" data-s2-msg="Te llamo ahora, mantén la calma.">Te llamo ahora</button>
-                        <button type="button" class="wk-chip-btn" data-s2-msg="Voy en camino hacia tu paradero.">Voy en camino</button>
+                        <button type="button" class="wk-chip-btn" data-s2-msg="Voy en camino hacia tu ubicación.">Voy en camino</button>
                     </div>
 
                     <form class="wk-inline-form" id="s2MsgForm">
-                        <label class="sr-only" for="s2MsgInput">Responder a Marilyn</label>
+                        <label class="sr-only" for="s2MsgInput">Responder</label>
                         <input id="s2MsgInput" type="text" maxlength="180" placeholder="Escribe un mensaje de apoyo…" required>
-                        <button type="submit" class="wk-btn wk-btn-teal wk-btn-sm">Responder</button>
+                        <button type="submit" class="wk-btn wk-btn-teal wk-btn-sm">${ICO.send}<span>Responder</span></button>
                     </form>
                 </div>
             `;
@@ -1498,17 +2601,15 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card">
                     <div class="wk-card-head">
-                        <h4>Vinculado con Marilyn Verona</h4>
-                        <span class="wk-badge wk-badge-teal">● Sin alertas</span>
+                        <h4>${ICO.shield}<span>Vinculado con ${esc(ownerName)}</span></h4>
+                        <span class="wk-badge wk-badge-green">${ICO.check}<span>Activo</span></span>
                     </div>
-                    <p>
-                        En este momento no hay alertas activas. Si deseas probar cómo verías una alerta y su ubicación en vivo, pulsa el botón de prueba:
-                    </p>
-                    <button type="button" class="wk-btn wk-btn-fucsia wk-btn-block" id="btnSimReceiveAlert">
-                        🔔 Simular alerta recibida de prueba
+                    <p>No hay alertas activas en este momento. Puedes probar cómo verías una alerta entrante y localizarla en el mapa:</p>
+                    <button type="button" class="wk-btn wk-btn-fucsia wk-btn-pill wk-btn-block" id="btnSimReceiveAlert">
+                        ${ICO.bell}<span>Simular alerta recibida</span>
                     </button>
-                    <button type="button" class="wk-btn wk-btn-outline wk-btn-block" id="s2GoGuideIdle">
-                        📖 Ver recomendaciones para ofrecer apoyo
+                    <button type="button" class="wk-btn wk-btn-outline wk-btn-pill wk-btn-block" id="s2GoGuideIdle">
+                        ${ICO.book}<span>Recomendaciones para ofrecer apoyo</span>
                     </button>
                 </div>
             `;
@@ -1518,14 +2619,12 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card wk-card-trip">
                     <div class="wk-card-head">
-                        <h4>Ubicación de viaje compartido</h4>
-                        <span class="wk-badge wk-badge-teal">● En trayecto</span>
+                        <h4>${ICO.route}<span>Viaje compartido en curso</span></h4>
+                        <span class="wk-badge wk-badge-green">En trayecto</span>
                     </div>
-                    <p>
-                        <strong>Marilyn Verona:</strong> ${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)} (Llegada est. ${esc(state.activeTrip.eta)})
-                    </p>
-                    <button type="button" class="wk-btn wk-btn-teal wk-btn-block" id="s2SeeTripMap">
-                        📍 Localizar viaje en el mapa
+                    <p><strong>${esc(ownerName)}:</strong> ${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)} (Est. ${esc(state.activeTrip.eta)})</p>
+                    <button type="button" class="wk-btn wk-btn-teal wk-btn-pill wk-btn-block" id="s2SeeTripMap">
+                        ${ICO.pin}<span>Localizar viaje en el mapa</span>
                     </button>
                 </div>
             `;
@@ -1535,16 +2634,16 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card">
                     <div class="wk-card-head">
-                        <h4>¿Qué información recibes?</h4>
+                        <h4>${ICO.lock}<span>¿Qué información recibes?</span></h4>
                         <span class="wk-badge wk-badge-purple">Privacidad</span>
                     </div>
                     <p>
                         • <strong>Alertas silenciosas:</strong> hora y ubicación solo mientras la alerta siga activa.<br>
-                        • <strong>Viajes compartidos:</strong> ruta temporal hasta que confirme su llegada.<br>
-                        • <strong>Sin rastreo 24/7:</strong> fuera de esos momentos su ubicación es privada.
+                        • <strong>Viajes compartidos:</strong> trayecto temporal hasta confirmar su llegada.<br>
+                        • <strong>Sin rastreo continuo:</strong> fuera de esos momentos su ubicación es privada.
                     </p>
                     <button type="button" class="wk-btn wk-btn-danger wk-btn-sm" id="s2QuickUnlink">
-                        Finalizar vinculación o dejar de recibir avisos
+                        ${ICO.trash}<span>Finalizar vinculación</span>
                     </button>
                 </div>
             `;
@@ -1552,49 +2651,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
         html += `
             <div class="wk-card">
-                <h4>Líneas oficiales</h4>
+                <h4>${ICO.phone}<span>Líneas oficiales</span></h4>
                 <div class="wk-emg-grid">
                     <button type="button" class="wk-emg-btn is-emergency" data-call-label="Policía Nacional" data-call-num="105" data-call-type="emergency">
-                        <strong>105</strong>
-                        <small>Policía</small>
+                        <strong>105</strong><small>Policía</small>
                     </button>
                     <button type="button" class="wk-emg-btn is-orient" data-call-label="Línea 100 · MIMP" data-call-num="100" data-call-type="orient">
-                        <strong>100</strong>
-                        <small>Orientación</small>
+                        <strong>100</strong><small>Orientación</small>
                     </button>
                     <button type="button" class="wk-emg-btn is-orient" data-call-label="ATU Lima" data-call-num="01 203 9000" data-call-type="orient">
-                        <strong>ATU</strong>
-                        <small>Transporte</small>
+                        <strong>ATU</strong><small>Transporte</small>
                     </button>
                 </div>
             </div>
-        `;
+        </div>`;
 
         container.innerHTML = html;
 
         $("btnSimReceiveAlert")?.addEventListener("click", () => {
             activateSilentAlert(true);
-            showToast("Alerta de demostración recibida. Ya puedes localizarla en el mapa.", true);
+            showToast("Alerta recibida para revisión.", true);
         });
 
         $("btnRelinkDemo")?.addEventListener("click", () => {
-            state.contacts.unshift({
-                id: "c-jurgen",
-                email: state.session.email,
+            const newC = {
+                id: `c-${Date.now()}`,
                 name: state.session.name,
-                relation: "Contacto de confianza",
+                relation: "Contacto invitado",
                 phone: state.session.phone,
+                inviteCode: generateInviteCode(),
                 status: "Aceptado",
                 canAlert: true,
                 canTrip: true
-            });
+            };
+            state.contacts.unshift(newC);
+            state.session.contactId = newC.id;
             saveState();
             renderInicio();
-            showToast("Vinculación activada nuevamente.");
+            showToast("Vinculación reactivada.");
         });
 
-        $("s2QuickUnlink")?.addEventListener("click", () => openUnlinkConfirmModal());
-
+        $("s2QuickUnlink")?.addEventListener("click", openUnlinkConfirmModal);
         $("s2SeeMapBtn")?.addEventListener("click", () => {
             currentExplorarSubtab = "seguimiento";
             switchTab("explorar");
@@ -1604,12 +2701,12 @@ document.addEventListener("DOMContentLoaded", () => {
             switchTab("explorar");
         });
         $("s2SeeGuideBtn")?.addEventListener("click", () => {
-            currentExplorarSubtab = "como-ayudar";
-            switchTab("explorar");
+            currentAyudaSubtab = "canales";
+            switchTab("ayuda");
         });
         $("s2GoGuideIdle")?.addEventListener("click", () => {
-            currentExplorarSubtab = "como-ayudar";
-            switchTab("explorar");
+            currentAyudaSubtab = "canales";
+            switchTab("ayuda");
         });
 
         container.querySelectorAll("[data-s2-msg]").forEach((btn) => {
@@ -1634,25 +2731,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function openUnlinkConfirmModal() {
+        const ownerName = state.primaryOwner?.name || "la usuaria";
         openGenericModal(
             "Finalizar vinculación",
             `
-            <p style="font-size:13.5px;color:#5A526E;">
-                Al finalizar tu vinculación con <strong>Marilyn Verona</strong>, dejarás de recibir sus alertas y su ubicación compartida. Se le notificará este cambio.
-            </p>
+            <p style="font-size:13.5px;color:#5C5270;">Al finalizar tu vinculación con <strong>${esc(ownerName)}</strong>, dejarás de recibir sus alertas y su ubicación compartida.</p>
             <div class="wk-modal-row" style="margin-top:10px;">
-                <button type="button" class="wk-btn wk-btn-outline" id="cancelUnlink">Cancelar</button>
-                <button type="button" class="wk-btn wk-btn-danger" id="confirmUnlink">Sí, desvincular</button>
+                <button type="button" class="wk-btn wk-btn-outline wk-btn-pill" id="cancelUnlink">Cancelar</button>
+                <button type="button" class="wk-btn wk-btn-danger wk-btn-pill" id="confirmUnlink">Desvincular</button>
             </div>
             `
         );
         $("cancelUnlink")?.addEventListener("click", closeGenericModal);
         $("confirmUnlink")?.addEventListener("click", () => {
-            state.contacts = state.contacts.filter(
-                (c) =>
-                    c.email?.toLowerCase() !== state.session.email.toLowerCase() &&
-                    c.phone !== state.session.phone
-            );
+            const myC = getCurrentContactEntry();
+            if (myC) state.contacts = state.contacts.filter((c) => c.id !== myC.id);
             saveState();
             closeGenericModal();
             if (currentTab === "inicio") renderInicio();
@@ -1661,7 +2754,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /*7. PANTALLA EXPLORAR (MAPA DE CALOR + RASTREADOR + REPORTAR + ASISTENTE)*/
+    /* ----------------------------------------------------------------------
+       10. PANTALLA EXPLORAR (MAPA DE CALOR 12 ZONAS + REPORTAR)
+    ---------------------------------------------------------------------- */
     let appMap = null;
     let appMapLayer = null;
 
@@ -1670,7 +2765,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!el || typeof L === "undefined") return;
 
         if (!appMap) {
-            appMap = L.map("wkAppMap", { zoomControl: true }).setView([-12.045, -77.025], 11);
+            appMap = L.map("wkAppMap", { zoomControl: true }).setView([-12.055, -76.995], 11);
             L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
                 attribution: "&copy; OpenStreetMap",
                 maxZoom: 19
@@ -1691,13 +2786,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         renderAppMapMarkers();
-        setTimeout(() => appMap.invalidateSize(), 160);
+        setTimeout(() => appMap.invalidateSize(), 180);
     }
 
     function renderAppZoneRadar(filteredReports) {
         const radar = $("wkAppZoneRadar");
         if (!radar) return;
-        if (state.session.role === "s2") {
+        const showZones = state.session.role === "s1" || currentExplorarSubtab === "mapa-general";
+        if (!showZones) {
             radar.hidden = true;
             return;
         }
@@ -1706,7 +2802,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .map(
                 (r) => `
                 <button type="button" class="wk-radar-chip ${selectedRadarId === r.id ? "is-active" : ""}" data-app-radar="${esc(r.id)}">
-                    <span style="color:${selectedRadarId === r.id ? "#FFFFFF" : r.color}">${esc(r.symbol)}</span>
+                    <span class="wk-radar-dot" style="background:${selectedRadarId === r.id ? "#FFFFFF" : r.color}"></span>
                     <span>${esc(r.shortName || r.zone)}</span>
                 </button>
             `
@@ -1728,69 +2824,53 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderAppMapMarkers() {
         if (!appMap || !appMapLayer || typeof L === "undefined") return;
         appMapLayer.clearLayers();
-
         const detailBox = $("wkAppZoneDetail");
+        const ownerName = state.primaryOwner?.name || "la usuaria";
 
-        /* Vista Contacto de confianza: solo muestra ubicación autorizada */
-        if (state.session.role === "s2") {
+        if (state.session.role === "s2" && currentExplorarSubtab === "seguimiento") {
             renderAppZoneRadar([]);
+            const myC = getCurrentContactEntry();
+            const linked = Boolean(myC && myC.status === "Aceptado");
             const hasAlertGps =
+                linked &&
+                myC.canAlert &&
                 state.activeAlert &&
                 state.activeAlert.status !== "en_cola" &&
                 state.activeAlert.gpsAuthorized &&
                 state.activeAlert.lat;
-            const hasTrip = Boolean(state.activeTrip);
+            const hasTrip =
+                linked && myC.canTrip && state.activeTrip && state.activeTrip.contactIds.includes(myC.id);
 
             if (hasAlertGps) {
                 const pos = [state.activeAlert.lat, state.activeAlert.lng];
-                L.circle(pos, {
-                    radius: 420,
-                    stroke: false,
-                    fillColor: "#FB7185",
-                    fillOpacity: 0.35
-                }).addTo(appMapLayer);
-                L.circleMarker(pos, {
-                    radius: 11,
-                    color: "#BE123C",
-                    fillColor: "#E11D48",
-                    fillOpacity: 0.9
-                })
-                    .bindPopup(`<strong>Alerta de Marilyn</strong><br>${esc(state.activeAlert.locationName)}`)
+                L.circle(pos, { radius: 420, stroke: false, fillColor: "#FB7185", fillOpacity: 0.35 }).addTo(appMapLayer);
+                L.circleMarker(pos, { radius: 11, color: "#BE123C", fillColor: "#E11D48", fillOpacity: 0.9 })
+                    .bindPopup(`<strong>Alerta de ${esc(ownerName)}</strong><br>${esc(state.activeAlert.locationName)}`)
                     .addTo(appMapLayer)
                     .openPopup();
                 appMap.flyTo(pos, 14, { duration: 0.7 });
                 if (detailBox) {
                     detailBox.innerHTML = `
                         <div class="wk-card wk-card-alert">
-                            <h4>Ubicación autorizada por alerta</h4>
+                            <h4>${ICO.pin}<span>Ubicación autorizada por alerta</span></h4>
                             <p>${esc(state.activeAlert.locationName)} · Actualizado: ${esc(state.activeAlert.shortTime)}</p>
-                            <small style="color:#5A526E;">Esta ubicación dejará de mostrarse al finalizar la alerta.</small>
+                            <small style="color:#5C5270;">Dejará de mostrarse al finalizar la alerta.</small>
                         </div>
                     `;
                 }
             } else if (hasTrip) {
                 const pos = [state.activeTrip.lat, state.activeTrip.lng];
-                L.circle(pos, {
-                    radius: 360,
-                    stroke: false,
-                    fillColor: "#5EEAD4",
-                    fillOpacity: 0.35
-                }).addTo(appMapLayer);
-                L.circleMarker(pos, {
-                    radius: 10,
-                    color: "#0E7C73",
-                    fillColor: "#0E7C73",
-                    fillOpacity: 0.9
-                })
-                    .bindPopup(`<strong>Viaje de Marilyn</strong><br>${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)}`)
+                L.circle(pos, { radius: 360, stroke: false, fillColor: "#5EEAD4", fillOpacity: 0.35 }).addTo(appMapLayer);
+                L.circleMarker(pos, { radius: 10, color: "#0E7C73", fillColor: "#0E7C73", fillOpacity: 0.9 })
+                    .bindPopup(`<strong>Viaje de ${esc(ownerName)}</strong><br>${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)}`)
                     .addTo(appMapLayer)
                     .openPopup();
                 appMap.flyTo(pos, 13, { duration: 0.7 });
                 if (detailBox) {
                     detailBox.innerHTML = `
                         <div class="wk-card wk-card-trip">
-                            <h4>Viaje compartido en curso</h4>
-                            <p>${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)} (Llegada est. ${esc(state.activeTrip.eta)})</p>
+                            <h4>${ICO.route}<span>Viaje compartido en curso</span></h4>
+                            <p>${esc(state.activeTrip.origin)} → ${esc(state.activeTrip.destination)} (Est. ${esc(state.activeTrip.eta)})</p>
                         </div>
                     `;
                 }
@@ -1799,8 +2879,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (detailBox) {
                     detailBox.innerHTML = `
                         <div class="wk-card">
-                            <h4>Ubicación privada por el momento</h4>
-                            <p>Marilyn no tiene una alerta ni un viaje compartido activo ahora. Puedes simular una alerta desde Inicio para probar el rastreo.</p>
+                            <h4>${ICO.lock}<span>Ubicación privada por el momento</span></h4>
+                            <p>${esc(ownerName)} no tiene una alerta ni un viaje compartido activo contigo ahora.</p>
                         </div>
                     `;
                 }
@@ -1808,7 +2888,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        /* Vista Pasajera: mapa de calor con halos térmicos */
         const filtered = state.reports.filter((r) => {
             const okT = appMapFilterTransport === "todos" || r.transport === appMapFilterTransport;
             const okS = appMapFilterSlot === "todos" || r.slot === appMapFilterSlot;
@@ -1819,14 +2898,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         filtered.forEach((rep) => {
             const esSinDatos = rep.level === "sindatos";
-            const baseR = rep.level === "alto" ? 1050 : rep.level === "medio" ? 880 : 720;
+            const baseR = rep.level === "alto" ? 1050 : rep.level === "medio" ? 880 : 760;
 
             if (!esSinDatos) {
                 L.circle([rep.lat, rep.lng], {
                     radius: baseR,
                     stroke: false,
                     fillColor: rep.colorHalo || rep.color,
-                    fillOpacity: 0.28,
+                    fillOpacity: 0.27,
                     interactive: false
                 }).addTo(appMapLayer);
 
@@ -1840,15 +2919,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const core = L.circle([rep.lat, rep.lng], {
-                radius: esSinDatos ? 520 : baseR * 0.35,
+                radius: esSinDatos ? 520 : baseR * 0.34,
                 color: rep.color,
                 fillColor: rep.color,
-                fillOpacity: esSinDatos ? 0.2 : 0.65,
+                fillOpacity: esSinDatos ? 0.22 : 0.65,
                 weight: 2,
                 dashArray: esSinDatos ? "5 5" : null
             });
 
-            core.bindTooltip(`${rep.symbol} ${rep.levelLabel}`, {
+            core.bindTooltip(`${rep.shortName || rep.levelLabel}`, {
                 permanent: true,
                 direction: "top",
                 offset: [0, -6],
@@ -1864,9 +2943,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (state.lastLocation && state.lastLocation.lat) {
-            L.marker([state.lastLocation.lat, state.lastLocation.lng], {
-                alt: state.lastLocation.name
-            })
+            L.marker([state.lastLocation.lat, state.lastLocation.lng], { alt: state.lastLocation.name })
                 .bindPopup(`<strong>Tu punto actual</strong><br>${esc(state.lastLocation.name)}`)
                 .addTo(appMapLayer);
         }
@@ -1893,20 +2970,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="wk-card-head">
                     <h4>${esc(rep.zone)}</h4>
                     <span class="wk-badge" style="background:${rep.color}20;color:${rep.color};">
-                        ${esc(rep.symbol)} ${esc(rep.levelLabel)}
+                        ${esc(rep.levelLabel)}
                     </span>
                 </div>
                 <p>
-                    <strong>Reportes:</strong> ${esc(rep.incidentType)}<br>
+                    <strong>Situación:</strong> ${esc(rep.incidentType)}<br>
                     <strong>Detalle:</strong> ${esc(rep.description)}<br>
                     <strong>Punto de auxilio:</strong> ${esc(rep.helpPoint)}
                 </p>
-                <small style="color:#5A526E;">
-                    Registro colaborativo (${esc(rep.date)}) · ${rep.confirmations} confirmación(es) · Anónimo.
-                </small>
+                <small style="color:#5C5270;">Registro colaborativo (${esc(rep.date)}) · ${rep.confirmations} confirmación(es) · Anónimo.</small>
                 <div class="wk-modal-row">
                     <button type="button" class="wk-btn wk-btn-outline wk-btn-sm" id="btnConfirmRep" ${alreadyConfirmed || isOwn ? "disabled" : ""}>
-                        ${isOwn ? "Tu reporte" : alreadyConfirmed ? "✓ Confirmado" : "Confirmar"}
+                        ${isOwn ? "Tu reporte" : alreadyConfirmed ? "Confirmado" : "Confirmar"}
                     </button>
                     <button type="button" class="wk-btn wk-btn-ghost wk-btn-sm" id="btnFlagRep">
                         ${rep.flagged ? "En revisión" : "Reportar error"}
@@ -1921,14 +2996,14 @@ document.addEventListener("DOMContentLoaded", () => {
             rep.confirmedBy.push(state.session.email);
             saveState();
             renderZoneDetailCard(rep);
-            showToast("Confirmación añadida de forma anónima.");
+            showToast("Confirmación registrada de forma anónima.");
         });
 
         $("btnFlagRep")?.addEventListener("click", () => {
             rep.flagged = true;
             saveState();
             renderZoneDetailCard(rep);
-            showToast("Enviado a revisión para mantener el mapa limpio.");
+            showToast("Reporte enviado a revisión.");
         });
     }
 
@@ -1952,22 +3027,18 @@ document.addEventListener("DOMContentLoaded", () => {
                     showToast("Mapa centrado en tu ubicación.");
                 },
                 () => {
-                    state.lastLocation = {
-                        name: "Estación Central · Lima",
-                        lat: -12.0567,
-                        lng: -77.0365
-                    };
+                    state.lastLocation = { name: "Estación Central · Lima", lat: -12.0567, lng: -77.0365 };
                     saveState();
                     appMap?.flyTo([-12.0567, -77.0365], 14, { duration: 0.8 });
                     renderAppMapMarkers();
-                    showToast("Ubicación centrada en Estación Central.");
+                    showToast("Mapa centrado en Estación Central.");
                 }
             );
         };
 
-        if (state.permissions.gps !== "always" && state.permissions.gps !== "when_in_use") {
+        if (!isPermGranted(state.permissions.gps)) {
             requestPermissionModal("gps", (val) => {
-                if (val === "always" || val === "when_in_use") doLocate();
+                if (isPermGranted(val)) doLocate();
             });
         } else {
             doLocate();
@@ -1984,27 +3055,21 @@ document.addEventListener("DOMContentLoaded", () => {
         const tabs =
             state.session.role === "s1"
                 ? [
-                      { id: "mapa", label: "Mapa calor" },
-                      { id: "reportar", label: "Reportar" },
-                      { id: "asistente", label: "Asistente" },
-                      { id: "orientacion", label: "Guía" }
+                      { id: "mapa", label: "Mapa de calor", ico: ICO.flame },
+                      { id: "reportar", label: "Reportar zona", ico: ICO.flag }
                   ]
                 : [
-                      { id: "seguimiento", label: "Ubicación" },
-                      { id: "como-ayudar", label: "Cómo ayudar" },
-                      { id: "asistente", label: "Asistente" },
-                      { id: "orientacion", label: "Canales" }
+                      { id: "seguimiento", label: "Ubicación en vivo", ico: ICO.pin },
+                      { id: "mapa-general", label: "Mapa de Lima", ico: ICO.flame }
                   ];
 
-        if (!tabs.some((t) => t.id === currentExplorarSubtab)) {
-            currentExplorarSubtab = tabs[0].id;
-        }
+        if (!tabs.some((t) => t.id === currentExplorarSubtab)) currentExplorarSubtab = tabs[0].id;
 
         tabsEl.innerHTML = tabs
             .map(
                 (t) => `
                 <button type="button" class="wk-subtab ${t.id === currentExplorarSubtab ? "is-active" : ""}" data-subtab="${t.id}">
-                    ${esc(t.label)}
+                    ${t.ico}<span>${esc(t.label)}</span>
                 </button>
             `
             )
@@ -2017,14 +3082,18 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        const isMapSubtab = currentExplorarSubtab === "mapa" || currentExplorarSubtab === "seguimiento";
-        mapPanel.hidden = !isMapSubtab;
-        subContent.hidden = isMapSubtab;
+        const isMap =
+            currentExplorarSubtab === "mapa" ||
+            currentExplorarSubtab === "seguimiento" ||
+            currentExplorarSubtab === "mapa-general";
+        mapPanel.hidden = !isMap;
+        subContent.hidden = isMap;
 
-        if (isMapSubtab) {
+        if (isMap) {
             if (filtersEl) {
-                if (state.session.role === "s1") {
-                    filtersEl.hidden = false;
+                const showFilters = state.session.role === "s1" || currentExplorarSubtab === "mapa-general";
+                filtersEl.hidden = !showFilters;
+                if (showFilters) {
                     filtersEl.innerHTML = `
                         <select id="appFilterTrans" aria-label="Filtrar por transporte">
                             <option value="todos" ${appMapFilterTransport === "todos" ? "selected" : ""}>Todo transporte</option>
@@ -2047,25 +3116,17 @@ document.addEventListener("DOMContentLoaded", () => {
                         appMapFilterSlot = e.target.value;
                         renderAppMapMarkers();
                     });
-                } else {
-                    filtersEl.hidden = true;
                 }
             }
             initAppMap();
             return;
         }
 
-        if (currentExplorarSubtab === "asistente") {
-            subContent.innerHTML = `<div class="wk-card"><h4>Asistente de apoyo</h4>${renderChatbotHtml("tabBot")}</div>`;
-            bindChatbotEvents(subContent, "tabBot", renderExplorar);
-            return;
-        }
-
-        if (currentExplorarSubtab === "reportar") {
-            subContent.innerHTML = `
+        subContent.innerHTML = `
+            <div class="wk-home-shell">
                 <div class="wk-card">
-                    <h4>Reportar incidente en el mapa</h4>
-                    <p>Tu aviso ayuda a otras pasajeras. Puedes enviarlo de forma anónima.</p>
+                    <h4>${ICO.flag}<span>Reportar incidente en el mapa</span></h4>
+                    <p>Tu reporte ayuda a otras pasajeras a planificar sus trayectos. Puedes enviarlo de forma anónima.</p>
                     <form id="wkReportForm" class="wk-form" novalidate>
                         <div class="wk-field">
                             <label for="repType">¿Qué ocurrió? *</label>
@@ -2091,268 +3152,448 @@ document.addEventListener("DOMContentLoaded", () => {
                         </div>
                         <div class="wk-field">
                             <label for="repDesc">Detalles (opcional)</label>
-                            <textarea id="repDesc" placeholder="Ej. Ocurrió al subir en hora punta."></textarea>
+                            <textarea id="repDesc" placeholder="Ej. Ocurrió al abordar en hora punta."></textarea>
                         </div>
                         <label class="wk-check-row">
                             <input type="checkbox" id="repAnon" checked>
                             <span>Publicar de forma anónima (sin mostrar mi nombre).</span>
                         </label>
                         <div id="repErr" class="wk-form-error" hidden></div>
-                        <button type="submit" class="wk-btn wk-btn-primary wk-btn-block">Enviar reporte</button>
+                        <button type="submit" class="wk-btn wk-btn-primary wk-btn-pill wk-btn-block">Enviar reporte</button>
                     </form>
                 </div>
-            `;
+            </div>
+        `;
 
-            $("wkReportForm")?.addEventListener("submit", (e) => {
-                e.preventDefault();
-                const type = $("repType").value;
-                const zone = $("repZone").value.trim();
-                const transport = $("repTrans").value;
-                const desc = $("repDesc").value.trim() || "Incidente reportado por pasajera.";
-                const anon = $("repAnon").checked;
-                const err = $("repErr");
+        $("wkReportForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const type = $("repType").value;
+            const zone = $("repZone").value.trim();
+            const transport = $("repTrans").value;
+            const desc = $("repDesc").value.trim() || "Incidente reportado por pasajera.";
+            const anon = $("repAnon").checked;
+            const err = $("repErr");
 
-                if (!type || !zone) {
-                    err.textContent = "Indica qué ocurrió y la estación o paradero.";
-                    err.hidden = false;
-                    return;
-                }
+            if (!type || !zone) {
+                err.textContent = "Indica qué ocurrió y la estación o paradero.";
+                err.hidden = false;
+                return;
+            }
 
-                const repId = `REP-${Date.now().toString().slice(-4)}`;
-                const newRep = {
-                    id: repId,
-                    shortName: zone.slice(0, 14),
-                    zone,
-                    transport,
-                    slot: "manana",
-                    level: "alto",
-                    levelLabel: "Calor alto",
-                    symbol: "▲",
-                    colorHalo: "#FB7185",
-                    colorMedio: "#F43F5E",
-                    color: "#BE123C",
-                    lat: state.lastLocation.lat + (Math.random() - 0.5) * 0.012,
-                    lng: state.lastLocation.lng + (Math.random() - 0.5) * 0.012,
-                    incidentType: type,
-                    description: desc,
-                    anonymous: anon,
-                    authorEmail: state.session.email,
-                    date: nowDateTime(),
-                    confirmations: 0,
-                    confirmedBy: [],
-                    flagged: false,
-                    helpPoint: "Personal de estación o Comisaría cercana"
-                };
-
-                state.reports.unshift(newRep);
-                selectedRadarId = repId;
-                state.history.unshift({
-                    id: repId,
-                    type: "reporte",
-                    title: `Reporte ${anon ? "(Anónimo)" : ""} · ${zone}`,
-                    date: nowDateTime(),
-                    status: "Recibido",
-                    location: zone,
-                    notes: `${type}. ${desc}`,
-                    evidence: []
-                });
-
-                saveState();
-                showToast("Reporte registrado y visible en el mapa de calor.");
-                currentExplorarSubtab = "mapa";
-                renderExplorar();
+            const repId = `REP-${Date.now().toString().slice(-4)}`;
+            state.reports.unshift({
+                id: repId,
+                shortName: zone.slice(0, 15),
+                zone,
+                transport,
+                slot: "manana",
+                level: "alto",
+                levelLabel: "Calor alto",
+                colorHalo: "#FB7185",
+                colorMedio: "#F43F5E",
+                color: "#BE123C",
+                lat: state.lastLocation.lat + (Math.random() - 0.5) * 0.012,
+                lng: state.lastLocation.lng + (Math.random() - 0.5) * 0.012,
+                incidentType: type,
+                description: desc,
+                anonymous: anon,
+                authorEmail: state.session.email,
+                date: nowDateTime(),
+                confirmations: 0,
+                confirmedBy: [],
+                flagged: false,
+                helpPoint: "Personal de estación o Comisaría cercana"
             });
-            return;
-        }
+            selectedRadarId = repId;
+            state.history.unshift({
+                id: repId,
+                type: "reporte",
+                title: `Reporte ${anon ? "(Anónimo)" : ""} · ${zone}`,
+                date: nowDateTime(),
+                status: "Recibido",
+                location: zone,
+                notes: `${type}. ${desc}`
+            });
+            saveState();
+            showToast("Reporte registrado y visible en el mapa de calor.");
+            currentExplorarSubtab = "mapa";
+            renderExplorar();
+        });
+    }
 
-        if (currentExplorarSubtab === "como-ayudar") {
-            subContent.innerHTML = `
-                <div class="wk-card">
-                    <h4>Recomendaciones para ofrecer apoyo</h4>
-                    <p>Si recibes una alerta de tu familiar o amiga, sigue estos pasos claros:</p>
-                    <ol style="padding-left:18px;font-size:13.5px;color:#5A526E;display:flex;flex-direction:column;gap:8px;">
-                        <li><strong>Confirma con tranquilidad:</strong> envíale un mensaje rápido desde Inicio sin exigirle hablar en voz alta si el bus está lleno.</li>
-                        <li><strong>Oriéntala a un lugar seguro:</strong> sugiérele bajar en una estación con personal ATU, policía o más personas.</li>
-                        <li><strong>Respeta lo que necesite:</strong> pregúntale si prefiere que la llames, te acerques a su paradero o contactes al 105.</li>
-                        <li><strong>Escúchala después:</strong> acompáñala sin culparla y revisen juntas los canales oficiales si desea denunciar.</li>
-                    </ol>
-                </div>
-            `;
-            return;
-        }
+    /* ----------------------------------------------------------------------
+       11. PANTALLA AYUDA (VIDEOS, TABLA DE CANALES, ASISTENTE, FAQ, EQUIPO)
+    ---------------------------------------------------------------------- */
+    function renderAyuda() {
+        const container = $("wkViewAyuda");
+        if (!container) return;
 
-        /* Orientación y guía */
-        const tips = [
-            { id: "tip-1", title: "Antes de salir", text: "Revisa el mapa de calor según tu horario y elige tus contactos de confianza." },
-            { id: "tip-2", title: "Durante el viaje", text: "Ten el botón «Pedir ayuda» listo en Inicio y prioriza viajar cerca de puertas o zonas visibles." },
-            { id: "tip-3", title: "En la estación", text: "Ubica al personal orientador de la ATU o efectivos policiales en el ingreso." }
+        const tabs = [
+            { id: "videos", label: "Videos", ico: ICO.play },
+            { id: "canales", label: "Guía y canales", ico: ICO.book },
+            { id: "asistente", label: "Asistente", ico: ICO.robot },
+            { id: "faq", label: "Preguntas", ico: ICO.help },
+            { id: "nosotros", label: "Quiénes somos", ico: ICO.users }
         ];
 
-        subContent.innerHTML = `
-            <div class="wk-card">
-                <h4>Qué hacer después de un incidente</h4>
-                <ol style="padding-left:18px;font-size:13.5px;color:#5A526E;display:flex;flex-direction:column;gap:7px;">
-                    <li><strong>1. Ponte a salvo:</strong> baja en un lugar concurrido y acércate al personal autorizado. No es tu culpa.</li>
-                    <li><strong>2. Pide compañía:</strong> avisa a tu red de confianza desde Inicio.</li>
-                    <li><strong>3. Guarda detalles luego:</strong> cuando estés segura, anota hora, ruta o placa en tu Historial.</li>
-                    <li><strong>4. Conoce tus opciones:</strong> puedes recibir orientación gratuita y confidencial antes de decidir si denuncias.</li>
-                </ol>
-            </div>
-
-            <div class="wk-card">
-                <h4>Canales oficiales en el Perú</h4>
-                <p><strong>Policía Nacional (105):</strong> Emergencias e intervención inmediata las 24 horas.</p>
-                <p><strong>Línea 100 · MIMP:</strong> Orientación legal y psicológica gratuita las 24 horas.</p>
-                <p><strong>ATU Lima y Callao:</strong> Personal orientador y protocolo contra el acoso en estaciones.</p>
-                <a class="wk-btn wk-btn-outline wk-btn-sm" href="recursos.html">Abrir directorio completo ↗</a>
-            </div>
-
-            <div class="wk-card">
-                <h4>Consejos rápidos de prevención</h4>
-                ${tips
-                    .map((tip) => {
-                        const saved = state.savedTips.includes(tip.id);
-                        return `
-                        <div class="wk-switch-row">
-                            <div>
-                                <strong>${esc(tip.title)}</strong>
-                                <small>${esc(tip.text)}</small>
-                            </div>
-                            <button type="button" class="wk-chip-btn" data-save-tip="${tip.id}">
-                                ${saved ? "★ Guardado" : "☆ Guardar"}
-                            </button>
-                        </div>
-                    `;
-                    })
+        const tabsHtml = `
+            <div class="wk-subtabs" role="tablist" aria-label="Secciones de Ayuda">
+                ${tabs
+                    .map(
+                        (t) => `
+                    <button type="button" class="wk-subtab ${t.id === currentAyudaSubtab ? "is-active" : ""}" data-ayuda-tab="${t.id}">
+                        ${t.ico}<span>${esc(t.label)}</span>
+                    </button>
+                `
+                    )
                     .join("")}
             </div>
         `;
 
-        subContent.querySelectorAll("[data-save-tip]").forEach((btn) => {
+        let bodyHtml = "";
+
+        if (currentAyudaSubtab === "videos") {
+            bodyHtml = `
+                <div class="wk-videos-grid">
+                    ${VIDEOS_LIST.map(
+                        (v) => `
+                        <article class="wk-video-card">
+                            <div class="wk-video-frame">
+                                <iframe
+                                    src="${esc(v.embed)}"
+                                    title="${esc(v.title)}"
+                                    loading="lazy"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen
+                                ></iframe>
+                            </div>
+                            <div class="wk-video-body">
+                                <span class="wk-video-src">${esc(v.src)}</span>
+                                <h4>${esc(v.title)}</h4>
+                                <p>${esc(v.desc)}</p>
+                                <a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="wk-link-btn">Ver en YouTube ↗</a>
+                            </div>
+                        </article>
+                    `
+                    ).join("")}
+                </div>
+            `;
+        } else if (currentAyudaSubtab === "canales") {
+            const tips = [
+                { id: "tip-1", title: "Antes de salir", text: "Consulta el mapa de calor según tu horario y mantén actualizada tu red de confianza." },
+                { id: "tip-2", title: "Durante el viaje", text: "Ten el botón «Pedir ayuda» listo en Inicio y prioriza viajar cerca de puertas o zonas visibles." },
+                { id: "tip-3", title: "En la estación", text: "Ubica al personal orientador de la ATU o efectivos policiales en los accesos." }
+            ];
+
+            bodyHtml = `
+                <div class="wk-two-col">
+                    <div class="wk-card">
+                        <h4>${ICO.book}<span>${state.session.role === "s2" ? "Cómo responder a una alerta" : "Qué hacer después de un incidente"}</span></h4>
+                        ${
+                            state.session.role === "s2"
+                                ? `
+                            <ol style="padding-left:18px;font-size:13.5px;color:#5C5270;display:flex;flex-direction:column;gap:8px;">
+                                <li><strong>Confirma con calma:</strong> envía un mensaje breve desde Inicio sin exigirle hablar en voz alta.</li>
+                                <li><strong>Oriéntala a un lugar seguro:</strong> sugiérele bajar en una estación con personal ATU o policía.</li>
+                                <li><strong>Respeta sus decisiones:</strong> pregunta si prefiere una llamada, acompañamiento o aviso al 105.</li>
+                                <li><strong>Escúchala después:</strong> acompáñala sin culpabilizarla y revisen los canales oficiales.</li>
+                            </ol>
+                        `
+                                : `
+                            <ol style="padding-left:18px;font-size:13.5px;color:#5C5270;display:flex;flex-direction:column;gap:8px;">
+                                <li><strong>Ponte a salvo:</strong> baja en un espacio concurrido y acércate al personal autorizado. No es tu culpa.</li>
+                                <li><strong>Pide compañía:</strong> avisa a tu red de confianza desde Inicio.</li>
+                                <li><strong>Guarda detalles luego:</strong> cuando estés segura, anota hora, estación o placa en tu Historial.</li>
+                                <li><strong>Conoce tus derechos:</strong> la Ley N.° 30314 sanciona el acoso sexual en espacios públicos y transporte.</li>
+                            </ol>
+                        `
+                        }
+                    </div>
+
+                    <div class="wk-card">
+                        <h4>${ICO.phone}<span>Directorio oficial (Perú)</span></h4>
+                        <div class="wk-table-wrap">
+                            <table class="wk-table">
+                                <thead>
+                                    <tr>
+                                        <th>Institución</th>
+                                        <th>Contacto</th>
+                                        <th>Horario</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Policía Nacional (PNP)</strong></td>
+                                        <td>105</td>
+                                        <td>24 horas</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Línea 100 · MIMP</strong></td>
+                                        <td>100</td>
+                                        <td>24 horas (Gratis)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>ATU Lima y Callao</strong></td>
+                                        <td>(01) 203-9000</td>
+                                        <td>Operación diaria</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Centros Emergencia Mujer</strong></td>
+                                        <td>Presencial / CEM</td>
+                                        <td>Atención gratuita</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="wk-emg-grid" style="margin-top:4px;">
+                            <button type="button" class="wk-emg-btn is-emergency" data-ayuda-call="Policía Nacional" data-num="105" data-ctype="emergency"><strong>105</strong><small>Policía</small></button>
+                            <button type="button" class="wk-emg-btn is-orient" data-ayuda-call="Línea 100 · MIMP" data-num="100" data-ctype="orient"><strong>100</strong><small>MIMP 24h</small></button>
+                            <button type="button" class="wk-emg-btn is-orient" data-ayuda-call="ATU Lima" data-num="01 203 9000" data-ctype="orient"><strong>ATU</strong><small>Transporte</small></button>
+                        </div>
+                    </div>
+
+                    <div class="wk-card">
+                        <h4>${ICO.bookmark}<span>Consejos de prevención</span></h4>
+                        ${tips
+                            .map((tip) => {
+                                const saved = state.savedTips.includes(tip.id);
+                                return `
+                                <div class="wk-switch-row">
+                                    <div><strong>${esc(tip.title)}</strong><small>${esc(tip.text)}</small></div>
+                                    <button type="button" class="wk-chip-btn" data-save-tip="${tip.id}">
+                                        ${ICO.bookmark}<span>${saved ? "Guardado" : "Guardar"}</span>
+                                    </button>
+                                </div>
+                            `;
+                            })
+                            .join("")}
+                    </div>
+                </div>
+            `;
+        } else if (currentAyudaSubtab === "asistente") {
+            bodyHtml = `<div class="wk-home-shell"><div class="wk-card"><h4>${ICO.robot}<span>Asistente de apoyo</span></h4>${renderChatbotInlineHtml("ayudaBot")}</div></div>`;
+        } else if (currentAyudaSubtab === "faq") {
+            bodyHtml = `
+                <div class="wk-home-shell">
+                    <div class="wk-card">
+                        <h4>${ICO.help}<span>Preguntas frecuentes</span></h4>
+                        <p>Respuestas directas sobre cómo funciona WarmiKallpa y cómo protegemos tu privacidad.</p>
+                    </div>
+                    ${FAQ_LIST.map(
+                        (f, i) => `
+                        <details class="wk-faq-item" ${i === 0 ? "open" : ""}>
+                            <summary><span>${esc(f.q)}</span>${ICO.chevronDown}</summary>
+                            <p>${esc(f.a)}</p>
+                        </details>
+                    `
+                    ).join("")}
+                </div>
+            `;
+        } else if (currentAyudaSubtab === "nosotros") {
+            bodyHtml = `
+                <div class="wk-card" style="text-align:center;">
+                    <h3 style="justify-content:center;font-size:20px;">AyniTech · Equipo WarmiKallpa</h3>
+                    <p style="max-width:650px;margin:0 auto;">
+                        Somos un equipo multidisciplinario de la Universidad Peruana de Ciencias Aplicadas (UPC) enfocado en diseñar soluciones digitales claras, accesibles y respetuosas con la privacidad para las mujeres que se movilizan por Lima Metropolitana.
+                    </p>
+                </div>
+                <div class="wk-team-grid">
+                    ${TEAM_MEMBERS.map(
+                        (m) => `
+                        <article class="wk-member-card">
+                            <div class="wk-member-photo-box">
+                                <img src="${esc(m.photo)}" alt="${esc(m.name)}" class="wk-member-photo" loading="lazy">
+                                ${m.tag ? `<span class="wk-member-tag">${esc(m.tag)}</span>` : ""}
+                            </div>
+                            <div class="wk-member-body">
+                                <span class="wk-member-role">${esc(m.role)}</span>
+                                <h4>${esc(m.name)}</h4>
+                                <span class="wk-member-career">${esc(m.career)}</span>
+                                <p class="wk-member-desc">${esc(m.desc)}</p>
+                            </div>
+                        </article>
+                    `
+                    ).join("")}
+                </div>
+            `;
+        }
+
+        container.innerHTML = tabsHtml + bodyHtml;
+
+        container.querySelectorAll("[data-ayuda-tab]").forEach((btn) => {
             btn.addEventListener("click", () => {
-                const id = btn.dataset.saveTip;
-                if (state.savedTips.includes(id)) {
-                    state.savedTips = state.savedTips.filter((x) => x !== id);
-                } else {
-                    state.savedTips.push(id);
-                }
-                saveState();
-                renderExplorar();
+                currentAyudaSubtab = btn.dataset.ayudaTab;
+                renderAyuda();
             });
         });
+
+        container.querySelectorAll("[data-ayuda-call]").forEach((btn) => {
+            btn.addEventListener("click", () =>
+                openCallDialog(btn.dataset.ayudaCall, btn.dataset.num, btn.dataset.ctype)
+            );
+        });
+
+        container.querySelectorAll("[data-save-tip]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const id = btn.dataset.saveTip;
+                if (state.savedTips.includes(id)) state.savedTips = state.savedTips.filter((x) => x !== id);
+                else state.savedTips.push(id);
+                saveState();
+                renderAyuda();
+            });
+        });
+
+        if (currentAyudaSubtab === "asistente") {
+            bindChatbotInlineEvents(container, "ayudaBot", renderAyuda);
+        }
     }
 
-    /* 8. PANTALLA CONFIGURACIÓN */
-    function permText(val) {
-        if (val === "always") return "Permitido siempre";
-        if (val === "when_in_use") return "Solo al usar la app";
-        if (val === "denied") return "Desactivado";
-        return "Sin configurar";
+    /* ----------------------------------------------------------------------
+       12. PANTALLA CONFIGURACIÓN (PERMISOS EN VERDE TIPO APP NATIVA)
+    ---------------------------------------------------------------------- */
+    function renderPermItemHtml(key, title, iconSvg) {
+        const val = state.permissions[key];
+        const granted = isPermGranted(val);
+        const denied = val === "denied";
+
+        const statusClass = granted ? "is-granted" : denied ? "is-denied" : "";
+        const pillText =
+            val === "always"
+                ? `${ICO.check}<span>Permitido siempre</span>`
+                : val === "when_in_use"
+                ? `${ICO.check}<span>Permitido al usar la app</span>`
+                : denied
+                ? `${ICO.xCircle}<span>No permitido</span>`
+                : "<span>Sin configurar</span>";
+        const btnLabel = granted ? "Cambiar" : "Permitir";
+
+        return `
+            <div class="wk-perm-item ${statusClass}">
+                <div class="wk-perm-left">
+                    <span class="wk-perm-dot-ico">${granted ? ICO.checkCircle : iconSvg}</span>
+                    <div>
+                        <strong>${esc(title)}</strong>
+                        <span class="wk-perm-pill ${statusClass}">${pillText}</span>
+                    </div>
+                </div>
+                <button type="button" class="wk-perm-action-btn" data-req-perm="${key}">
+                    ${btnLabel}
+                </button>
+            </div>
+        `;
     }
 
     function renderConfig() {
         const container = $("wkViewConfig");
         if (!container) return;
 
+        const permKeys = ["gps", "notifications", "contacts"];
+        const grantedCount = permKeys.filter((k) => isPermGranted(state.permissions[k])).length;
+        const allOk = grantedCount === permKeys.length;
+
         container.innerHTML = `
-            <div class="wk-card">
-                <div class="wk-card-head">
-                    <h4>Permisos del teléfono</h4>
-                    <span class="wk-badge wk-badge-purple">Tu control</span>
-                </div>
-                <div class="wk-switch-row">
-                    <div>
-                        <strong>Ubicación / GPS</strong>
-                        <small>${permText(state.permissions.gps)}</small>
+            <div class="wk-two-col">
+                <div class="wk-card">
+                    <div class="wk-card-head">
+                        <h4>${ICO.lock}<span>Permisos del dispositivo</span></h4>
+                        <span class="wk-badge ${allOk ? "wk-badge-green" : "wk-badge-purple"}">
+                            ${allOk ? ICO.check : ""}<span>${grantedCount} de 3 activos</span>
+                        </span>
                     </div>
-                    <button type="button" class="wk-chip-btn" data-req-perm="gps">Cambiar</button>
-                </div>
-                <div class="wk-switch-row">
-                    <div>
-                        <strong>Notificaciones discretas</strong>
-                        <small>${permText(state.permissions.notifications)}</small>
-                    </div>
-                    <button type="button" class="wk-chip-btn" data-req-perm="notifications">Cambiar</button>
-                </div>
-                <div class="wk-switch-row">
-                    <div>
-                        <strong>Contactos del teléfono</strong>
-                        <small>${permText(state.permissions.contacts)}</small>
-                    </div>
-                    <button type="button" class="wk-chip-btn" data-req-perm="contacts">Cambiar</button>
-                </div>
-            </div>
 
-            <div class="wk-card">
-                <h4>Privacidad y discreción</h4>
-                <div class="wk-switch-row">
-                    <div>
-                        <strong>Modo discreto</strong>
-                        <small>Cambia la pantalla a colores neutros y oculta mensajes llamativos.</small>
+                    <div class="wk-perm-summary ${allOk ? "is-all-ok" : ""}">
+                        ${allOk ? ICO.checkCircle : ICO.info}
+                        <span>
+                            ${allOk
+                                ? "Todos los permisos están permitidos y activos en tu dispositivo."
+                                : "Activa los permisos que necesites; se resaltarán en verde al otorgarlos."}
+                        </span>
                     </div>
-                    <label class="wk-toggle">
-                        <input type="checkbox" id="cfgDiscreet" ${state.settings.discreetMode ? "checked" : ""}>
-                        <span class="wk-toggle-track"></span>
-                    </label>
-                </div>
-                <div class="wk-switch-row">
-                    <div>
-                        <strong>Simular sin señal</strong>
-                        <small>Prueba cómo la alerta se guarda en cola cuando no hay internet.</small>
-                    </div>
-                    <label class="wk-toggle">
-                        <input type="checkbox" id="cfgOffline" ${state.settings.offlineSim ? "checked" : ""}>
-                        <span class="wk-toggle-track"></span>
-                    </label>
-                </div>
-            </div>
 
-            ${
-                state.session.role === "s1"
-                    ? `
-            <div class="wk-card">
-                <h4>Opciones de alerta</h4>
-                <div class="wk-field">
-                    <label for="cfgActivation">Forma de activación</label>
-                    <select id="cfgActivation">
-                        <option value="one_tap" ${state.settings.activationMode === "one_tap" ? "selected" : ""}>Botón «Pedir ayuda» en Inicio (1 toque)</option>
-                        <option value="triple_volume" ${state.settings.activationMode === "triple_volume" ? "selected" : ""}>Gesto discreto: 3 toques botón volumen</option>
-                    </select>
-                </div>
-                <div class="wk-switch-row">
-                    <div>
-                        <strong>Modo de práctica</strong>
-                        <small>Ensaya la alerta sin avisar a tus contactos reales.</small>
-                    </div>
-                    <label class="wk-toggle">
-                        <input type="checkbox" id="cfgPractice" ${state.settings.practiceMode ? "checked" : ""}>
-                        <span class="wk-toggle-track"></span>
-                    </label>
-                </div>
-                <div class="wk-switch-row">
-                    <div>
-                        <strong>Avisos de zonas con reportes</strong>
-                        <small>Notificación silenciosa al acercarte a estaciones con calor alto.</small>
-                    </div>
-                    <label class="wk-toggle">
-                        <input type="checkbox" id="cfgProximity" ${state.settings.proximityAlerts ? "checked" : ""}>
-                        <span class="wk-toggle-track"></span>
-                    </label>
-                </div>
-            </div>
-            `
-                    : ""
-            }
+                    ${renderPermItemHtml("gps", "Ubicación / GPS", ICO.pin)}
+                    ${renderPermItemHtml("notifications", "Notificaciones discretas", ICO.bell)}
+                    ${renderPermItemHtml("contacts", "Contactos del teléfono", ICO.users)}
 
-            <div class="wk-card">
-                <button type="button" class="wk-btn wk-btn-outline wk-btn-block" id="btnReopenOnboarding">
-                    Ver guía rápida de bienvenida
-                </button>
+                    ${
+                        !allOk
+                            ? `<button type="button" class="wk-btn wk-btn-green wk-btn-pill wk-btn-sm wk-btn-block" id="btnAllowAllPerms">${ICO.check}<span>Permitir todos ahora</span></button>`
+                            : ""
+                    }
+                </div>
+
+                <div class="wk-card">
+                    <h4>${ICO.eyeOff}<span>Privacidad y discreción</span></h4>
+                    <div class="wk-switch-row">
+                        <div><strong>Modo discreto</strong><small>Cambia la pantalla a tonos neutros y oculta mensajes llamativos.</small></div>
+                        <label class="wk-toggle">
+                            <input type="checkbox" id="cfgDiscreet" ${state.settings.discreetMode ? "checked" : ""}>
+                            <span class="wk-toggle-track"></span>
+                        </label>
+                    </div>
+                    <div class="wk-switch-row">
+                        <div><strong>Simular sin señal</strong><small>Comprueba cómo la alerta queda en cola cuando no hay internet.</small></div>
+                        <label class="wk-toggle">
+                            <input type="checkbox" id="cfgOffline" ${state.settings.offlineSim ? "checked" : ""}>
+                            <span class="wk-toggle-track"></span>
+                        </label>
+                    </div>
+                </div>
+
+                ${
+                    state.session.role === "s1"
+                        ? `
+                <div class="wk-card">
+                    <h4>${ICO.shieldAlert}<span>Opciones de alerta</span></h4>
+                    <div class="wk-field">
+                        <label for="cfgActivation">Forma de activación</label>
+                        <select id="cfgActivation">
+                            <option value="one_tap" ${state.settings.activationMode === "one_tap" ? "selected" : ""}>Botón «Pedir ayuda» en Inicio (1 toque)</option>
+                            <option value="triple_volume" ${state.settings.activationMode === "triple_volume" ? "selected" : ""}>Gesto discreto: 3 toques botón volumen</option>
+                        </select>
+                    </div>
+                    <div class="wk-switch-row">
+                        <div><strong>Modo de práctica</strong><small>Ensaya la alerta sin avisar a tus contactos reales.</small></div>
+                        <label class="wk-toggle">
+                            <input type="checkbox" id="cfgPractice" ${state.settings.practiceMode ? "checked" : ""}>
+                            <span class="wk-toggle-track"></span>
+                        </label>
+                    </div>
+                    <div class="wk-switch-row">
+                        <div><strong>Avisos de zonas con calor alto</strong><small>Notificación silenciosa al acercarte a estaciones con más reportes.</small></div>
+                        <label class="wk-toggle">
+                            <input type="checkbox" id="cfgProximity" ${state.settings.proximityAlerts ? "checked" : ""}>
+                            <span class="wk-toggle-track"></span>
+                        </label>
+                    </div>
+                </div>
+                `
+                        : ""
+                }
+
+                <div class="wk-card">
+                    <h4>${ICO.info}<span>Guía y equipo</span></h4>
+                    <button type="button" class="wk-btn wk-btn-outline wk-btn-pill wk-btn-block" id="btnReopenOnboarding">
+                        Ver bienvenida de 3 pasos
+                    </button>
+                    <button type="button" class="wk-btn wk-btn-soft wk-btn-pill wk-btn-block" id="btnCfgTeam">
+                        ${ICO.users}<span>Conoce al equipo AyniTech</span>
+                    </button>
+                </div>
             </div>
         `;
 
         container.querySelectorAll("[data-req-perm]").forEach((btn) => {
             btn.addEventListener("click", () => requestPermissionModal(btn.dataset.reqPerm));
+        });
+
+        $("btnAllowAllPerms")?.addEventListener("click", () => {
+            state.permissions.gps = "always";
+            state.permissions.notifications = "always";
+            state.permissions.contacts = "always";
+            saveState();
+            renderConfig();
+            showToast("Todos los permisos fueron permitidos y activados.");
         });
 
         $("cfgDiscreet")?.addEventListener("change", (e) => {
@@ -2361,55 +3602,50 @@ document.addEventListener("DOMContentLoaded", () => {
             renderAppShell();
             showToast(e.target.checked ? "Modo discreto activado." : "Modo discreto desactivado.");
         });
-
         $("cfgOffline")?.addEventListener("change", (e) => {
             state.settings.offlineSim = e.target.checked;
             saveState();
             showToast(e.target.checked ? "Sin señal simulado." : "Conexión restaurada.");
         });
-
         $("cfgActivation")?.addEventListener("change", (e) => {
             state.settings.activationMode = e.target.value;
             saveState();
             showToast("Preferencia guardada.");
         });
-
         $("cfgPractice")?.addEventListener("change", (e) => {
             state.settings.practiceMode = e.target.checked;
             saveState();
             showToast(e.target.checked ? "Modo práctica activado." : "Modo práctica desactivado.");
         });
-
         $("cfgProximity")?.addEventListener("change", (e) => {
             state.settings.proximityAlerts = e.target.checked;
             saveState();
         });
-
         $("btnReopenOnboarding")?.addEventListener("click", () => openOnboarding(true));
+        $("btnCfgTeam")?.addEventListener("click", () => {
+            currentAyudaSubtab = "nosotros";
+            switchTab("ayuda");
+        });
     }
 
-    /*9. PANTALLA PERFIL */
+    /* ----------------------------------------------------------------------
+       13. PANTALLA PERFIL
+    ---------------------------------------------------------------------- */
     function openSummaryModal(item) {
         openGenericModal(
             "Resumen personal del caso",
             `
-            <p style="font-size:13px;color:#5A526E;">
-                Selecciona qué datos incluir en tu resumen descargable.
-            </p>
+            <p style="font-size:13px;color:#5C5270;">Elige qué datos incluir en tu resumen descargable.</p>
             <div class="wk-form">
-                <label class="wk-check-row"><input type="checkbox" id="sumDate" checked> <span>Fecha y hora original (${esc(item.date)})</span></label>
+                <label class="wk-check-row"><input type="checkbox" id="sumDate" checked> <span>Fecha y hora (${esc(item.date)})</span></label>
                 <label class="wk-check-row"><input type="checkbox" id="sumLoc" checked> <span>Ubicación (${esc(item.location)})</span></label>
                 <label class="wk-check-row"><input type="checkbox" id="sumNotes" checked> <span>Notas y descripción</span></label>
                 <div class="wk-field">
                     <label for="sumAddNotes">Añadir o editar detalles</label>
-                    <textarea id="sumAddNotes" placeholder="Ej. Número de bus, paradero o detalles útiles…">${esc(item.notes || "")}</textarea>
+                    <textarea id="sumAddNotes" placeholder="Ej. Número de bus o detalles útiles…">${esc(item.notes || "")}</textarea>
                 </div>
-                <div class="wk-info-note">
-                    Este resumen te ayuda a organizar tus datos personales; no reemplaza una denuncia formal.
-                </div>
-                <button type="button" class="wk-btn wk-btn-primary wk-btn-block" id="btnDownloadSummary">
-                    Descargar resumen
-                </button>
+                <div class="wk-info-note">${ICO.info}<span>Este resumen organiza información personal; no reemplaza una denuncia formal.</span></div>
+                <button type="button" class="wk-btn wk-btn-primary wk-btn-pill wk-btn-block" id="btnDownloadSummary">${ICO.download}<span>Descargar resumen</span></button>
             </div>
             `
         );
@@ -2438,7 +3674,6 @@ document.addEventListener("DOMContentLoaded", () => {
             a.download = `Resumen-${item.id}.txt`;
             a.click();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-
             showToast(`Resumen ${item.id} descargado.`);
             closeGenericModal();
             renderPerfil();
@@ -2450,12 +3685,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!container) return;
 
         const isS1 = state.session.role === "s1";
-        let html = `
+        let html = `<div class="wk-two-col">
             <div class="wk-card">
                 <div class="wk-card-head">
-                    <h4>Mis datos</h4>
+                    <h4>${ICO.user}<span>Mis datos</span></h4>
                     <span class="wk-badge ${isS1 ? "wk-badge-purple" : "wk-badge-teal"}">
-                        ${isS1 ? "Pasajera" : "Contacto de confianza"}
+                        ${isS1 ? "Cuenta principal" : "Modo invitado"}
                     </span>
                 </div>
                 <form id="wkProfileForm" class="wk-form">
@@ -2464,10 +3699,10 @@ document.addEventListener("DOMContentLoaded", () => {
                         <input id="profName" type="text" value="${esc(state.session.name)}" required>
                     </div>
                     <div class="wk-field">
-                        <label for="profPhone">Celular (9 dígitos)</label>
+                        <label for="profPhone">Celular verificado (9 dígitos)</label>
                         <input id="profPhone" type="tel" maxlength="9" value="${esc(state.session.phone)}" required>
                     </div>
-                    <button type="submit" class="wk-btn wk-btn-primary wk-btn-sm">Guardar cambios</button>
+                    <button type="submit" class="wk-btn wk-btn-primary wk-btn-pill wk-btn-sm">Guardar cambios</button>
                 </form>
             </div>
         `;
@@ -2476,50 +3711,59 @@ document.addEventListener("DOMContentLoaded", () => {
             html += `
                 <div class="wk-card">
                     <div class="wk-card-head">
-                        <h4>Contactos de confianza (${state.contacts.length}/5)</h4>
-                        <span class="wk-badge wk-badge-teal">Permisos</span>
+                        <h4>${ICO.users}<span>Contactos de confianza (${state.contacts.length}/5)</span></h4>
+                        <span class="wk-badge wk-badge-green">Enlace activo</span>
                     </div>
-                    ${state.contacts
-                        .map(
-                            (c) => `
-                        <div style="padding:10px;border:1px solid #DFD2EE;border-radius:12px;display:flex;flex-direction:column;gap:8px;">
-                            <div class="wk-card-head">
-                                <div>
-                                    <strong style="font-size:14px;color:#2A164B;">${esc(c.name)}</strong>
-                                    <small style="display:block;color:#5A526E;">${esc(c.relation)} · ${esc(c.phone)} · ${esc(c.status)}</small>
+                    ${
+                        state.contacts.length
+                            ? state.contacts
+                                  .map(
+                                      (c) => `
+                                <div style="padding:12px;border:1px solid #E4D4F2;border-radius:16px;display:flex;flex-direction:column;gap:8px;background:#FBF6FF;">
+                                    <div class="wk-card-head">
+                                        <div>
+                                            <strong style="font-size:14.5px;color:#2C124C;">${esc(c.name)}</strong>
+                                            <small style="display:block;color:#5C5270;">${esc(c.relation)} · ${esc(c.phone)}</small>
+                                            <small style="display:block;color:#15803D;font-weight:700;">${esc(c.status)} · Código: <code>${esc(c.inviteCode)}</code></small>
+                                        </div>
+                                        <button type="button" class="wk-chip-btn" data-del-contact="${esc(c.id)}">${ICO.trash}<span>Quitar</span></button>
+                                    </div>
+                                    <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;">
+                                        <label class="wk-check-row" style="min-height:30px;">
+                                            <input type="checkbox" data-perm-alert="${esc(c.id)}" ${c.canAlert ? "checked" : ""}>
+                                            <span>Alertas</span>
+                                        </label>
+                                        <label class="wk-check-row" style="min-height:30px;">
+                                            <input type="checkbox" data-perm-trip="${esc(c.id)}" ${c.canTrip ? "checked" : ""}>
+                                            <span>Viaje compartido</span>
+                                        </label>
+                                    </div>
+                                    <div class="wk-modal-row">
+                                        <button type="button" class="wk-btn wk-btn-outline wk-btn-sm" data-copy-invite="${esc(c.id)}">${ICO.link}<span>Copiar enlace</span></button>
+                                        <button type="button" class="wk-btn wk-btn-teal wk-btn-sm" data-open-as-contact="${esc(c.id)}">Aceptar como ${esc(c.name.split(" ")[0])}</button>
+                                    </div>
                                 </div>
-                                <button type="button" class="wk-chip-btn" data-del-contact="${esc(c.id)}">Quitar</button>
-                            </div>
-                            <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;">
-                                <label class="wk-check-row" style="min-height:32px;">
-                                    <input type="checkbox" data-perm-alert="${esc(c.id)}" ${c.canAlert ? "checked" : ""}>
-                                    <span>Alertas</span>
-                                </label>
-                                <label class="wk-check-row" style="min-height:32px;">
-                                    <input type="checkbox" data-perm-trip="${esc(c.id)}" ${c.canTrip ? "checked" : ""}>
-                                    <span>Viaje compartido</span>
-                                </label>
-                            </div>
-                        </div>
-                    `
-                        )
-                        .join("")}
+                            `
+                                  )
+                                  .join("")
+                            : `<p>Aún no tienes contactos. Agrega a una persona abajo para generar su enlace de invitación.</p>`
+                    }
 
-                    <form id="wkAddContactForm" class="wk-form" style="margin-top:4px;">
-                        <span class="wk-mini-label">Invitar nuevo contacto</span>
+                    <form id="wkAddContactForm" class="wk-form" style="margin-top:6px;">
+                        <span class="wk-mini-label">Invitar nuevo contacto de confianza</span>
                         <div class="wk-field">
                             <label for="newCName">Nombre</label>
-                            <input id="newCName" placeholder="Ej. Sergio Ramos" required>
+                            <input id="newCName" placeholder="Ej. Carlos, Andrea, Mamá…" required>
                         </div>
                         <div class="wk-field">
-                            <label for="newCRel">Parentesco</label>
-                            <input id="newCRel" placeholder="Ej. Hermano, Amiga" required>
+                            <label for="newCRel">Parentesco / relación</label>
+                            <input id="newCRel" placeholder="Ej. Pareja, Hermano, Amiga" required>
                         </div>
                         <div class="wk-field">
                             <label for="newCPhone">Celular (9 dígitos)</label>
                             <input id="newCPhone" type="tel" maxlength="9" placeholder="912345678" required>
                         </div>
-                        <button type="submit" class="wk-btn wk-btn-teal wk-btn-sm">Guardar y enviar invitación</button>
+                        <button type="submit" class="wk-btn wk-btn-teal wk-btn-pill wk-btn-sm">${ICO.plus}<span>Crear enlace de invitación</span></button>
                     </form>
                 </div>
             `;
@@ -2532,7 +3776,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="wk-card">
                     <div class="wk-card-head">
                         <h4>Mi historial privado</h4>
-                        <select id="wkHistFilter" aria-label="Filtrar historial" style="min-height:34px;border-radius:8px;border:1px solid #DFD2EE;padding:2px 8px;font-size:12px;">
+                        <select id="wkHistFilter" aria-label="Filtrar historial" style="min-height:34px;border-radius:8px;border:1px solid #E4D4F2;padding:2px 8px;font-size:12px;">
                             <option value="todos" ${historyFilter === "todos" ? "selected" : ""}>Todos</option>
                             <option value="alerta" ${historyFilter === "alerta" ? "selected" : ""}>Alertas</option>
                             <option value="viaje" ${historyFilter === "viaje" ? "selected" : ""}>Viajes</option>
@@ -2544,12 +3788,12 @@ document.addEventListener("DOMContentLoaded", () => {
                             ? filteredHist
                                   .map(
                                       (h) => `
-                                <div style="padding:10px;border:1px solid #ECE2F8;border-radius:12px;display:flex;flex-direction:column;gap:4px;">
+                                <div style="padding:10px;border:1px solid #EFE2FA;border-radius:12px;display:flex;flex-direction:column;gap:4px;">
                                     <div class="wk-card-head">
-                                        <strong style="font-size:13px;color:#2A164B;">${esc(h.title)}</strong>
+                                        <strong style="font-size:13px;color:#2C124C;">${esc(h.title)}</strong>
                                         <span class="wk-badge wk-badge-gray">${esc(h.id)}</span>
                                     </div>
-                                    <small style="color:#5A526E;">${esc(h.date)} · ${esc(h.status)}</small>
+                                    <small style="color:#5C5270;">${esc(h.date)} · ${esc(h.status)}</small>
                                     <button type="button" class="wk-link-btn" style="text-align:left;" data-open-summary="${esc(h.id)}">
                                         Ver o descargar resumen →
                                     </button>
@@ -2562,26 +3806,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             `;
         } else {
-            const myEntry = state.contacts.find(
-                (c) =>
-                    c.email?.toLowerCase() === state.session.email.toLowerCase() ||
-                    c.phone === state.session.phone
-            );
+            const myEntry = getCurrentContactEntry();
+            const ownerName = state.primaryOwner?.name || "Usuaria";
 
             html += `
                 <div class="wk-card">
-                    <h4>Personas vinculadas contigo</h4>
+                    <h4>${ICO.link}<span>Vinculación activa</span></h4>
                     ${
                         myEntry
                             ? `
-                        <div style="padding:12px;border:1px solid #DFD2EE;border-radius:12px;">
-                            <strong style="color:#2A164B;">Marilyn Verona</strong>
-                            <p style="margin:4px 0 8px;">
-                                Estado: <strong>Vinculación activa</strong><br>
-                                Información autorizada: ${myEntry.canAlert ? "Alertas" : ""}${myEntry.canAlert && myEntry.canTrip ? " y " : ""}${myEntry.canTrip ? "Viajes compartidos" : ""}${!myEntry.canAlert && !myEntry.canTrip ? "Ninguna" : ""}
+                        <div style="padding:12px;border:1px solid #E4D4F2;border-radius:14px;">
+                            <strong style="color:#2C124C;">${esc(ownerName)}</strong>
+                            <p style="margin:4px 0 10px;">
+                                Estado: <strong>${esc(myEntry.status)}</strong><br>
+                                Permisos: ${myEntry.canAlert ? "Alertas" : ""}${myEntry.canAlert && myEntry.canTrip ? " y " : ""}${myEntry.canTrip ? "Viajes compartidos" : ""}${!myEntry.canAlert && !myEntry.canTrip ? "Ninguno" : ""}
                             </p>
                             <button type="button" class="wk-btn wk-btn-danger wk-btn-sm" id="btnUnlinkS2">
-                                Finalizar vinculación
+                                ${ICO.trash}<span>Finalizar vinculación</span>
                             </button>
                         </div>
                     `
@@ -2593,15 +3834,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         html += `
             <div class="wk-card">
-                <h4>Tu cuenta y privacidad</h4>
-                <button type="button" class="wk-btn wk-btn-outline wk-btn-sm" id="btnExportMyData">
-                    Descargar copia de mis datos
+                <h4>${ICO.lock}<span>Tu cuenta y datos</span></h4>
+                <button type="button" class="wk-btn wk-btn-outline wk-btn-pill wk-btn-sm" id="btnOpenAccountsFromProfile">
+                    ${ICO.userPlus}<span>Administrar o agregar cuenta</span>
                 </button>
-                <button type="button" class="wk-btn wk-btn-danger wk-btn-sm" id="btnLogoutApp">
-                    Cerrar sesión
+                <button type="button" class="wk-btn wk-btn-soft wk-btn-pill wk-btn-sm" id="btnExportMyData">
+                    ${ICO.download}<span>Descargar copia de mis datos</span>
+                </button>
+                <button type="button" class="wk-btn wk-btn-danger wk-btn-pill wk-btn-sm" id="btnLogoutApp">
+                    ${ICO.logout}<span>Cerrar sesión</span>
                 </button>
             </div>
-        `;
+        </div>`;
 
         container.innerHTML = html;
 
@@ -2609,19 +3853,37 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             const name = $("profName").value.trim();
             const phone = $("profPhone").value.trim();
-            if (!name || !/^9\d{8}$/.test(phone)) {
-                showToast("Ingresa un nombre y celular válido de 9 dígitos.");
+            if (name.length < 2 || !isValidPhone(phone)) {
+                showToast("Ingresa tu nombre y un celular válido de 9 dígitos.");
                 return;
             }
-            state.session.name = name;
-            state.session.phone = phone;
-            const u = state.users.find((x) => x.email === state.session.email);
-            if (u) {
-                u.name = name;
-                u.phone = phone;
+            const applySave = () => {
+                state.session.name = name;
+                state.session.phone = phone;
+                if (state.session.role === "s1") {
+                    state.primaryOwner.name = name;
+                    state.primaryOwner.phone = phone;
+                    const u = state.users.find((x) => x.email === state.session.email);
+                    if (u) {
+                        u.name = name;
+                        u.phone = phone;
+                    }
+                } else {
+                    const myC = getCurrentContactEntry();
+                    if (myC) {
+                        myC.name = name;
+                        myC.phone = phone;
+                    }
+                }
+                saveState();
+                showToast("Datos guardados correctamente.");
+            };
+
+            if (phone !== state.session.phone) {
+                openSmsVerification({ phone, sourceInputId: "profPhone", onVerified: applySave });
+            } else {
+                applySave();
             }
-            saveState();
-            showToast("Datos guardados correctamente.");
         });
 
         container.querySelectorAll("[data-perm-alert]").forEach((cb) => {
@@ -2646,6 +3908,41 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
+        container.querySelectorAll("[data-copy-invite]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const c = state.contacts.find((x) => x.id === btn.dataset.copyInvite);
+                if (!c) return;
+                const base = window.location.href.split("#")[0].split("?")[0];
+                const link = `${base}?modo=invitado&codigo=${encodeURIComponent(c.inviteCode)}`;
+                if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+                showToast(`Enlace copiado (código ${c.inviteCode}).`);
+            });
+        });
+
+        container.querySelectorAll("[data-open-as-contact]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const c = state.contacts.find((x) => x.id === btn.dataset.openAsContact);
+                if (!c) return;
+                if (c.status === "Invitado") {
+                    logoutToStep("guest");
+                    prefillGuestInvite(c);
+                    showToast(`Enlace abierto para ${c.name}. Valida el celular para vincular.`);
+                } else {
+                    signInUser(
+                        {
+                            role: "s2",
+                            name: c.name,
+                            phone: c.phone,
+                            email: `${c.id}@invitado.warmikallpa.pe`,
+                            contactId: c.id
+                        },
+                        false
+                    );
+                    showToast(`Ahora estás viendo la app como ${c.name}.`);
+                }
+            });
+        });
+
         container.querySelectorAll("[data-del-contact]").forEach((btn) => {
             btn.addEventListener("click", () => {
                 const c = state.contacts.find((x) => x.id === btn.dataset.delContact);
@@ -2653,12 +3950,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 openGenericModal(
                     "Quitar contacto",
                     `
-                    <p style="font-size:13.5px;color:#5A526E;">
-                        ¿Deseas retirar a <strong>${esc(c.name)}</strong>? Dejará de recibir tus alertas y viajes al instante.
-                    </p>
+                    <p style="font-size:13.5px;color:#5C5270;">¿Seguro que deseas quitar a <strong>${esc(c.name)}</strong>? Dejará de recibir tus alertas y viajes al instante.</p>
                     <div class="wk-modal-row" style="margin-top:10px;">
-                        <button type="button" class="wk-btn wk-btn-outline" id="cancelDelC">Cancelar</button>
-                        <button type="button" class="wk-btn wk-btn-danger" id="confirmDelC">Sí, quitar</button>
+                        <button type="button" class="wk-btn wk-btn-outline wk-btn-pill" id="cancelDelC">Cancelar</button>
+                        <button type="button" class="wk-btn wk-btn-danger wk-btn-pill" id="confirmDelC">Sí, quitar</button>
                     </div>
                     `
                 );
@@ -2668,7 +3963,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     saveState();
                     closeGenericModal();
                     renderPerfil();
-                    showToast(`${c.name} fue retirado.`);
+                    showToast(`${c.name} fue retirado de tu red.`);
                 });
             });
         });
@@ -2676,29 +3971,30 @@ document.addEventListener("DOMContentLoaded", () => {
         $("wkAddContactForm")?.addEventListener("submit", (e) => {
             e.preventDefault();
             if (state.contacts.length >= 5) {
-                showToast("Puedes tener hasta 5 contactos de confianza.");
+                showToast("Puedes registrar hasta 5 contactos de confianza.");
                 return;
             }
             const name = $("newCName").value.trim();
             const relation = $("newCRel").value.trim();
-            const phone = $("newCPhone").value.trim();
-            if (!name || !relation || !/^9\d{8}$/.test(phone)) {
-                showToast("Completa nombre, parentesco y celular de 9 dígitos.");
+            const phone = $("newCPhone").value.trim().replace(/\D/g, "");
+            if (name.length < 2 || !relation || !isValidPhone(phone)) {
+                showToast("Completa nombre, parentesco y un celular peruano válido (9 dígitos).");
                 return;
             }
-            state.contacts.push({
+            const newCode = generateInviteCode();
+            state.contacts.unshift({
                 id: `c-${Date.now()}`,
-                email: "",
                 name,
                 relation,
                 phone,
-                status: "Invitado (código WK-INV-2026)",
+                inviteCode: newCode,
+                status: "Invitado",
                 canAlert: true,
                 canTrip: true
             });
             saveState();
             renderPerfil();
-            showToast(`Invitación enviada a ${name}.`);
+            showToast(`Enlace creado para ${name} (código ${newCode}).`);
         });
 
         $("wkHistFilter")?.addEventListener("change", (e) => {
@@ -2714,6 +4010,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         $("btnUnlinkS2")?.addEventListener("click", openUnlinkConfirmModal);
+        $("btnOpenAccountsFromProfile")?.addEventListener("click", openAccountMenuModal);
 
         $("btnExportMyData")?.addEventListener("click", () => {
             const payload = {
@@ -2734,14 +4031,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         $("btnLogoutApp")?.addEventListener("click", () => {
-            state.session = { loggedIn: false, role: null, email: "", name: "", phone: "" };
-            saveState();
-            renderAppShell();
+            logoutToStep("menu");
             showToast("Sesión cerrada.");
         });
     }
 
-    /* Reinicio completo para nueva sesión de prueba */
+    /* Reiniciar datos locales */
     $("btnQuickReset")?.addEventListener("click", () => {
         try {
             localStorage.removeItem(STORAGE_KEY);
@@ -2749,12 +4044,28 @@ document.addEventListener("DOMContentLoaded", () => {
         state = createDefaultState();
         currentTab = "inicio";
         currentExplorarSubtab = "mapa";
+        currentAyudaSubtab = "videos";
         selectedRadarId = null;
         saveState();
         renderAppShell();
-        showToast("Demostración reiniciada.");
+        showToast("Aplicación restablecida.");
     });
 
-    /* Arranque inicial */
-    renderAppShell();
+    /* Arranque inicial (soporta enlaces directos ?modo=invitado&codigo=WK-XXXX) */
+    const params = new URLSearchParams(window.location.search);
+    const modoParam = params.get("modo");
+    const codigoParam = params.get("codigo");
+
+    if (modoParam === "invitado") {
+        logoutToStep("guest");
+        if (codigoParam) {
+            const matched = state.contacts.find(
+                (c) => (c.inviteCode || "").toUpperCase() === codigoParam.toUpperCase()
+            );
+            if (matched) prefillGuestInvite(matched);
+            else if ($("guestCode")) $("guestCode").value = codigoParam.toUpperCase();
+        }
+    } else {
+        renderAppShell();
+    }
 });
