@@ -1,0 +1,35 @@
+WARMIKALLPA — FUENTES Y RECURSOS UTILIZADOS
+Proyecto: WarmiKallpa (AyniTech) · 1ASI0784 HCI for UX Design · UPC
+====================================================================
+
+1. TIPOGRAFÍAS (Google Fonts)
+- Poppins (pesos 500, 600, 700, 800): títulos y encabezados.
+  https://fonts.google.com/specimen/Poppins
+- Inter (pesos 400, 500, 600, 700): texto general, formularios y botones.
+  https://fonts.google.com/specimen/Inter
+
+2. MAPA INTERACTIVO Y CARTOGRAFÍA
+- Leaflet v1.9.4 (librería open-source para mapas interactivos):
+  https://leafletjs.com/
+- OpenStreetMap (cartografía base de Lima Metropolitana):
+  https://www.openstreetmap.org/copyright
+
+3. ICONOGRAFÍA Y RECURSOS GRÁFICOS
+- Íconos de interfaz: SVG vectoriales propios en estilo lineal (trazo 2 px,
+  cuadrícula 24 px) basados en la línea estética de Lucide Icons (https://lucide.dev/).
+- Identidad visual y maqueta: logotipos (logo-warmikallpa-movil.svg,
+  logo-warmikallpa-web.svg) y mockup-warmikallpa-3d.svg elaborados por AyniTech.
+
+4. VIDEOS INFORMATIVOS INTEGRADOS (YouTube)
+- ATU Perú — Campaña "Ponle #FrenoAlAcoso":
+  https://www.youtube.com/watch?v=hQzr5ftPuIA
+- Poder Judicial del Perú — "Acoso callejero":
+  https://www.youtube.com/watch?v=TxDtOUqjZU8
+- Asociación de Comunicadores Sociales Calandria — "Seamos de esos contra el acoso en el #METROPOLITANO":
+  https://www.youtube.com/watch?v=mKdGXQYSTgE
+
+5. CANALES OFICIALES Y MARCO NORMATIVO REFERENCIADO (PERÚ)
+- Policía Nacional del Perú (PNP): Central de Emergencias 105 (https://www.gob.pe/pnp)
+- Ministerio de la Mujer y Poblaciones Vulnerables (MIMP): Línea 100 y CEM (https://www.gob.pe/mimp)
+- Autoridad de Transporte Urbano para Lima y Callao (ATU): (01) 203-9000 (https://www.gob.pe/atu)
+- Ley N.° 30314: Ley para prevenir y sancionar el acoso sexual en espacios públicos.
