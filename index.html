@@ -75,7 +75,7 @@
                         <p>Acompañamiento, alerta silenciosa y mapa de calor para tus viajes en Lima.</p>
                     </div>
 
-                    <!-- PASO 1: SOLO LOS 3 BOTONES PRINCIPALES -->
+                    <!-- PASO 1: LOS 3 BOTONES PRINCIPALES -->
                     <div class="wk-auth-menu" id="wkAuthMenu">
                         <button type="button" class="wk-btn wk-btn-fucsia wk-btn-pill wk-btn-lg wk-btn-block" data-open-auth="login">
                             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
@@ -93,9 +93,9 @@
                         </button>
 
                         <div class="wk-auth-menu-foot">
-                            <a href="recursos.html" class="wk-ghost-link">
+                            <a href="recursos.html#guia-app" class="wk-ghost-link">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                                <span>Recursos y equipo</span>
+                                <span>Guía y recursos</span>
                             </a>
                             <button type="button" class="wk-ghost-link" id="btnQuickReset">
                                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
@@ -138,11 +138,6 @@
 
                         <button type="submit" class="wk-btn wk-btn-fucsia wk-btn-pill wk-btn-block">
                             Ingresar a mi cuenta
-                        </button>
-
-                        <button type="button" class="wk-btn wk-btn-soft wk-btn-sm wk-btn-block" id="btnFillDemo">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                            <span>Completar con cuenta de ejemplo</span>
                         </button>
 
                         <button type="button" class="wk-link-btn" id="btnForgotPass">
@@ -243,14 +238,18 @@
                             <h2>Ingresar como invitado</h2>
                         </div>
 
-                        <div id="guestInviteBanner" class="wk-info-note"></div>
+                        <div id="guestInviteBanner" class="wk-info-note">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            <span>Pega el mensaje, enlace o código que te compartió tu persona de confianza para vincularte.</span>
+                        </div>
 
                         <fieldset class="wk-fieldset">
                             <legend class="sr-only">Datos de invitación</legend>
 
                             <div class="wk-field">
-                                <label for="guestCode">Enlace o código compartido</label>
-                                <input id="guestCode" name="guestCode" type="text" placeholder="Ej. WK-INV-2026" required>
+                                <label for="guestCode">Enlace, mensaje o código de invitación</label>
+                                <input id="guestCode" name="guestCode" type="text" placeholder="Pega el enlace o código (Ej. WK-4821)" required>
+                                <small class="wk-field-hint" id="guestCodeHint" aria-live="polite"></small>
                             </div>
 
                             <div class="wk-field">
@@ -278,12 +277,7 @@
                         <div class="wk-form-error" id="guestError" role="alert" hidden></div>
 
                         <button type="submit" class="wk-btn wk-btn-teal wk-btn-pill wk-btn-block">
-                            Validar número y aceptar enlace
-                        </button>
-
-                        <button type="button" class="wk-btn wk-btn-soft wk-btn-sm wk-btn-block" id="btnFillGuestInvite">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                            <span>Cargar última invitación recibida</span>
+                            Validar número e ingresar
                         </button>
                     </form>
                 </div>
@@ -313,7 +307,7 @@
                         id="wkSideSearchInput"
                         type="search"
                         autocomplete="off"
-                        placeholder="Buscar zona, ayuda, contacto…"
+                        placeholder="Buscar zona, guía, contacto…"
                         aria-controls="wkSideSearchResults"
                     >
                     <button type="button" class="wk-search-clear" id="wkSideSearchClear" aria-label="Limpiar búsqueda" hidden>
@@ -339,11 +333,11 @@
                         <span>Explorar</span>
                     </button>
 
-                    <a href="recursos.html" class="wk-side-item">
+                    <a href="recursos.html#guia-app" class="wk-side-item">
                         <span class="wk-nav-icon-wrap">
                             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                         </span>
-                        <span>Recursos y Ayuda</span>
+                        <span>Guía y Recursos</span>
                     </a>
 
                     <button type="button" class="wk-side-item" data-tab="configuracion">
@@ -361,7 +355,7 @@
                     </button>
                 </nav>
 
-                <!-- Botón de cuenta abajo (estilo Canva / Instagram) -->
+                <!-- Botón de cuenta abajo -->
                 <div class="wk-sidebar-foot">
                     <button type="button" class="wk-account-btn" id="btnSideAccount" data-open-account-menu aria-label="Abrir gestor de cuentas">
                         <span class="wk-account-avatar" aria-hidden="true">
@@ -394,7 +388,7 @@
 
                         <div class="wk-appbar-actions">
                             <span class="wk-status-chip" id="wkStatusGps" title="Estado de ubicación">GPS</span>
-                            <span class="wk-status-chip" id="wkStatusNet" title="Estado de señal">5G</span>
+                            <span class="wk-status-chip" id="wkStatusNet" title="Estado de señal">En línea</span>
 
                             <button type="button" class="wk-bell-btn wk-mobile-search-btn" id="wkTopSearchBtn" aria-label="Buscar en WarmiKallpa" title="Buscar">
                                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -430,7 +424,7 @@
                             <div class="wk-map-controls-col">
                                 <div class="wk-map-filters" id="wkAppMapFilters"></div>
                                 <div class="wk-zone-radar" id="wkAppZoneRadar" aria-label="Rastrear zonas"></div>
-                                <div class="wk-map-legend-mini" aria-label="Leyenda del mapa de calor">
+                                <div class="wk-map-legend-mini" id="wkAppMapLegend" aria-label="Leyenda del mapa de calor">
                                     <span><i class="dot-alto" aria-hidden="true"></i> Calor alto</span>
                                     <span><i class="dot-medio" aria-hidden="true"></i> Moderado</span>
                                     <span><i class="dot-bajo" aria-hidden="true"></i> Bajo</span>
@@ -443,7 +437,7 @@
                                 <div id="wkAppMap" class="wk-app-map" role="application" aria-label="Mapa de calor interactivo de Lima Metropolitana"></div>
                                 <button type="button" class="wk-map-locate-btn" id="wkAppLocateBtn">
                                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
-                                    <span>Mi ubicación</span>
+                                    <span id="wkAppLocateLabel">Mi ubicación</span>
                                 </button>
                             </div>
                         </div>
@@ -459,7 +453,7 @@
 
                 </main>
 
-                <!-- PIE DE PÁGINA PARA VISTA WEB (ENLAZADO A RECURSOS Y CONFIRMACIÓN) -->
+                <!-- PIE DE PÁGINA PARA VISTA WEB -->
                 <footer class="wk-web-footer">
                     <div class="wk-web-footer-inner">
                         <div class="wk-wf-brand">
@@ -467,6 +461,7 @@
                             <p>Tu seguridad, tu decisión. Una propuesta de <strong>AyniTech</strong> para Lima Metropolitana.</p>
                         </div>
                         <div class="wk-wf-links">
+                            <a href="recursos.html#guia-app" class="wk-link-btn">Guía paso a paso</a>
                             <a href="recursos.html#videos-prevencion" class="wk-link-btn">Videos de prevención</a>
                             <a href="recursos.html#canales-oficiales" class="wk-link-btn">Canales oficiales</a>
                             <a href="recursos.html#quienes-somos" class="wk-link-btn">Quiénes somos</a>
@@ -522,6 +517,7 @@
 
                 <div class="wk-messenger-chips" id="wkChatChips" aria-label="Preguntas rápidas">
                     <button type="button" class="wk-chip-btn" data-widget-q="Estoy en peligro ahora">Necesito ayuda ahora</button>
+                    <button type="button" class="wk-chip-btn" data-widget-q="¿Cómo funciona la app paso a paso?">Guía paso a paso</button>
                     <button type="button" class="wk-chip-btn" data-widget-q="¿Cómo invito a un contacto de confianza?">Invitar contacto</button>
                     <button type="button" class="wk-chip-btn" data-widget-q="¿Cómo uso el mapa de calor?">Mapa de calor</button>
                     <button type="button" class="wk-chip-btn" data-widget-q="Canales oficiales 105 y 100">Líneas 105 / 100</button>
@@ -529,7 +525,7 @@
 
                 <form class="wk-messenger-form" id="wkChatForm">
                     <label class="sr-only" for="wkChatInput">Escribe un mensaje al asistente</label>
-                    <input id="wkChatInput" type="text" maxlength="220" autocomplete="off" placeholder="Escribe un mensaje…" required>
+                    <input id="wkChatInput" type="text" maxlength="240" autocomplete="off" placeholder="Pregúntame sobre la app, zonas o líneas…" required>
                     <button type="submit" class="wk-messenger-send" aria-label="Enviar mensaje">
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                     </button>
@@ -554,11 +550,11 @@
                         <span>Explorar</span>
                     </button>
 
-                    <a href="recursos.html" class="wk-nav-item">
+                    <a href="recursos.html#guia-app" class="wk-nav-item">
                         <span class="wk-nav-icon-wrap">
                             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                         </span>
-                        <span>Recursos</span>
+                        <span>Guía</span>
                     </a>
 
                     <button type="button" class="wk-nav-item" data-tab="configuracion" aria-label="Configuración">
@@ -631,11 +627,11 @@
             </div>
         </div>
 
-        <!-- MODAL DE BIENVENIDA EN 3 PASOS -->
+        <!-- MODAL DE GUÍA RÁPIDA PASO A PASO -->
         <div class="wk-modal-backdrop" id="wkOnboardingModal" role="dialog" aria-modal="true" aria-labelledby="wkOnbTitle" hidden>
             <div class="wk-modal-card wk-perm-card">
                 <div class="wk-onb-top">
-                    <span class="wk-onb-step" id="wkOnbStep">Paso 1 de 3</span>
+                    <span class="wk-onb-step" id="wkOnbStep">Paso 1 de 4</span>
                     <button type="button" class="wk-link-btn" id="wkOnbSkip">Omitir</button>
                 </div>
                 <div class="wk-onb-icon" id="wkOnbIcon" aria-hidden="true"></div>
@@ -689,5 +685,8 @@
 
     <!-- Lógica completa de la App -->
     <script src="js/prototipo.js" defer></script>
+    
+    <!-- Accesibilidad y asistente por voz -->
+    <script src="js/accesibilidad.js" defer></script>
 </body>
 </html>

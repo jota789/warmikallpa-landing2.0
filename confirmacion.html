@@ -30,7 +30,7 @@
                 </a>
 
                 <nav class="wk-appbar-actions" aria-label="Navegación de confirmación">
-                    <a href="recursos.html" class="wk-btn wk-btn-soft wk-btn-sm wk-btn-pill">Recursos</a>
+                    <a href="recursos.html#guia-app" class="wk-btn wk-btn-soft wk-btn-sm wk-btn-pill">Guía y recursos</a>
                     <a href="index.html" class="wk-btn wk-btn-primary wk-btn-sm wk-btn-pill">Volver a la app</a>
                 </nav>
             </div>
@@ -56,11 +56,11 @@
                             <tbody>
                                 <tr>
                                     <th>Código de referencia</th>
-                                    <td id="confCodigo"><code>WK-2026-DEMO</code></td>
+                                    <td id="confCodigo"><code>WK-2026-REG</code></td>
                                 </tr>
                                 <tr>
                                     <th>Tipo de registro</th>
-                                    <td id="confTipo">Actividad de prueba</td>
+                                    <td id="confTipo">Resumen de actividad</td>
                                 </tr>
                                 <tr>
                                     <th>Fecha y hora</th>
@@ -95,8 +95,8 @@
                         </button>
                     </div>
 
-                    <a href="recursos.html" class="wk-btn wk-btn-soft wk-btn-pill wk-btn-sm wk-btn-block">
-                        Consultar recursos, guía y canales oficiales →
+                    <a href="recursos.html#guia-app" class="wk-btn wk-btn-soft wk-btn-pill wk-btn-sm wk-btn-block">
+                        Consultar guía paso a paso y canales oficiales →
                     </a>
 
                 </article>
@@ -111,7 +111,7 @@
                 </div>
                 <div class="wk-wf-links">
                     <a href="index.html" class="wk-link-btn">Aplicación</a>
-                    <a href="recursos.html" class="wk-link-btn">Recursos y canales</a>
+                    <a href="recursos.html#guia-app" class="wk-link-btn">Guía y recursos</a>
                 </div>
             </div>
             <div class="wk-wf-copy">
@@ -133,7 +133,7 @@
 
             let state = null;
             try {
-                state = JSON.parse(localStorage.getItem("wk_app_full_v8") || "null");
+                state = JSON.parse(localStorage.getItem("wk_app_full_v9") || "null");
             } catch (_) {}
 
             if (state && state.settings && state.settings.discreetMode) {
@@ -145,11 +145,11 @@
                 ? history.find((h) => h.id === codigoParam)
                 : history[0];
 
-            const tipoFinal = tipoParam || (matched ? matched.type : "demo");
-            const codigoFinal = codigoParam || (matched ? matched.id : "WK-2026-DEMO");
+            const tipoFinal = tipoParam || (matched ? matched.type : "general");
+            const codigoFinal = codigoParam || (matched ? matched.id : "WK-2026-REG");
             const fechaFinal = matched ? matched.date : new Date().toLocaleString("es-PE");
             const ubicFinal = matched ? matched.location : "Lima Metropolitana";
-            const estadoFinal = matched ? matched.status : "Confirmado localmente";
+            const estadoFinal = matched ? matched.status : "Sin actividad reciente registrada";
 
             const textos = {
                 alerta: {
@@ -170,15 +170,15 @@
                     desc: "Avisamos a tus contactos elegidos que tu trayecto terminó y detuvimos el intercambio de ubicación.",
                     tipo: "Viaje compartido"
                 },
-                demo: {
+                general: {
                     badge: "Confirmación lista",
-                    titulo: "Has completado este recorrido en WarmiKallpa",
-                    desc: "Tus registros permanecen únicamente en este dispositivo. Puedes volver a la aplicación o revisar los canales oficiales de atención.",
-                    tipo: "Demostración interactiva"
+                    titulo: "Registro personal de WarmiKallpa",
+                    desc: "Tus registros permanecen únicamente en este dispositivo. Cuando realices una alerta, viaje compartido o reporte, aquí verás su detalle listo para descargar.",
+                    tipo: "Actividad en WarmiKallpa"
                 }
             };
 
-            const cfg = textos[tipoFinal] || textos.demo;
+            const cfg = textos[tipoFinal] || textos.general;
 
             document.getElementById("confBadge").textContent = cfg.badge;
             document.getElementById("confTitulo").textContent = cfg.titulo;
@@ -213,5 +213,9 @@
             });
         });
     </script>
+
+    <!-- Accesibilidad y asistente por voz -->
+    <script src="js/accesibilidad.js" defer></script>
+    
 </body>
 </html>
